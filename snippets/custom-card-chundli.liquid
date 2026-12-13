@@ -1,0 +1,269 @@
+{% doc %}
+  The Chundli product card (docs/figma-brief.md → Featured Kurtis; preview CSS 244–260, markup 1325–1336).
+  Rendered only through Dawn's card-product.liquid with `chundli_card: true`, so every grid calls one card snippet.
+  Portrait 3:4 photo (top crop); on hover it lifts, zooms and fades to the next colour's photo.
+  Saffron "N colours" badge (2+ colours). Row 1: name (" Kurti" removed) + price. Row 2: fabric + colour dots.
+  Data: Colour/Color option + variant images; metafields custom.fabric (text), custom.swatches (JSON name → hex).
+  The whole card is clickable through a stretched link on the name; quick add (Dawn's modal) sits above it.
+  Styles: css/components.css (.chundli-card*).
+
+  @param {product} [card_product] - The product. When blank, a placeholder card is rendered.
+  @param {boolean} [lazy_load] - Lazy-load the photos. Defaults to `true`.
+  @param {string} [quick_add] - `standard` shows Dawn's quick add; anything else hides it.
+  @param {string} [section_id] - The section ID, used to namespace element IDs.
+
+  @example
+  {% render 'card-product', card_product: product, chundli_card: true, section_id: section.id %}
+{% enddoc %}
+
+{%- liquid
+  assign loading = 'lazy'
+  if lazy_load == false
+    assign loading = 'eager'
+  endif
+  assign img_sizes = '(min-width: 1060px) calc((min(100vw, 1440px) - 140px) / 4), (min-width: 720px) calc((100vw - 90px) / 3), calc((100vw - 42px) / 2)'
+-%}
+
+{%- if card_product and card_product != empty -%}
+  {%- liquid
+    assign card_name = card_product.title | remove: ' Kurti'
+
+    # The colour option, whatever it is called (Colour / Color)
+    assign colour_option = null
+    assign colour_index = 0
+    for opt in card_product.options_with_values
+      assign opt_name = opt.name | downcase
+      if opt_name == 'colour' or opt_name == 'color'
+        assign colour_option = opt
+        assign colour_index = forloop.index0
+        break
+      endif
+    endfor
+
+    assign colour_count = 0
+    assign first_colour = ''
+    if colour_option
+      assign colour_count = colour_option.values.size
+      assign first_colour = colour_option.values.first.name
+    endif
+
+    # Hover photo: the first variant image of a different colour, else the product's second image
+    assign main_image = card_product.featured_media.preview_image
+    assign alt_image = null
+    if colour_count > 1
+      for v in card_product.variants
+        if v.options[colour_index] != first_colour and v.featured_image
+          assign alt_image = v.featured_image
+          break
+        endif
+      endfor
+    endif
+    if alt_image == null and card_product.media.size > 1
+      assign alt_image = card_product.media[1].preview_image
+    endif
+    if alt_image.id == main_image.id
+      assign alt_image = null
+    endif
+
+    if first_colour != blank
+      assign main_alt = 'chundli.card.in_colour' | t: product: card_product.title, colour: first_colour
+    else
+      assign main_alt = card_product.featured_media.alt | default: card_product.title
+    endif
+
+    assign fabric = card_product.metafields.custom.fabric.value
+    assign swatches = card_product.metafields.custom.swatches.value
+    assign card_id = 'ChundliCard-' | append: section_id | append: '-' | append: card_product.id
+  -%}
+
+  <div class="chundli-card">
+    <div class="chundli-card__media">
+      {%- if main_image -%}
+        {{
+          main_image
+          | image_url: width: 720
+          | image_tag:
+            loading: loading,
+            widths: '240, 360, 480, 600, 720',
+            sizes: img_sizes,
+            alt: main_alt,
+            class: 'chundli-card__img'
+        }}
+        {%- if alt_image -%}
+          {{
+            alt_image
+            | image_url: width: 720
+            | image_tag:
+              loading: 'lazy',
+              widths: '240, 360, 480, 600, 720',
+              sizes: img_sizes,
+              alt: '',
+              class: 'chundli-card__img chundli-card__img--alt'
+          }}
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-apparel-1' | placeholder_svg_tag: 'chundli-card__img chundli-card__placeholder' }}
+      {%- endif -%}
+      {%- if colour_count > 1 -%}
+        <span class="chundli-card__badge">{{ 'chundli.card.colours' | t: count: colour_count }}</span>
+      {%- endif -%}
+      {%- if card_product.available == false -%}
+        <span class="chundli-card__badge chundli-card__badge--soldout">{{ 'products.product.sold_out' | t }}</span>
+      {%- endif -%}
+    </div>
+
+    <div class="chundli-card__row">
+      <h3 class="chundli-card__name">
+        <a class="chundli-card__link" id="{{ card_id }}" href="{{ card_product.url }}">{{ card_name | escape }}</a>
+      </h3>
+      <span class="chundli-card__price">
+        {%- if card_product.compare_at_price > card_product.price -%}
+          <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+        {%- endif -%}
+        {%- if card_product.price_varies -%}
+          {{-
+            'products.product.price.from_price_html'
+            | t: price: card_product.price_min
+            | money_without_trailing_zeros
+          -}}
+        {%- else -%}
+          {{- card_product.price | money_without_trailing_zeros -}}
+        {%- endif -%}
+        {%- if card_product.compare_at_price > card_product.price -%}
+          <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+          <s class="chundli-card__compare">{{ card_product.compare_at_price | money_without_trailing_zeros }}</s>
+        {%- endif -%}
+      </span>
+    </div>
+
+    {%- if fabric != blank or colour_count > 0 -%}
+      <div class="chundli-card__row chundli-card__sub">
+        <span>{{ fabric | escape }}</span>
+        {%- if colour_count > 0 -%}
+          {%- liquid
+            assign colour_names = colour_option.values | map: 'name' | join: ', '
+          -%}
+          <span
+            class="chundli-card__dots"
+            role="img"
+            aria-label="{{ 'chundli.card.colours_label' | t: colours: colour_names | escape }}"
+          >
+            {%- for value in colour_option.values -%}
+              {%- liquid
+                assign dot = ''
+                if swatches
+                  assign dot = swatches[value.name]
+                endif
+                if dot == blank and value.swatch.color
+                  assign dot = value.swatch.color
+                endif
+              -%}
+              <i
+                class="chundli-card__dot"
+                {% if dot != blank %}
+                  style="background: {{ dot | escape }};"
+                {% elsif value.swatch.image %}
+                  style="background: url('{{ value.swatch.image | image_url: width: 30 }}') center / cover;"
+                {% endif %}
+                title="{{ value.name | escape }}"
+              ></i>
+            {%- endfor -%}
+          </span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if quick_add == 'standard' -%}
+      {%- assign product_form_id = 'quick-add-' | append: section_id | append: card_product.id -%}
+      <div class="chundli-card__quick quick-add no-js-hidden">
+        {%- if card_product.variants_count > 1 -%}
+          <modal-opener data-modal="#QuickAdd-{{ card_product.id }}">
+            <button
+              id="{{ product_form_id }}-submit"
+              type="submit"
+              name="add"
+              class="quick-add__submit ctm-button btn-ghost chundli-card__quick-btn"
+              aria-haspopup="dialog"
+              aria-labelledby="{{ product_form_id }}-submit {{ card_id }}"
+              data-product-url="{{ card_product.url }}"
+            >
+              {{ 'products.product.choose_options' | t }}
+              {%- render 'loading-spinner' -%}
+            </button>
+          </modal-opener>
+          <quick-add-modal id="QuickAdd-{{ card_product.id }}" class="quick-add-modal">
+            <div
+              role="dialog"
+              aria-label="{{ 'products.product.choose_product_options' | t: product_name: card_product.title | escape }}"
+              aria-modal="true"
+              class="quick-add-modal__content global-settings-popup"
+              tabindex="-1"
+            >
+              <button
+                id="ModalClose-{{ card_product.id }}"
+                type="button"
+                class="quick-add-modal__toggle"
+                aria-label="{{ 'accessibility.close' | t }}"
+              >
+                {{- 'icon-close.svg' | inline_asset_content -}}
+              </button>
+              <div id="QuickAddInfo-{{ card_product.id }}" class="quick-add-modal__content-info"></div>
+            </div>
+          </quick-add-modal>
+        {%- else -%}
+          <product-form data-section-id="{{ section_id }}">
+            {%- form 'product',
+              card_product,
+              id: product_form_id,
+              class: 'form',
+              novalidate: 'novalidate',
+              data-type: 'add-to-cart-form'
+            -%}
+              <input
+                type="hidden"
+                name="id"
+                value="{{ card_product.selected_or_first_available_variant.id }}"
+                class="product-variant-id"
+                {% if card_product.selected_or_first_available_variant.available == false %}
+                  disabled
+                {% endif %}
+              >
+              <button
+                id="{{ product_form_id }}-submit"
+                type="submit"
+                name="add"
+                class="quick-add__submit ctm-button btn-ghost chundli-card__quick-btn"
+                aria-labelledby="{{ product_form_id }}-submit {{ card_id }}"
+                aria-live="polite"
+                {% if card_product.selected_or_first_available_variant.available == false %}
+                  disabled
+                {% endif %}
+              >
+                <span>
+                  {%- if card_product.selected_or_first_available_variant.available -%}
+                    {{ 'products.product.add_to_cart' | t }}
+                  {%- else -%}
+                    {{ 'products.product.sold_out' | t }}
+                  {%- endif -%}
+                </span>
+                <span class="sold-out-message hidden">{{ 'products.product.sold_out' | t }}</span>
+                {%- render 'loading-spinner' -%}
+              </button>
+            {%- endform -%}
+          </product-form>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+{%- else -%}
+  {%- comment -%} Placeholder card (no product picked yet) {%- endcomment -%}
+  <div class="chundli-card chundli-card--placeholder">
+    <div class="chundli-card__media">
+      {{ 'product-apparel-1' | placeholder_svg_tag: 'chundli-card__img chundli-card__placeholder' }}
+    </div>
+    <div class="chundli-card__row">
+      <h3 class="chundli-card__name">{{ 'onboarding.product_title' | t }}</h3>
+      <span class="chundli-card__price">{{ 1999 | money_without_trailing_zeros }}</span>
+    </div>
+  </div>
+{%- endif -%}

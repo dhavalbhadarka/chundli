@@ -1,0 +1,230 @@
+{%- comment -%}
+  Chundli "Featured kurtis" (docs/figma-brief.md → Featured Kurtis; preview lines 678–685, CSS 239–260).
+  Section head + product grid (2 → 3 at 720px → 4 at 1060px) + centred "View all N styles" button.
+  Cards: Dawn's card-product with `chundli_card: true` (snippets/custom-card-chundli.liquid).
+  N = the collection's live product count. Styles: css/components.css (.chundli-sec-head, .chundli-grid, .chundli-card*).
+{%- endcomment -%}
+
+{%- if section.settings.enable_quick_add -%}
+  {{ 'quick-add.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- style -%}
+  /* .chundli-featured-padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  @media screen and (max-width: 989px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign featured = section.settings.collection
+  assign heading_id = 'FeaturedHeading-' | append: section.id
+  assign quick_add = 'none'
+  if section.settings.enable_quick_add
+    assign quick_add = 'standard'
+  endif
+  assign total = featured.products_count
+  assign view_all_url = featured.url | default: routes.all_products_collection_url
+-%}
+
+<div
+  class="chundli-featured chundli-featured-padding section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient {{ section.settings.custom_class | escape }}"
+>
+  <div class="page-width">
+    <div class="chundli-sec-head">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <div class="content">
+            <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          </div>
+        {%- endif -%}
+        <div class="ctm-title title-wine">
+          <h2 id="{{ heading_id }}">
+            {{- section.settings.heading | escape -}}
+            {%- if section.settings.heading_em != blank %}
+              <em>{{ section.settings.heading_em | escape }}</em>
+            {%- endif -%}
+          </h2>
+        </div>
+      </div>
+      {%- if section.settings.show_view_all_link and total > 0 -%}
+        <div class="content">
+          <a class="link-more" href="{{ view_all_url }}">
+            <span class="link-more__text">{{ 'chundli.collection.view_all' | t: count: total }}</span>
+            <span class="link-more__arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <ul class="chundli-grid" role="list" aria-labelledby="{{ heading_id }}">
+      {%- if featured != blank and total > 0 -%}
+        {%- for product in featured.products limit: section.settings.products_to_show -%}
+          <li class="chundli-grid__item">
+            {%- liquid
+              assign lazy = true
+              if forloop.index <= 2
+                assign lazy = false
+              endif
+            -%}
+            {% render 'card-product',
+              card_product: product,
+              chundli_card: true,
+              lazy_load: lazy,
+              quick_add: quick_add,
+              section_id: section.id,
+              product_view_context: 'collection'
+            %}
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..section.settings.products_to_show) -%}
+          <li class="chundli-grid__item">
+            {% render 'card-product', chundli_card: true, section_id: section.id %}
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+
+    {%- if section.settings.show_view_all_button and total > 0 -%}
+      <div class="chundli-featured__more">
+        <a class="ctm-button btn-ghost" href="{{ view_all_url }}">
+          {{- 'chundli.collection.view_all_styles' | t: count: total -}}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Chundli featured products",
+  "tag": "section",
+  "class": "chundli-featured-section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Shop the range"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured"
+    },
+    {
+      "type": "text",
+      "id": "heading_em",
+      "label": "Heading, italic part",
+      "default": "kurtis"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all_link",
+      "label": "Show \"View all N →\" link",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all_button",
+      "label": "Show \"View all N styles\" button",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_quick_add",
+      "label": "Enable quick add",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Desktop Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 75
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 75
+    },
+    {
+      "type": "header",
+      "content": "Mobile Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top (mobile)",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom (mobile)",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Extra CSS Class"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Chundli featured products"
+    }
+  ]
+}
+{% endschema %}

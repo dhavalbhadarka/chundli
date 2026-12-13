@@ -1,0 +1,234 @@
+/*
+  Reusable UI components. Built once, reused by every section.
+  Named .ctm-button (not .button) because Dawn's own .button carries heavy pseudo-element styling.
+*/
+
+/* ---------- Buttons ----------
+   Base: shape and type only. Preview .btn: min-height 48px, padding .8em 1.6em, 2px radius,
+   Geist Medium 13px capitals, .16em tracking. Variants carry colour only. */
+.ctm-button {
+  @apply relative overflow-hidden inline-flex items-center justify-center gap-8 min-h-48 w-fit px-21 py-10 rounded-btn border border-transparent font-body text-13 leading-18 font-medium tracking-label uppercase text-center no-underline cursor-pointer active:translate-y-1;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    transform 0.12s;
+}
+/* Wine button, Ivory text, Mulberry on hover: on Paper and Ivory grounds */
+.btn-wine {
+  @apply bg-wine text-ivory hover:bg-mulberry;
+}
+/* Saffron button, Ink text, Marigold on hover: on Wine grounds only */
+.btn-saffron {
+  @apply bg-saffron text-ink hover:bg-marigold;
+}
+/* Outlined on Wine (hero "Shop cotton") */
+.btn-ghost-light {
+  @apply bg-wine border-ivory/45 text-ivory hover:border-ivory;
+}
+/* Outlined on Paper ("View all 11 styles") */
+.btn-ghost {
+  @apply bg-transparent border-khadi text-wine hover:border-wine;
+}
+/* Light sweep across filled buttons on hover (preview .btn--primary::after) */
+.btn-shine::after {
+  @apply absolute top-0 -left-3/5 h-full w-2/5 pointer-events-none;
+  content: '';
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.6), transparent);
+  transform: skewX(-20deg);
+}
+.btn-shine:hover::after {
+  animation: shine 0.8s ease;
+}
+
+/* ---------- Eyebrow: small capitals with a dot ---------- */
+.eyebrow {
+  @apply inline-flex items-start gap-8 m-0 font-body text-13 leading-20 font-medium tracking-eyebrow uppercase text-stone;
+}
+.eyebrow::before {
+  @apply size-6 shrink-0 rounded-full bg-saffron;
+  content: '';
+  margin-top: calc(0.75em - 3px);
+}
+/* On Wine: saffron text and dot */
+.eyebrow.eyebrow-saffron {
+  @apply text-saffron;
+}
+
+/* ---------- "Shop All →" style text link ---------- */
+.link-more,
+.content a.link-more {
+  @apply inline-flex items-baseline gap-6 text-wine font-medium text-15 leading-22 pb-3 whitespace-nowrap no-underline hover:text-mulberry;
+  /* The line is a background, so it can wipe out to the right and redraw from the left on hover */
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: color 0.25s ease;
+}
+.link-more:hover {
+  animation: link-wipe 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.link-more__arrow {
+  @apply inline-block;
+  transition: translate 0.3s ease;
+}
+.link-more:hover .link-more__arrow {
+  @apply translate-x-5;
+}
+@keyframes link-wipe {
+  0% {
+    background-position: 100% 100%;
+    background-size: 100% 1px;
+  }
+  45% {
+    background-position: 100% 100%;
+    background-size: 0 1px;
+  }
+  55% {
+    background-position: 0 100%;
+    background-size: 0 1px;
+  }
+  100% {
+    background-position: 0 100%;
+    background-size: 100% 1px;
+  }
+}
+
+/* ---------- Text field ---------- */
+.ctm-field {
+  @apply min-h-44 px-16 border border-khadi rounded-btn bg-ivory text-ink text-16 placeholder:text-stone;
+}
+/* On Wine (sign-up band) */
+.ctm-field.field-on-wine {
+  @apply bg-wine border-ivory/35 text-ivory placeholder:text-ivory/60;
+}
+
+/* ---------- Store detail placeholder ----------
+   Shown only in the theme editor (request.design_mode) while a store detail is empty. */
+.detail-fill {
+  @apply bg-saffron/16 border border-dashed border-marigold rounded-5 px-4 text-ink font-medium;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ---------- Line icons (snippets/icons.liquid) ----------
+   Preview .ic: no fill, 1.6 stroke in the text colour, round caps and joins. */
+.icon-line {
+  @apply shrink-0 fill-none stroke-current;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Section head: eyebrow + heading on the left, "View all →" link bottom-right ----------
+   Preview .sec-head (home sections and grids). */
+.chundli-sec-head {
+  @apply flex flex-wrap justify-between items-end gap-x-20 gap-y-12 mb-24;
+}
+.chundli-sec-head .eyebrow {
+  @apply mb-2;
+}
+
+/* ---------- Product grid (featured, later collection/search) — preview .grid ----------
+   2 → 3 (720px) → 4 (1060px) columns; row gap 14→28, column gap 12→22, stepped across breakpoints. */
+.chundli-grid {
+  @apply grid grid-cols-2 720:grid-cols-3 1060:grid-cols-4 gap-x-12 gap-y-14 768:gap-x-16 768:gap-y-20 1024:gap-x-22 1024:gap-y-28 m-0 p-0 list-none;
+}
+.chundli-grid__item {
+  @apply min-w-0;
+}
+
+/* ---------- Chundli product card (snippets/custom-card-chundli.liquid) — preview .card ---------- */
+.chundli-card {
+  @apply relative grid gap-8 content-start;
+}
+@supports (animation-timeline: view()) {
+  .chundli-card {
+    animation: fadein linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+.chundli-card__media {
+  @apply relative rounded-card overflow-hidden bg-ivory aspect-[3/4];
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.chundli-card__img {
+  @apply absolute inset-0 size-full object-cover object-top;
+  transition:
+    transform 0.6s ease,
+    opacity 0.35s;
+}
+.chundli-card__img--alt {
+  @apply opacity-0;
+}
+.chundli-card__placeholder {
+  @apply fill-ink/20;
+}
+@media (hover: hover) {
+  .chundli-card:hover .chundli-card__media {
+    @apply -translate-y-5 shadow-card;
+  }
+  .chundli-card:hover .chundli-card__img {
+    @apply scale-104;
+  }
+  .chundli-card:hover .chundli-card__img--alt {
+    @apply opacity-100;
+  }
+  .chundli-card:hover .chundli-card__name {
+    @apply text-mulberry;
+  }
+}
+.chundli-card__badge {
+  @apply absolute top-10 left-10 z-1 rounded-btn bg-saffron text-ink px-8 py-3 font-body font-medium text-11 leading-16 tracking-announce uppercase;
+}
+.chundli-card__badge--soldout {
+  @apply left-auto right-10 bg-ivory;
+}
+.chundli-card__row {
+  @apply flex justify-between items-baseline gap-10;
+}
+.chundli-card .chundli-card__name {
+  @apply m-0 font-heading font-normal text-21 leading-24 1024:text-22 1024:leading-26 text-wine min-w-0;
+  transition: color 0.2s;
+}
+.chundli-card__link {
+  @apply text-inherit no-underline;
+}
+/* Whole card clickable; quick add sits above the stretched link */
+.chundli-card__link::after {
+  @apply absolute inset-0 z-1;
+  content: '';
+}
+.chundli-card__link:focus-visible {
+  @apply outline-none;
+}
+.chundli-card:has(.chundli-card__link:focus-visible) .chundli-card__media {
+  @apply outline-2 outline-offset-3 outline-wine;
+}
+.chundli-card__price {
+  @apply whitespace-nowrap font-body font-medium text-16 leading-24 text-ink;
+}
+.chundli-card__compare {
+  @apply ml-4 font-normal text-14 text-stone;
+}
+.chundli-card__sub {
+  @apply font-body text-14 leading-20 text-stone;
+}
+.chundli-card__dots {
+  @apply flex flex-none gap-5;
+}
+.chundli-card__dot {
+  @apply block size-13 rounded-full border border-black/18 bg-sand;
+}
+.chundli-card__quick {
+  @apply relative z-2 mt-4;
+}
+.chundli-card__quick-btn {
+  @apply w-full;
+}
+
+/* Featured section: centred "View all N styles" button under the grid */
+.chundli-featured__more {
+  @apply flex justify-center mt-28 1024:mt-40;
+}

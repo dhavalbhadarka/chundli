@@ -1,6 +1,6 @@
 # File Edit Reference
 
-Quick lookup: before editing/searching for any file, check its status and description here first. Full-repo snapshot, taken <date>.
+Quick lookup: before editing/searching for any file, check its status and description here first. Full-repo snapshot, taken 2026-12-13 (Chundli on Dawn + Tailwind v4).
 
 ## ⚠️ Maintenance rule — keep this file current
 
@@ -16,59 +16,88 @@ Quick lookup: before editing/searching for any file, check its status and descri
 
 ## sections/ — 🟢 EDITABLE (project-authored)
 
-| File | What it renders |
-|---|---|
-| _(none yet — add a row per custom-\* section as it's built)_ | |
+| File                              | What it renders                                                                                                                                                                                                                                                                                                                                                                       |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `custom-header.liquid`            | 2026-12-13/14. Sticky ivory header (header group, replaces Dawn `header`): nav + "Shop" mega menu with counts and up to 2 image cards (blocks), centred logo, Search, Bag (keeps Dawn's `#cart-icon-bubble`); slide-in phone menu with fabric pills, support/about menus, contact details. JS `<custom-header>` in `assets/custom.js`; styles `.chundli-header*` in `css/layout.css`. |
+| `custom-footer.liquid`            | 2026-12-13/14. Wine footer (footer group, replaces Dawn `footer`): brand column (logo, blurb, contact details) + menu-column blocks (accordions under 640px) + © line and payment icons. JS `<custom-footer>`; styles `.chundli-footer*` in `css/layout.css`.                                                                                                                         |
+| `custom-featured-products.liquid` | 2026-12-14. "Featured kurtis": section head ("View all N →"), product grid 2→3 (720)→4 (1060) from a collection, centred "View all N styles" button; N = live product count. Cards via `card-product` + `chundli_card: true`; optional Dawn quick add. Styles `.chundli-grid`, `.chundli-card*`, `.chundli-featured__more` in `css/components.css`.                                   |
+| `custom-newsletter.liquid`        | 2026-12-14. Wine sign-up band: brand pattern (hidden <760px), eyebrow, heading + saffron italic, text, Shopify customer form (`newsletter` tag), inline success/error line after reload. No JS. Styles `.chundli-signup*` in `css/utilities.css`.                                                                                                                                     |
+| `custom-page-banner.liquid`       | 2026-12-14. Shared banner for the 10 help/about pages: breadcrumb (Home / group / page), group eyebrow, H1 + italic word (defaults to the page title), lede, phone/tablet help chips. Styles `.chundli-pbanner*`, `.chundli-crumb*` in `css/layout.css`.                                                                                                                              |
+| `custom-contact.liquid`           | 2026-12-14. Contact Us body: help side menu, 3 contact cards (Store details), Shopify contact form (name, email, phone, order number, topic, message), Quick answers (blocks), Business details, Grievance officer. Styles `.chundli-doclay*` (`css/layout.css`), `.chundli-contact*` (`css/utilities.css`).                                                                          |
+| `custom-story-intro.liquid`       | 2026-12-14. Our Story intro: heading + italic part, richtext, button, 2 portrait photos (second offset 44px). Styles `.chundli-story*`.                                                                                                                                                                                                                                               |
+| `custom-values.liquid`            | 2026-12-14. Value cards (block per card, auto-fit grid). Styles `.chundli-values*`.                                                                                                                                                                                                                                                                                                   |
+| `custom-page-content.liquid`      | 2026-12-14. Heading + the Shopify page's own content; editor-only placeholder when empty. Styles `.chundli-pcontent*`.                                                                                                                                                                                                                                                                |
+| `custom-cta-band.liquid`          | 2026-12-14. Rounded wine CTA box: heading + saffron italic, text, saffron + ivory-outline buttons. Styles `.chundli-cta*`.                                                                                                                                                                                                                                                            |
+| `custom-hero.liquid`              | 2026-12-14. Homepage hero: wine band with the brand pattern, eyebrow, two-line H1, text, two buttons, up to 3 product "plate" blocks (live name + price, optional image/label override). CSS-only load/float animation. Styles `.chundli-hero*`, `.chundli-plate*` in `css/utilities.css`.                                                                                            |
+| `custom-marquee.liquid`           | 2026-12-14. Saffron band of scrolling serif phrases (one block per phrase), list rendered twice for a seamless loop (copy `aria-hidden`). Speed + pause-on-hover settings. Styles `.chundli-marquee*`.                                                                                                                                                                                |
+| `custom-fabric-tiles.liquid`      | 2026-12-14. "Shop by fabric": section head + up to 4 collection tiles; "N styles · from ₹X" computed live from each collection. Styles `.chundli-sec-head` (`css/components.css`), `.chundli-tiles`, `.chundli-tile*`.                                                                                                                                                                |
 
 ## sections/ — 🔴 DAWN ORIGINAL — DO NOT EDIT
 
 Standard Dawn theme sections — extend via a new `custom-*` file instead of touching these. List them out once the theme is scaffolded (`announcement-bar.liquid`, `header.liquid`, `footer.liquid`, `main-product.liquid`, etc.).
 
+🟡 **Dawn sections with the team schema trio added (carve-out):** `announcement-bar.liquid` — 2026-12-14: `padding_*` + `custom_class` settings, color scheme default `scheme-3`; markup otherwise Dawn's. Styling in `css/utilities.css`.
+
 🟡 **EDIT WITH CAUTION** — `header-group.json`, `footer-group.json`: real saved merchant customizer data, not source code. Don't hand-edit content; check saved range-setting values before changing schema min/max/step.
 
 ## snippets/ — 🟢 EDITABLE (project-authored)
 
-| File | What it renders |
-|---|---|
-| _(none yet)_ | |
+| File                         | What it renders                                                                                                                                                                                                                                                           |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `custom-card-chundli.liquid` | 2026-12-14. The Chundli product card (3:4 photo, hover to next colour, "N colours" badge, name/price row, fabric + colour dots from `custom.fabric` / `custom.swatches`, optional Dawn quick add). Only rendered through `card-product.liquid` with `chundli_card: true`. |
+| `custom-help-nav.liquid`     | 2026-12-14. Help/about menu from Theme settings → Help pages (`help_support_menu`, `help_about_menu`): `side` (sticky side menu, ≥1000px) or `chips` (scrolling row, <1000px); current page `aria-current`.                                                               |
+| `logo.liquid`                | Chundli horizontal lock-up as inline SVG in `currentColor` (centre dot stays saffron).                                                                                                                                                                                    |
+| `icons.liquid`               | One line icon from the preview set by `name` (mail, whatsapp, instagram, clock, search, menu, caret, truck, return); always `aria-hidden`.                                                                                                                                |
+| `store-detail.liquid`        | One store detail from Theme settings → Store details; dashed placeholder in the theme editor when empty, nothing on the live store.                                                                                                                                       |
 
 ## snippets/ — 🔴 DAWN ORIGINAL — DO NOT EDIT
+
+🟡 **Documented exception:** `card-product.liquid` — 2026-12-14: one `{% doc %}` param (`chundli_card`) and an `if chundli_card` → `render 'custom-card-chundli'` / `else` wrapper around Dawn's untouched card, both marked `Chundli: card-layout hook`. No other edits.
 
 List Dawn's stock snippets here once identified for this project (`card-product.liquid`, `facets.liquid`, `price.liquid`, etc.) — reuse via `render`, don't rebuild.
 
 ## assets/
 
 🟢 **EDITABLE**:
-- `custom.js` — the ONE shared file for all team-authored JS (sliders, accordions, popups, cart interactions for every `custom-*` section). Never create per-section JS files.
+
+- `chundli-pattern.svg` — 2026-12-14, the brand pattern (copied from `chundli-website/…/Website-Banner-Background-1920x800.svg`), used as the hero background.
+- `chundli-pattern.svg` is also used by the sign-up band.
+- `custom.js` — created 2026-12-13, loaded in `theme.liquid`. The ONE shared file for all team-authored JS (sliders, accordions, popups, cart interactions for every `custom-*` section). Never create per-section JS files.
 
 🟡 **EDIT WITH CAUTION**:
+
 - `application.css.liquid` — BUILD OUTPUT (Tailwind-compiled from `css/application.css`). Never hand-edit; edit the source and let the watcher regenerate this.
+
+🟡 **Documented exception:** `base.css` (Dawn) — its heading (`h1`–`h6`, `.h0`–`.h5`), `blockquote` and `.caption` rules are commented out (not deleted), marked `Chundli: Dawn typography commented out`, per tailwind-css skill §1.4/§1.8. Typography now lives in `css/base.css`. No other edits to this file.
 
 🔴 **DAWN ORIGINAL — DO NOT EDIT** — all Dawn component JS (`cart.js`, `global.js`, `product-form.js`, `facets.js`, `predictive-search.js`, `theme-editor.js`, `media-gallery.js`, `product-modal.js`, `quick-order-list.js`, `search-form.js`, `share.js`, etc.), all Dawn component/section CSS (`component-*.css`, `section-*.css`), all Dawn icon SVGs, and other stock assets.
 
 ## css/ — 🟢 EDITABLE (project's own Tailwind v4 source)
 
-| File | What it contains |
-|---|---|
-| `application.css` | Entry point — `@import`s the other files, compiles to `assets/application.css.liquid` |
-| `base.css` | Base element rules (typography defaults, `h1`–`h6`, `p`, etc.) |
-| `components.css` | Reusable component classes shared across custom sections |
-| `layout.css` | Page-level layout/grid utilities |
-| `utilities.css` | Custom utility classes beyond Tailwind's defaults |
+| File              | What it contains                                                                                                                                                                                                                          |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `application.css` | Entry point: Tailwind import, every Chundli token in `@theme` (colours, fonts, tracking, radii, shadows, breakpoints, animations), `text-*`/`rounded-*` px utilities, then the imports below. Compiles to `assets/application.css.liquid` |
+| `base.css`        | Body, `h1`–`h6`/`.h0`–`.h6`, `p`, `a`, `img`; `.ctm-title` + `title-*` and `.content` + `content-*` wrappers; `.page-width` 18px gutter; focus ring; reduced motion                                                                       |
+| `components.css`  | `.ctm-button` + `btn-wine`/`btn-saffron`/`btn-ghost`/`btn-ghost-light`/`btn-shine`, `.eyebrow`, `.link-more`, `.ctm-field`, `.detail-fill`                                                                                                |
+| `layout.css`      | Header, footer, nav (empty until those sections are built)                                                                                                                                                                                |
+| `utilities.css`   | Helpers + Dawn default-section overrides (announcement bar)                                                                                                                                                                               |
 
 Tailwind watcher (`npm run build`) must be running for changes here to reach the compiled output.
 
 ## layout/
 
 🟡 **EDIT WITH CAUTION**:
-- `theme.liquid` — Dawn's original layout shell (`<head>`, global scripts, font preloads). Sitewide performance concerns (preload/preconnect/font-display, new global tags) are legitimately edited here per the performance skill — don't restructure Dawn's existing logic, only add/adjust head-level tags and global hooks.
+
+- `theme.liquid` — Dawn's original layout shell (`<head>`, global scripts, font preloads). 2026-12-13: theme-color `#4A1526`; Google Fonts (Instrument Serif, Geist) with preconnect; `custom.js` script tag, after `application.css`. Sitewide performance concerns (preload/preconnect/font-display, new global tags) are legitimately edited here per the performance skill — don't restructure Dawn's existing logic, only add/adjust head-level tags and global hooks.
 - `password.liquid` — Dawn's password-page layout, same caution as above.
 
 ## config/
 
 🟡 **EDIT WITH CAUTION**:
+
 - `settings_schema.json` — theme-wide settings (colors, typography, layout). Adding a new setting is fine; changing/removing an existing one risks breaking a merchant's saved value — review existing client settings first.
-- `settings_data.json` — real live merchant configuration. Never commit client-specific live data.
+- `settings_data.json` — real live merchant configuration. Never commit client-specific live data. 2026-12-13: `current` turned from the "Dawn" preset name into an object holding the 5 Chundli colour schemes (Paper, Ivory, Wine, Saffron, Blush) and `page_width: 1240`.
+- `settings_schema.json` 2026-12-13: `page_width` range step 100 → 10 (so 1240 is valid).
 
 ## templates/
 
@@ -84,11 +113,12 @@ Tailwind watcher (`npm run build`) must be running for changes here to reach the
 
 ## docs/ — 🟢 EDITABLE (project documentation)
 
-| File | What it contains |
-|---|---|
-| `figma-brief.md` | Section-by-section implementation brief derived from Figma (Phase 2 of the build workflow) |
-| `site-speed-optimizations.md` | Log of performance changes made, what was checked-and-skipped, and why |
-| `file-edit-reference.md` | This file — repo-wide edit-safety map + one-line description per file |
+| File                          | What it contains                                                                            |
+| ----------------------------- | ------------------------------------------------------------------------------------------- |
+| `figma-brief.md`              | Section-by-section implementation brief derived from Figma (Phase 2 of the build workflow)  |
+| `tailwind-cheatsheet.md`      | Token and class lookup for this project (colours, fonts, breakpoints, typography, wrappers) |
+| `site-speed-optimizations.md` | Log of performance changes made, what was checked-and-skipped, and why                      |
+| `file-edit-reference.md`      | This file — repo-wide edit-safety map + one-line description per file                       |
 
 ---
 

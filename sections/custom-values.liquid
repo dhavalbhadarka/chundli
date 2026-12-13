@@ -1,0 +1,174 @@
+{%- comment -%}
+  Chundli value cards (docs/figma-brief.md → Our Story, part 2; preview lines 1013–1018, CSS 542–545).
+  Panel cards in an auto-fit grid (min 210px): serif title + short text. One block per card.
+  Styles: css/utilities.css (.chundli-values*).
+{%- endcomment -%}
+
+{%- style -%}
+  /* .chundli-values-padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  @media screen and (max-width: 989px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- if section.blocks.size > 0 -%}
+  <div
+    class="chundli-values chundli-values-padding section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient {{ section.settings.custom_class | escape }}"
+  >
+    <div class="page-width">
+      <ul class="chundli-values__list" role="list" aria-label="{{ section.settings.label | escape }}">
+        {%- for block in section.blocks -%}
+          <li class="chundli-values__card" {{ block.shopify_attributes }}>
+            {%- if block.settings.title != blank -%}
+              <div class="ctm-title title-wine">
+                <h3 class="chundli-values__title">{{ block.settings.title | escape }}</h3>
+              </div>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <div class="content content-soft chundli-values__text">{{ block.settings.text }}</div>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Chundli value cards",
+  "tag": "section",
+  "class": "chundli-values-section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Accessible name",
+      "info": "Not shown. Read out by screen readers.",
+      "default": "What we stand for"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "header",
+      "content": "Mobile Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top (mobile)",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom (mobile)",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Extra CSS Class"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Value card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Fabric first"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Cotton for everyday ease, silk and chanderi for occasions, chiffon for flow. Every product page lists its fabric.</p>"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Chundli value cards",
+      "blocks": [
+        {
+          "type": "value",
+          "settings": {
+            "title": "Fabric first",
+            "text": "<p>Cotton for everyday ease, silk and chanderi for occasions, chiffon for flow. Every product page lists its fabric.</p>"
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "title": "Sizes S to 3XL",
+            "text": "<p>Every style lists the sizes it comes in, so you can find yours at a glance.</p>"
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "title": "Fair prices",
+            "text": "<p>Kurtis from ₹999, with taxes included in the price you see.</p>"
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "title": "Real help",
+            "text": "<p>Not sure about fit or fabric? <a href=\"/pages/contact\" title=\"Contact Us\">Message us</a> before you order.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,74 @@
+{% doc %}
+  The help and about pages' menu (docs/figma-brief.md → Contact Us, "Shell"; preview CSS 414–427).
+  Reads the two menus from Theme settings → Help pages (help_support_menu, help_about_menu).
+  - `side`: two titled groups for the sticky side menu (shown from 1000px); the current page has aria-current.
+  - `chips`: every link in one row of scrolling chips (shown under 1000px, inside the page banner).
+  Styles: css/layout.css (.chundli-help-side*, .chundli-help-chips*).
+
+  @param {string} [variant] - `side` (default) or `chips`.
+
+  @example
+  {% render 'custom-help-nav', variant: 'chips' %}
+{% enddoc %}
+
+{%- liquid
+  # A link_list theme setting returns the menu; fall back to a lookup if a handle string comes back
+  assign support_menu = settings.help_support_menu
+  if support_menu.links == null and support_menu != blank
+    assign support_menu = linklists[settings.help_support_menu]
+  endif
+  assign about_menu = settings.help_about_menu
+  if about_menu.links == null and about_menu != blank
+    assign about_menu = linklists[settings.help_about_menu]
+  endif
+  assign link_count = support_menu.links.size | plus: about_menu.links.size
+-%}
+
+{%- if link_count > 0 -%}
+  {%- if variant == 'chips' -%}
+    <nav class="chundli-help-chips" aria-label="{{ 'chundli.help.nav_label' | t }}">
+      <ul class="chundli-help-chips__list" role="list">
+        {%- for menu in (1..2) -%}
+          {%- if forloop.first -%}{%- assign m = support_menu -%}{%- else -%}{%- assign m = about_menu -%}{%- endif -%}
+          {%- for link in m.links -%}
+            <li>
+              <a
+                class="chundli-help-chips__link"
+                href="{{ link.url }}"
+                {% if link.current %}
+                  aria-current="page"
+                {% endif %}
+              >
+                {{- link.title | escape -}}
+              </a>
+            </li>
+          {%- endfor -%}
+        {%- endfor -%}
+      </ul>
+    </nav>
+  {%- else -%}
+    <nav class="chundli-help-side" aria-label="{{ 'chundli.help.nav_label' | t }}">
+      {%- for menu in (1..2) -%}
+        {%- if forloop.first -%}{%- assign m = support_menu -%}{%- else -%}{%- assign m = about_menu -%}{%- endif -%}
+        {%- if m.links.size > 0 -%}
+          <p class="chundli-help-side__h">{{ m.title | escape }}</p>
+          <ul class="chundli-help-side__list" role="list">
+            {%- for link in m.links -%}
+              <li>
+                <a
+                  class="chundli-help-side__link"
+                  href="{{ link.url }}"
+                  {% if link.current %}
+                    aria-current="page"
+                  {% endif %}
+                >
+                  {{- link.title | escape -}}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      {%- endfor -%}
+    </nav>
+  {%- endif -%}
+{%- endif -%}

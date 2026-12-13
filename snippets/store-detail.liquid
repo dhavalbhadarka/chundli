@@ -1,0 +1,44 @@
+{% doc %}
+  Renders one store detail from Theme settings → Store details (dev-project.md §8.9, §10).
+  - Filled in: the value (as a link for email, WhatsApp and Instagram when `link` is true).
+  - Empty, in the theme editor: a dashed saffron placeholder naming the missing detail.
+  - Empty, on the live store: nothing.
+
+  @param {string} key - The setting name without the store_ prefix: email, whatsapp, instagram, hours, delivery, ...
+  @param {string} [placeholder] - Placeholder text for the theme editor, e.g. "support email"
+  @param {boolean} [link] - Render email / whatsapp / instagram as links. Defaults to false.
+
+  @example
+  {% render 'store-detail', key: 'email', placeholder: 'support email', link: true %}
+{% enddoc %}
+{%- liquid
+  assign setting_key = 'store_' | append: key
+  assign value = settings[setting_key] | strip
+-%}
+{%- if value != blank -%}
+  {%- if link -%}
+    {%- case key -%}
+      {%- when 'email' -%}
+        <a href="mailto:{{ value | escape }}">{{ value | escape }}</a>
+      {%- when 'whatsapp' -%}
+        {%- assign digits = value | remove: ' ' | remove: '+' | remove: '-' | remove: '(' | remove: ')' -%}
+        <a href="https://wa.me/{{ digits | escape }}" target="_blank" rel="noopener">
+          {{- value | escape -}}
+          <span class="sr-only"> {{ 'accessibility.link_messages.new_window' | t }}</span>
+        </a>
+      {%- when 'instagram' -%}
+        {%- assign handle = value | remove: '@' -%}
+        <a href="https://www.instagram.com/{{ handle | escape }}/" target="_blank" rel="noopener">
+          @
+          {{- handle | escape -}}
+          <span class="sr-only"> {{ 'accessibility.link_messages.new_window' | t }}</span>
+        </a>
+      {%- else -%}
+        {{ value | escape }}
+    {%- endcase -%}
+  {%- else -%}
+    {{ value | escape }}
+  {%- endif -%}
+{%- elsif request.design_mode -%}
+  <span class="detail-fill">{{ placeholder | default: key | escape }}</span>
+{%- endif -%}

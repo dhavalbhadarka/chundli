@@ -1,0 +1,50 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "custom-footer",
+      "settings": {},
+      "blocks": {
+        "menu-shop": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": "shop"
+          }
+        },
+        "menu-support": {
+          "type": "menu",
+          "settings": {
+            "heading": "Customer Support",
+            "menu": "support"
+          }
+        },
+        "menu-about": {
+          "type": "menu",
+          "settings": {
+            "heading": "About Chundli",
+            "menu": "about"
+          }
+        }
+      },
+      "block_order": [
+        "menu-shop",
+        "menu-support",
+        "menu-about"
+      ]
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

@@ -1,0 +1,420 @@
+/*
+  Header, footer, navigation and global layout wrappers.
+*/
+
+/* ===================================================================
+   Header (sections/custom-header.liquid) — preview CSS lines 96–177
+   =================================================================== */
+
+/* Sticky: the section wrapper sticks, so the bar stays under the announcement bar until it scrolls away */
+.chundli-header-section:has(.chundli-header.is-sticky) {
+  @apply sticky top-0 z-20;
+}
+.chundli-header {
+  @apply relative block border-b border-khadi;
+}
+.chundli-header__bar {
+  @apply grid items-center min-h-70 gap-6 grid-cols-[auto_1fr_auto] 1000:grid-cols-[1fr_auto_1fr] 1000:gap-16;
+}
+.chundli-header__left {
+  @apply flex items-center self-stretch;
+}
+
+/* Menu button (phones/tablets) */
+.chundli-menu-btn {
+  @apply grid 1000:hidden place-items-center size-44 -ml-10 rounded-full bg-transparent border-0 cursor-pointer text-current;
+}
+
+/* Desktop nav */
+.chundli-nav {
+  @apply hidden 1000:flex items-center self-stretch gap-22;
+}
+.chundli-nav__shop {
+  @apply flex items-center self-stretch;
+}
+.chundli-nav__link {
+  @apply relative inline-flex items-center gap-6 py-6 bg-transparent border-0 cursor-pointer font-body text-12 leading-16 font-medium tracking-label uppercase text-current whitespace-nowrap no-underline hover:text-mulberry aria-[current]:text-mulberry aria-expanded:text-mulberry;
+  transition: color 0.2s;
+}
+/* Gold underline that grows from the left */
+.chundli-nav__link::after {
+  @apply absolute left-0 right-0 bottom-0 h-1 bg-gold scale-x-0 origin-left;
+  content: '';
+  transition: transform 0.3s;
+}
+.chundli-nav__link:hover::after,
+.chundli-nav__link[aria-current]::after,
+.chundli-nav__link[aria-expanded='true']::after {
+  @apply scale-x-100;
+}
+.chundli-nav__caret {
+  @apply size-10;
+  stroke-width: 1.5;
+  transition: transform 0.25s;
+}
+.chundli-nav__link[aria-expanded='true'] .chundli-nav__caret {
+  @apply rotate-180;
+}
+/* "Our Story": only from 1180px */
+.chundli-nav__xl {
+  @apply max-1180:hidden;
+}
+
+/* Logo: the kit lock-up in the text colour. 28px on phones, 25px under 360px, setting on desktop */
+.chundli-logo {
+  @apply block w-fit leading-none text-current justify-self-start 1000:justify-self-center;
+}
+.chundli-logo__svg {
+  @apply block w-auto h-25 360:h-28;
+}
+.chundli-header__bar .chundli-logo__svg {
+  @apply 1000:h-(--logo-height);
+}
+
+/* Search and Bag */
+.chundli-header__actions {
+  @apply flex justify-end items-center gap-10 1000:gap-18 font-body text-12 leading-16 font-medium tracking-label uppercase;
+}
+.chundli-header__search {
+  @apply inline-flex items-center justify-center size-44 1000:size-auto text-current no-underline hover:text-mulberry;
+}
+.chundli-header__search-icon {
+  @apply size-22 1000:hidden;
+}
+.chundli-header__label {
+  @apply max-1000:sr-only;
+}
+/* Bag: Dawn's #cart-icon-bubble. Its contents are swapped by Dawn's JS after cart changes,
+   so the "Bag" word comes from the element's own data-label, which is never swapped. */
+.chundli-bag {
+  @apply relative inline-flex items-center text-current no-underline hover:text-mulberry;
+}
+.chundli-bag::before {
+  content: attr(data-label);
+}
+.chundli-bag .svg-wrapper {
+  @apply hidden;
+}
+.chundli-bag .cart-count-bubble,
+.chundli-bag:not(:has(.cart-count-bubble))::after {
+  @apply static inline-grid place-items-center min-w-20 h-20 ml-4 px-6 rounded-pill bg-saffron text-ink font-body text-12 leading-none font-semibold tracking-normal;
+}
+/* Empty bag shows "0", as in the preview */
+.chundli-bag:not(:has(.cart-count-bubble))::after {
+  content: '0';
+}
+
+/* Mega menu (desktop) */
+.chundli-mega {
+  @apply absolute left-0 right-0 top-full z-20 bg-paper text-ink border-b border-khadi shadow-mega animate-fadein focus:outline-none;
+}
+.chundli-mega__in {
+  @apply grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)] gap-28 1199:gap-56 pt-30 pb-34;
+}
+.chundli-mega__h {
+  @apply mb-10 font-body text-12 leading-16 font-medium tracking-eyebrow uppercase text-stone;
+}
+.chundli-mega__list {
+  @apply list-none m-0 p-0 grid gap-2;
+}
+.chundli-mega__list a {
+  @apply flex justify-between items-baseline gap-12 py-5 font-heading text-22 leading-26 text-ink no-underline hover:text-mulberry aria-[current]:text-mulberry;
+}
+.chundli-mega__list a span {
+  @apply font-body text-13 leading-18 text-stone;
+}
+.chundli-mega__cards {
+  @apply grid grid-cols-2 gap-16;
+}
+.chundli-mcard {
+  @apply relative block rounded-card overflow-hidden aspect-square bg-ivory text-ivory isolate no-underline;
+}
+.chundli-mcard img,
+.chundli-mcard__placeholder {
+  @apply absolute inset-0 size-full object-cover object-top;
+  transition: transform 0.6s ease;
+}
+.chundli-mcard:hover img {
+  @apply scale-105;
+}
+.chundli-mcard::after {
+  @apply absolute inset-0;
+  content: '';
+  background: linear-gradient(to top, rgb(32 8 16 / 0.82), transparent 58%);
+}
+.chundli-mcard__label {
+  @apply absolute left-16 right-16 bottom-12 z-1 flex justify-between items-center font-heading text-24 leading-28;
+}
+.chundli-mcard__label b {
+  @apply font-body text-18 font-normal;
+}
+
+/* Phone/tablet slide-in menu */
+.chundli-mnav {
+  @apply fixed top-0 left-0 bottom-0 z-50 flex flex-col w-[min(380px,88vw)] bg-paper text-ink shadow-drawer invisible 1000:hidden;
+  transform: translateX(-104%);
+  transition:
+    transform 0.32s ease,
+    visibility 0s linear 0.32s;
+}
+.chundli-mnav.is-open {
+  @apply visible;
+  transform: none;
+  transition: transform 0.32s ease;
+}
+.chundli-mnav__head {
+  @apply flex justify-between items-center py-10 pr-14 pl-20 border-b border-khadi;
+}
+.chundli-logo--menu {
+  @apply text-wine;
+}
+.chundli-icon-btn {
+  @apply grid place-items-center size-44 rounded-full border border-khadi bg-transparent cursor-pointer text-22 leading-none text-ink;
+}
+.chundli-mnav__body {
+  @apply flex-1 overflow-y-auto overscroll-contain px-20 pt-6 pb-24;
+}
+.chundli-mnav__main {
+  @apply list-none m-0 px-0 pt-8 pb-14 grid;
+}
+.chundli-mnav__main a {
+  @apply flex justify-between items-baseline gap-12 py-7 font-heading text-27 leading-31 text-ink no-underline aria-[current]:text-mulberry;
+}
+.chundli-mnav__main a span {
+  @apply font-body text-13 leading-18 text-stone;
+}
+.chundli-mnav__group {
+  @apply border-t border-khadi py-16;
+}
+.chundli-mnav__h {
+  @apply mb-8 font-body text-12 leading-16 font-medium tracking-eyebrow uppercase text-stone;
+}
+.chundli-mnav__fab {
+  @apply list-none m-0 p-0 flex flex-wrap gap-8;
+}
+.chundli-mnav__fab a {
+  @apply inline-flex items-center gap-6 min-h-40 px-14 border border-khadi rounded-pill text-14 leading-20 text-ink no-underline;
+}
+.chundli-mnav__fab a span {
+  @apply text-12 text-stone;
+}
+.chundli-mnav__fab a[aria-current] {
+  @apply bg-wine text-ivory border-wine;
+}
+.chundli-mnav__fab a[aria-current] span {
+  @apply text-inherit opacity-70;
+}
+.chundli-mnav__list {
+  @apply list-none m-0 p-0 grid;
+}
+.chundli-mnav__list a {
+  @apply block py-8 text-16 leading-24 text-ink no-underline aria-[current]:text-mulberry;
+}
+.chundli-scrim {
+  @apply fixed inset-0 z-49 bg-shade/50 animate-fadein 1000:hidden;
+}
+
+/* Contact list (phone menu and footer): icon + store detail */
+.chundli-contact {
+  @apply list-none m-0 p-0 grid gap-10;
+}
+.chundli-contact li {
+  @apply flex items-center gap-10 break-words;
+}
+.chundli-contact__icon {
+  @apply size-18;
+}
+.chundli-contact a {
+  @apply underline underline-offset-3 text-current;
+}
+.chundli-contact--menu {
+  @apply text-stone;
+}
+.chundli-contact--menu .chundli-contact__icon {
+  @apply text-gold;
+}
+.chundli-contact--menu a {
+  @apply decoration-gold;
+}
+
+/* Header shadow grows as the page scrolls (where the browser supports scroll timelines) */
+@supports (animation-timeline: scroll()) {
+  .chundli-header.is-sticky {
+    animation: header-shadow linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 140px;
+  }
+}
+@keyframes header-shadow {
+  to {
+    box-shadow: 0 12px 30px -14px rgb(0 0 0 / 0.55);
+  }
+}
+
+/* ===================================================================
+   Footer (sections/custom-footer.liquid) — preview CSS lines 550–583
+   Text is the scheme's foreground at 78%; headings, logo and lines use the same foreground.
+   =================================================================== */
+.chundli-footer {
+  @apply block text-14 leading-22;
+  color: rgba(var(--color-foreground), 0.78);
+}
+.chundli-footer__grid {
+  @apply grid gap-x-40 gap-y-28 pb-40 grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))] max-1000:grid-cols-3 max-640:grid-cols-1 max-640:gap-0 max-640:pb-24;
+}
+.chundli-footer__brand {
+  @apply max-1000:col-span-full max-640:pb-26;
+}
+.chundli-footer__logo {
+  @apply mb-14;
+  color: rgb(var(--color-foreground));
+}
+.chundli-footer__logo-svg {
+  @apply block h-40 w-auto;
+}
+.chundli-footer__blurb {
+  @apply mt-10 mb-22 max-w-[36ch];
+}
+.chundli-footer .chundli-footer__blurb p {
+  @apply text-14 leading-22;
+}
+.chundli-footer__h,
+.chundli-footer .content .chundli-footer__h {
+  @apply m-0 mb-14 font-body text-12 leading-17 font-medium tracking-label uppercase;
+  color: rgb(var(--color-foreground));
+}
+.chundli-contact--footer .chundli-contact__icon {
+  @apply text-saffron;
+}
+.chundli-contact--footer a {
+  @apply decoration-saffron/55;
+}
+/* The placeholder on Wine (theme editor only) */
+.chundli-footer .detail-fill {
+  @apply bg-saffron/12 border-saffron/75;
+  color: rgb(var(--color-foreground));
+}
+.chundli-footer__col summary {
+  @apply list-none 640:pointer-events-none;
+}
+.chundli-footer__col summary::-webkit-details-marker {
+  @apply hidden;
+}
+.chundli-footer__links {
+  @apply list-none m-0 p-0 grid gap-9 max-640:pb-18;
+}
+.chundli-footer__links a {
+  @apply text-inherit no-underline hover:text-saffron aria-[current]:text-saffron;
+  transition: color 0.2s;
+}
+/* Phones: accordions */
+.chundli-footer__col {
+  @apply max-640:border-t;
+  border-color: rgba(var(--color-foreground), 0.14);
+}
+.chundli-footer__col summary {
+  @apply max-640:flex max-640:justify-between max-640:items-center max-640:min-h-54 max-640:cursor-pointer;
+}
+.chundli-footer__col summary .chundli-footer__h {
+  @apply max-640:m-0;
+}
+.chundli-footer__col summary::after {
+  @apply hidden max-640:block text-22 leading-none text-saffron;
+  content: '+';
+}
+.chundli-footer__col[open] summary::after {
+  content: '\2212';
+}
+/* Bottom bar */
+.chundli-footer__bar {
+  @apply flex flex-wrap justify-between items-center gap-x-24 gap-y-14 pt-20 border-t text-13 leading-20 max-640:flex-col max-640:items-start;
+  border-color: rgba(var(--color-foreground), 0.14);
+  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+}
+.chundli-footer__pay {
+  @apply flex flex-wrap items-center gap-x-10 gap-y-8;
+}
+.chundli-footer__pay-list {
+  @apply list-none m-0 p-0 flex flex-wrap gap-6;
+}
+.chundli-footer__pay-icon {
+  @apply block h-24 w-auto;
+}
+
+/* ===================================================================
+   Help & about pages shell — page banner, breadcrumb, help menu, doc layout
+   (sections/custom-page-banner.liquid, snippets/custom-help-nav.liquid; preview CSS 282–289, 405–427)
+   =================================================================== */
+.chundli-pbanner {
+  @apply border-b border-khadi;
+}
+.chundli-crumb__list {
+  @apply flex flex-wrap items-center m-0 p-0 list-none font-body text-14 leading-20 text-stone;
+}
+.chundli-crumb__list li + li::before {
+  @apply px-6;
+  content: '/';
+}
+.chundli-crumb__list a {
+  @apply text-stone no-underline hover:text-mulberry;
+  transition: color 0.2s;
+}
+.chundli-pbanner__eyebrow {
+  @apply mt-16;
+}
+.chundli-pbanner__title {
+  @apply mt-10 mb-10;
+}
+.chundli-pbanner .chundli-pbanner__text p {
+  @apply m-0 max-w-[58ch];
+}
+
+/* Phone/tablet chips (inside the banner), hidden from 1000px where the side menu takes over */
+.chundli-help-chips {
+  @apply 1000:hidden -mx-20 mt-20 -mb-8 px-20 pb-2 overflow-x-auto;
+  scrollbar-width: none;
+}
+.chundli-help-chips::-webkit-scrollbar {
+  display: none;
+}
+.chundli-help-chips__list {
+  @apply flex gap-8 m-0 p-0 list-none w-max;
+}
+.chundli-help-chips__link {
+  @apply inline-flex items-center min-h-38 px-14 rounded-pill border border-khadi bg-paper font-body text-14 leading-20 text-ink no-underline whitespace-nowrap hover:border-wine;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+.chundli-help-chips__link[aria-current] {
+  @apply bg-wine border-wine text-ivory;
+}
+
+/* Doc layout: side menu (210px) + content from 1000px */
+.chundli-doclay {
+  @apply 1000:grid 1000:grid-cols-[210px_minmax(0,1fr)] 1000:gap-56 1000:items-start;
+}
+.chundli-doclay.chundli-doclay--wide {
+  @apply block;
+}
+.chundli-doclay__main {
+  @apply min-w-0;
+}
+.chundli-help-side {
+  @apply hidden 1000:block sticky top-96;
+}
+.chundli-help-side__h {
+  @apply m-0 mb-8 font-body font-medium text-12 leading-18 tracking-label uppercase text-stone;
+}
+.chundli-help-side__list {
+  @apply grid gap-2 m-0 mb-24 p-0 list-none;
+}
+.chundli-help-side__link {
+  @apply block -ml-12 px-12 py-7 rounded-10 font-body text-15 leading-22 text-stone no-underline hover:bg-ivory hover:text-ink;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.chundli-help-side__link[aria-current] {
+  @apply bg-ivory text-ink font-medium shadow-[inset_2px_0_0_var(--color-wine)];
+}

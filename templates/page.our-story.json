@@ -1,0 +1,120 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "custom-page-banner",
+      "settings": {
+        "group_label": "About Chundli",
+        "heading": "Our",
+        "heading_em": "Story",
+        "text": "Everyday ethnic, made elegant.",
+        "show_help_chips": false
+      }
+    },
+    "intro": {
+      "type": "custom-story-intro",
+      "settings": {}
+    },
+    "values": {
+      "type": "custom-values",
+      "settings": {},
+      "blocks": {
+        "value-1": {
+          "type": "value",
+          "settings": {
+            "title": "Fabric first",
+            "text": "<p>Cotton for everyday ease, silk and chanderi for occasions, chiffon for flow. Every product page lists its fabric.</p>"
+          }
+        },
+        "value-2": {
+          "type": "value",
+          "settings": {
+            "title": "Sizes S to 3XL",
+            "text": "<p>Every style lists the sizes it comes in, so you can find yours at a glance.</p>"
+          }
+        },
+        "value-3": {
+          "type": "value",
+          "settings": {
+            "title": "Fair prices",
+            "text": "<p>Kurtis from ₹999, with taxes included in the price you see.</p>"
+          }
+        },
+        "value-4": {
+          "type": "value",
+          "settings": {
+            "title": "Real help",
+            "text": "<p>Not sure about fit or fabric? <a href=\"/pages/contact\" title=\"Contact Us\">Message us</a> before you order.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "value-1",
+        "value-2",
+        "value-3",
+        "value-4"
+      ]
+    },
+    "words": {
+      "type": "custom-page-content",
+      "settings": {}
+    },
+    "fabrics": {
+      "type": "custom-fabric-tiles",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Our",
+        "heading_em": "fabrics",
+        "link_label": "",
+        "padding_top": 0,
+        "padding_bottom": 70,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 45
+      },
+      "blocks": {
+        "tile-1": {
+          "type": "tile",
+          "settings": {}
+        },
+        "tile-2": {
+          "type": "tile",
+          "settings": {}
+        },
+        "tile-3": {
+          "type": "tile",
+          "settings": {}
+        },
+        "tile-4": {
+          "type": "tile",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "tile-1",
+        "tile-2",
+        "tile-3",
+        "tile-4"
+      ]
+    },
+    "cta": {
+      "type": "custom-cta-band",
+      "settings": {}
+    }
+  },
+  "order": [
+    "banner",
+    "intro",
+    "values",
+    "words",
+    "fabrics",
+    "cta"
+  ]
+}

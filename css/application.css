@@ -1,0 +1,165 @@
+@import 'tailwindcss';
+
+/*
+  Chundli design tokens. Source: the approved preview, chundli-website/chundli-website/index.html
+  (its :root block), which follows the Chundli brand kit. See docs/figma-brief.md → Global Design Tokens.
+  Entry point only: tokens and imports. No component CSS in this file.
+*/
+@theme {
+  /* 1px spacing scale: px-18 = 18px, gap-20 = 20px */
+  --spacing: 1px;
+
+  /* ---------- Colours: brand kit (core, secondary, neutral, functional) ---------- */
+  --color-wine: #4a1526; /* Deep Wine: logo, headings, buttons, dark bands */
+  --color-wine-2: #5e2236; /* raised wine (hero photo plates) */
+  --color-ivory: #f4eee2; /* Warm Ivory: header bar, panels, text on wine */
+  --color-saffron: #ffbe1a; /* accent only, never text on light grounds */
+  --color-mulberry: #6b2a3f; /* hover on wine */
+  --color-gold: #a87a2e; /* Antique Gold: italic heading words */
+  --color-marigold: #e5a600; /* hover on saffron */
+  --color-neel: #2e3f66; /* links */
+  --color-blush: #efddda;
+  --color-paper: #fbf8f2; /* page background */
+  --color-sand: #e7dfd1;
+  --color-khadi: #cdbfaa; /* borders and lines */
+  --color-stone: #75685f; /* secondary text */
+  --color-ink: #24161b; /* body text */
+  --color-leaf: #3d7a55; /* success */
+  --color-sindoor: #b3261e; /* errors */
+  --color-shade: #200810; /* image gradient base, rgba(32,8,16,…) in the preview */
+
+  /* ---------- Fonts (Google Fonts, linked in layout/theme.liquid) ---------- */
+  --font-heading: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-body: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+
+  /* ---------- Letter-spacing ---------- */
+  --tracking-label: 0.16em; /* buttons, nav links */
+  --tracking-eyebrow: 0.2em; /* eyebrows, menu group titles */
+  --tracking-hero: 0.28em; /* hero eyebrow */
+  --tracking-announce: 0.12em; /* announcement bar, badges */
+
+  /* ---------- Radius ---------- */
+  --radius-btn: 2px;
+  --radius-card: 14px; /* --r */
+  --radius-plate: 18px;
+  --radius-tile: 22px; /* --r-lg */
+  --radius-pill: 999px;
+
+  /* ---------- Shadows ---------- */
+  --shadow-plate: 0 26px 44px -24px rgb(0 0 0 / 0.7);
+  --shadow-card: 0 22px 36px -22px rgb(42 10 20 / 0.55);
+  --shadow-mega: 0 36px 60px -36px rgb(42 10 20 / 0.6);
+  --shadow-drawer: 24px 0 48px -24px rgb(0 0 0 / 0.45);
+  --shadow-toast: 0 10px 30px -10px rgb(0 0 0 / 0.5);
+
+  /* ---------- Breakpoints ----------
+     Team scale (always registered) */
+  --breakpoint-1920: 1921px;
+  --breakpoint-1600: 1601px;
+  --breakpoint-1512: 1513px;
+  --breakpoint-1440: 1441px;
+  --breakpoint-1366: 1367px;
+  --breakpoint-1199: 1200px;
+  --breakpoint-1024: 1025px;
+  --breakpoint-992: 993px;
+  --breakpoint-768: 769px;
+  --breakpoint-750: 750px;
+  --breakpoint-640: 641px;
+  --breakpoint-576: 577px;
+  --breakpoint-480: 480px;
+  --breakpoint-425: 426px;
+  --breakpoint-375: 376px;
+  --breakpoint-990: 990px;
+  /* Design breakpoints from the preview. Value = the preview's own min-width, so
+     900: = min-width 900px and max-900: = up to 899px, exactly as the preview CSS. */
+  --breakpoint-360: 360px; /* small-phone logo */
+  --breakpoint-600: 600px; /* hero eyebrow tracking, toolbar */
+  --breakpoint-720: 720px; /* product grid: 3 columns */
+  --breakpoint-760: 760px; /* sign-up pattern, collection fan */
+  --breakpoint-860: 860px; /* fabric tiles: 4 columns */
+  --breakpoint-900: 900px; /* hero: 2 columns */
+  --breakpoint-1000: 1000px; /* desktop nav, mega menu, filter sidebar */
+  --breakpoint-1060: 1060px; /* product grid: 4 columns */
+  --breakpoint-1180: 1180px; /* "Our Story" nav link */
+
+  /* ---------- Motion ---------- */
+  --animate-up: up 0.8s ease both;
+  --animate-rise: rise 0.9s ease both;
+  --animate-fadein: fadein 0.45s ease both;
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-bump: bump 0.45s ease;
+
+  @keyframes up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(46px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes float {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes fadein {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes bump {
+    0% {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.5);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes shine {
+    from {
+      left: -60%;
+    }
+    to {
+      left: 130%;
+    }
+  }
+}
+
+/* Pixel utilities: text-32 = 32px, rounded-5 = 5px */
+@utility text-* {
+  font-size: calc(--value(integer) * 1px);
+}
+@utility rounded-* {
+  border-radius: calc(--value(integer) * 1px);
+}
+
+@import './base.css';
+@import './components.css';
+@import './layout.css';
+@import './utilities.css';
