@@ -1,0 +1,154 @@
+{%- comment -%}
+  Chundli marquee (docs/figma-brief.md → Marquee; preview lines 663–668, CSS 213–218).
+  Saffron band; one line of serif phrases scrolls left in a loop. The list is rendered twice for a seamless
+  loop; the copy is aria-hidden. CSS animation only; under reduced motion it stops and the row can be scrolled.
+  Styles: css/utilities.css (.chundli-marquee*).
+{%- endcomment -%}
+
+{%- style -%}
+  /* .chundli-marquee-padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    --marquee-duration: {{ section.settings.speed }}s;
+  }
+  @media screen and (max-width: 989px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- if section.blocks.size > 0 -%}
+  <div
+    class="chundli-marquee chundli-marquee-padding section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient{% if section.settings.pause_on_hover %} chundli-marquee--pause{% endif %} {{ section.settings.custom_class | escape }}"
+  >
+    <div class="chundli-marquee__track">
+      <ul class="chundli-marquee__list" aria-label="{{ 'chundli.marquee.label' | t }}">
+        {%- for block in section.blocks -%}
+          <li class="chundli-marquee__item" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>
+        {%- endfor -%}
+      </ul>
+      <ul class="chundli-marquee__list" aria-hidden="true">
+        {%- for block in section.blocks -%}
+          <li class="chundli-marquee__item">{{ block.settings.text | escape }}</li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Chundli marquee",
+  "tag": "section",
+  "class": "chundli-marquee-section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-4"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Time for one loop",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "s",
+      "default": 30
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause on hover",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Desktop Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Extra CSS Class"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Phrase",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "The Kurti Collection"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Chundli marquee",
+      "blocks": [
+        { "type": "item", "settings": { "text": "The Kurti Collection" } },
+        { "type": "item", "settings": { "text": "Cotton" } },
+        { "type": "item", "settings": { "text": "Silk" } },
+        { "type": "item", "settings": { "text": "Chiffon" } },
+        { "type": "item", "settings": { "text": "Chanderi" } },
+        { "type": "item", "settings": { "text": "Sizes S to 3XL" } },
+        { "type": "item", "settings": { "text": "From ₹999" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

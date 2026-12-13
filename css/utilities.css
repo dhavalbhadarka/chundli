@@ -1,0 +1,375 @@
+/*
+  Utility/helper classes and minimal overrides of Dawn's default sections.
+*/
+
+/* Visually hidden, still read by screen readers (preview .sr) */
+.sr-text {
+  @apply sr-only;
+}
+
+/* ===== Dawn announcement bar (sections/announcement-bar.liquid) =====
+   Preview .announce: one centred line, Geist 13px capitals, .12em tracking.
+   Vertical padding comes from the section's padding settings, so the message's own padding is removed.
+   The message carries Dawn's .h5 class; these two-class selectors take precedence over it. */
+.announcement-bar-section .announcement-bar__message {
+  @apply p-0 min-h-0 m-0 font-body text-13 leading-18 font-normal tracking-announce uppercase text-center;
+}
+/* Separator line: the scheme's text colour at 12% (ivory on Wine, as in the preview) */
+.announcement-bar-section .utility-bar--bottom-border {
+  border-bottom: 1px solid rgba(var(--color-foreground), 0.12);
+}
+.announcement-bar-section .announcement-bar__link {
+  @apply underline-offset-3;
+}
+
+/* ===================================================================
+   Hero (sections/custom-hero.liquid) — preview CSS lines 179–211
+   =================================================================== */
+.chundli-hero {
+  @apply relative overflow-hidden;
+}
+/* Brand pattern on the right, faded out towards the text; vertical fade when stacked (<900px) */
+.chundli-hero__pattern {
+  @apply absolute inset-0 pointer-events-none text-0;
+  background: var(--pattern) right center / auto 100% no-repeat;
+  mask-image: linear-gradient(to bottom, transparent 52%, #000 80%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 52%, #000 80%);
+}
+.chundli-hero__pattern {
+  @apply 900:[mask-image:linear-gradient(to_right,transparent_40%,#000_62%)] 900:[-webkit-mask-image:linear-gradient(to_right,transparent_40%,#000_62%)];
+}
+.chundli-hero__in {
+  @apply relative grid gap-36 items-center 900:grid-cols-[1fr_1.15fr];
+}
+.chundli-hero__copy {
+  @apply min-w-0;
+}
+.chundli-hero .chundli-hero__eyebrow {
+  @apply tracking-hero max-600:tracking-[0.14em] animate-up [animation-delay:0.05s];
+}
+.chundli-hero .chundli-hero__eyebrow::before {
+  @apply bg-saffron;
+}
+.chundli-hero__title {
+  @apply mt-14 mb-12 animate-up [animation-delay:0.15s];
+}
+.chundli-hero__text {
+  @apply max-w-[44ch] animate-up [animation-delay:0.3s];
+}
+.chundli-hero__ctas {
+  @apply flex flex-wrap gap-12 mt-26 animate-up [animation-delay:0.45s];
+}
+/* Collage of three plates; the middle one sits higher */
+.chundli-hero__collage {
+  @apply grid grid-cols-3 gap-8 1024:gap-16 items-end min-w-0;
+}
+.chundli-plate {
+  @apply relative block rounded-plate overflow-hidden aspect-[3/5] bg-wine-2 shadow-plate no-underline;
+  animation:
+    rise 0.9s 0.2s ease both,
+    float 6s 1.2s ease-in-out infinite alternate;
+}
+.chundli-plate:nth-child(2) {
+  @apply mb-20 1024:mb-44;
+  animation-delay: 0.35s, 1.6s;
+}
+.chundli-plate:nth-child(3) {
+  animation-delay: 0.5s, 2s;
+}
+.chundli-plate__img {
+  @apply size-full object-cover object-top;
+  transition: transform 0.6s ease;
+}
+.chundli-plate:hover .chundli-plate__img {
+  @apply scale-105;
+}
+.chundli-plate__placeholder {
+  @apply bg-wine-2 fill-ivory/20;
+}
+.chundli-plate__label {
+  @apply absolute left-8 right-8 bottom-8 rounded-pill px-10 py-5 font-body text-13 leading-18 text-center text-ivory whitespace-nowrap overflow-hidden text-ellipsis;
+  background: rgb(42 10 20 / 0.74);
+}
+
+/* ===================================================================
+   Marquee (sections/custom-marquee.liquid) — preview CSS lines 213–218
+   =================================================================== */
+.chundli-marquee {
+  @apply overflow-hidden motion-reduce:overflow-x-auto;
+}
+.chundli-marquee__track {
+  @apply flex w-max;
+  animation: marquee var(--marquee-duration, 30s) linear infinite;
+}
+.chundli-marquee--pause:hover .chundli-marquee__track {
+  animation-play-state: paused;
+}
+.chundli-marquee__list {
+  @apply flex m-0 p-0 list-none;
+}
+.chundli-marquee__item {
+  @apply inline-flex items-center gap-24 py-12 pl-24 font-heading text-22 leading-28 whitespace-nowrap;
+}
+/* Four-dot Bandhan knot in wine after each phrase */
+.chundli-marquee__item::after {
+  @apply size-3 mx-4 rounded-full;
+  content: '';
+  box-shadow:
+    0 -4px var(--color-wine),
+    4px 0 var(--color-wine),
+    0 4px var(--color-wine),
+    -4px 0 var(--color-wine);
+}
+
+/* ===================================================================
+   Shop by fabric (sections/custom-fabric-tiles.liquid) — preview CSS lines 227–237
+   =================================================================== */
+.chundli-tiles {
+  @apply grid grid-cols-2 860:grid-cols-4 gap-10 768:gap-14 1024:gap-20 m-0 p-0 list-none;
+}
+.chundli-tile {
+  @apply relative block rounded-tile overflow-hidden aspect-[3/4] bg-ivory isolate no-underline;
+  color: #f8f2e8;
+}
+.chundli-tile__img {
+  @apply absolute inset-0 size-full object-cover object-top;
+  transition: transform 0.7s ease;
+}
+.chundli-tile:hover .chundli-tile__img {
+  @apply scale-106;
+}
+.chundli-tile::after {
+  @apply absolute inset-0;
+  content: '';
+  background: linear-gradient(to top, rgb(32 8 16 / 0.84), rgb(32 8 16 / 0.18) 46%, transparent 68%);
+}
+.chundli-tile__body {
+  @apply absolute left-16 right-14 bottom-14 z-1 flex justify-between items-end gap-10;
+}
+.chundli-tile .chundli-tile__name {
+  @apply block text-24 leading-26 1024:text-28 1024:leading-30 1199:text-32 1199:leading-34 text-inherit;
+}
+.chundli-tile .content .chundli-tile__meta {
+  @apply block text-13 leading-18 opacity-88 text-inherit;
+}
+.chundli-tile__go {
+  @apply shrink-0 grid place-items-center size-38 rounded-full bg-saffron text-ink font-semibold;
+  transition: transform 0.3s;
+}
+.chundli-tile:hover .chundli-tile__go {
+  @apply translate-x-4;
+}
+
+/* ===================================================================
+   Sign-up band (sections/custom-newsletter.liquid) — preview CSS lines 267–279
+   =================================================================== */
+.chundli-signup {
+  @apply relative overflow-hidden;
+}
+.chundli-signup__pattern {
+  @apply hidden 760:block absolute inset-0 pointer-events-none text-0;
+  background: var(--pattern) right center / auto 100% no-repeat;
+}
+.chundli-signup__in {
+  @apply relative grid gap-18 max-w-620;
+}
+.chundli-signup .eyebrow,
+.chundli-signup .ctm-title h2 {
+  @apply m-0;
+}
+.chundli-signup .content.chundli-signup__text p {
+  @apply m-0 text-ivory/80;
+}
+.chundli-signup__form {
+  @apply flex flex-wrap gap-10;
+}
+.chundli-signup__field {
+  @apply flex-[1_1_240px] min-w-0;
+}
+.chundli-signup__msg {
+  @apply basis-full m-0 min-h-[1.4em] font-body text-14 leading-20 text-saffron;
+}
+
+/* ===================================================================
+   Contact Us (sections/custom-contact.liquid) — preview CSS lines 462–491
+   =================================================================== */
+.chundli-contact__cards {
+  @apply grid grid-cols-[repeat(auto-fit,minmax(210px,1fr))] gap-14 m-0 mb-30 p-0 list-none;
+}
+.chundli-contact__card {
+  @apply grid gap-6 content-start rounded-tile border border-khadi bg-ivory p-22;
+}
+.chundli-contact__icon {
+  @apply size-26 mb-4 text-wine;
+}
+.chundli-contact .chundli-contact__card-title {
+  @apply m-0 font-heading font-normal text-24 leading-28 text-wine;
+}
+.chundli-contact__val {
+  @apply m-0 font-body font-medium text-16 leading-24 text-ink [overflow-wrap:anywhere];
+}
+.chundli-contact__val a,
+.chundli-contact__kv a {
+  @apply text-ink underline decoration-khadi underline-offset-3 hover:text-mulberry hover:decoration-current;
+}
+.chundli-contact__note {
+  @apply m-0 font-body text-14 leading-20 text-stone;
+}
+.chundli-contact__split {
+  @apply grid gap-22 items-start 760:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)];
+}
+.chundli-contact__form {
+  @apply grid gap-14 rounded-tile border border-khadi bg-ivory p-18 768:p-24 1024:p-28;
+}
+.chundli-contact .chundli-contact__box-title {
+  @apply m-0 mb-10 font-heading font-normal text-22 leading-26 text-wine;
+}
+.chundli-contact .chundli-contact__form-title {
+  @apply mb-2 text-26 leading-30;
+}
+.chundli-contact__row {
+  @apply grid gap-14 600:grid-cols-2;
+}
+.chundli-contact__field {
+  @apply grid gap-6 min-w-0;
+}
+.chundli-contact__lbl {
+  @apply font-body font-medium text-14 leading-20 text-ink;
+}
+.chundli-contact__lbl small {
+  @apply text-inherit font-normal text-stone;
+}
+.chundli-contact .ctm-field {
+  @apply w-full bg-paper;
+}
+.chundli-contact__select {
+  @apply appearance-auto pr-12;
+}
+.chundli-contact__textarea {
+  @apply min-h-128 py-10 resize-y;
+}
+.chundli-contact__msg {
+  @apply m-0 rounded-card px-14 py-10 font-body text-14 leading-20;
+}
+.chundli-contact__msg--ok {
+  @apply bg-leaf/12 text-leaf;
+}
+.chundli-contact__msg--error {
+  @apply bg-sindoor/10 text-sindoor;
+}
+.chundli-contact__msg--error p,
+.chundli-contact__msg--error ul {
+  @apply m-0;
+}
+.chundli-contact__msg--error ul {
+  @apply pl-18;
+}
+.chundli-contact__msg--error a {
+  @apply text-inherit underline;
+}
+.chundli-contact__stack {
+  @apply grid gap-14;
+}
+.chundli-contact__box {
+  @apply rounded-tile border border-khadi px-22 py-20;
+}
+.chundli-contact__box .chundli-contact__note {
+  @apply mb-10;
+}
+.chundli-contact__links {
+  @apply m-0 p-0 list-none;
+}
+.chundli-contact__link {
+  @apply block py-7 font-body text-15 leading-22 text-ink no-underline hover:text-mulberry;
+  transition: color 0.2s;
+}
+.chundli-contact__link span {
+  @apply inline-block;
+  transition: translate 0.3s ease;
+}
+.chundli-contact__link:hover span {
+  @apply translate-x-4;
+}
+.chundli-contact__kv {
+  @apply grid grid-cols-[auto_1fr] gap-x-16 gap-y-6 m-0 font-body text-14 leading-20;
+}
+.chundli-contact__kv dt {
+  @apply text-stone;
+}
+.chundli-contact__kv dd {
+  @apply m-0 text-ink [overflow-wrap:anywhere];
+}
+
+/* ===================================================================
+   Our Story (custom-story-intro, custom-values, custom-page-content, custom-cta-band)
+   — preview CSS lines 507–546
+   =================================================================== */
+.chundli-story__in {
+  @apply grid items-center gap-y-28 gap-x-28 1024:gap-x-48 1199:gap-x-64 860:grid-cols-2;
+}
+.chundli-story__copy {
+  @apply min-w-0;
+}
+.chundli-story .chundli-story__title {
+  @apply mt-0 mb-14 text-32 leading-34 768:text-38 768:leading-40 1199:text-45 1199:leading-46;
+}
+.chundli-story .chundli-story__text p {
+  @apply mt-0 mb-14;
+}
+.chundli-story__btn {
+  @apply mt-8;
+}
+.chundli-story__pics {
+  @apply grid grid-cols-2 gap-14 min-w-0;
+}
+.chundli-story__img {
+  @apply w-full aspect-[3/4] object-cover object-top rounded-tile bg-ivory;
+}
+.chundli-story__img:last-child {
+  @apply mt-44;
+}
+.chundli-story__placeholder {
+  @apply fill-ink/20;
+}
+
+.chundli-values__list {
+  @apply grid grid-cols-[repeat(auto-fit,minmax(210px,1fr))] gap-14 m-0 p-0 list-none;
+}
+.chundli-values__card {
+  @apply rounded-tile bg-ivory p-24;
+}
+.chundli-values .chundli-values__title {
+  @apply m-0 mb-6 text-24 leading-28 1024:text-25 1024:leading-30;
+}
+.chundli-values .chundli-values__text p {
+  @apply m-0 text-15 leading-22;
+}
+
+.chundli-pcontent .chundli-pcontent__title {
+  @apply mt-0 mb-14;
+}
+.chundli-pcontent__body {
+  @apply max-w-[68ch];
+}
+.chundli-pcontent__body p {
+  @apply mt-0 mb-14;
+}
+.chundli-pcontent__fill {
+  @apply rounded-card border-[1.5px] border-dashed border-marigold bg-saffron/10 px-20 py-16 font-body text-15 leading-22 text-ink;
+}
+.chundli-pcontent__fill p {
+  @apply m-0;
+}
+
+.chundli-cta {
+  @apply flex flex-wrap justify-between items-center gap-x-24 gap-y-18 rounded-tile p-24 768:p-32 1024:p-40;
+}
+.chundli-cta .chundli-cta__title {
+  @apply m-0 text-26 leading-30 768:text-30 768:leading-34 1024:text-35 1024:leading-38;
+}
+.chundli-cta .chundli-cta__text p {
+  @apply mt-6 mb-0 text-ivory/80;
+}
+.chundli-cta__btns {
+  @apply flex flex-wrap gap-10;
+}

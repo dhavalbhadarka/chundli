@@ -1,0 +1,192 @@
+/*
+  Global typography, containers, root behaviour, Dawn typography overrides.
+  Values come from the preview (chundli-website/chundli-website/index.html). The preview uses
+  clamp() for type; here each clamp is stepped across the registered breakpoints instead.
+*/
+
+::before,
+::after {
+  @apply box-border;
+}
+html,
+body {
+  @apply !scroll-smooth;
+}
+html {
+  scroll-padding-top: 84px; /* clears the sticky header */
+}
+body {
+  @apply p-0 m-0 font-body text-16 leading-24 tracking-normal text-ink bg-paper antialiased;
+  overflow-x: clip;
+}
+body.lock {
+  @apply overflow-hidden;
+}
+a {
+  @apply transition-all duration-300 ease-in-out cursor-pointer font-body tracking-normal no-underline text-inherit;
+}
+p {
+  @apply font-body text-16 leading-24 font-normal m-0;
+}
+img {
+  @apply overflow-hidden select-none max-w-full;
+}
+.img-fluid-cover {
+  @apply w-full h-full object-cover;
+}
+.img-fluid-none {
+  @apply w-full h-full object-none;
+}
+::selection {
+  @apply bg-wine text-ivory;
+}
+
+/* ---------- Headings: Instrument Serif 400 everywhere. Colour comes from the .ctm-title wrapper. ---------- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h0,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+  @apply m-0 outline-0! text-current font-heading font-normal tracking-normal break-words;
+  text-wrap: balance;
+}
+/* Display: the hero headline. Preview: clamp(2.6rem, 6vw, 4.6rem), line-height 1.02 */
+.h0 {
+  @apply text-42 leading-43 768:text-48 768:leading-49 1024:text-60 1024:leading-61 1199:text-70 1199:leading-72 1366:text-74 1366:leading-75;
+}
+/* Page titles (collection banner). Preview: clamp(2.6rem, 6vw, 4.2rem), line-height 1 */
+h1,
+.h1 {
+  @apply text-42 leading-42 768:text-48 768:leading-48 1024:text-60 1024:leading-60 1199:text-67 1199:leading-67;
+}
+/* Section titles. Preview .h2: clamp(2rem, 4vw, 2.9rem), line-height 1.05 */
+h2,
+.h2 {
+  @apply text-32 leading-34 1024:text-40 1024:leading-42 1199:text-46 1199:leading-48;
+}
+/* Tile names. Preview .cat__name: clamp(1.5rem, 2.4vw, 2rem), line-height 1.05 */
+h3,
+.h3 {
+  @apply text-24 leading-26 1024:text-28 1024:leading-30 1199:text-32 1199:leading-34;
+}
+/* Card names, menu links. Preview .card__name 1.3rem / 1.15, .mega li a 1.4rem / 1.2 */
+h4,
+.h4 {
+  @apply text-21 leading-24 1199:text-22 1199:leading-26;
+}
+h5,
+.h5 {
+  @apply text-18 leading-22;
+}
+h6,
+.h6 {
+  @apply text-16 leading-20;
+}
+/* Italic words inside headings ("worn with pride.", "fabric") */
+h1 em,
+h2 em,
+h3 em,
+h4 em,
+.h0 em,
+.h1 em,
+.h2 em {
+  @apply italic;
+}
+
+.text-body {
+  @apply font-body text-16 leading-24;
+}
+.caption {
+  @apply font-body text-13 leading-18;
+}
+blockquote {
+  @apply italic border-l-2 border-khadi pl-16 text-stone;
+}
+
+/* ---------- Title wrappers (.ctm-title + colour modifier) ---------- */
+.ctm-title {
+  @apply font-heading;
+}
+/* Wine headings on Paper/Ivory, italic words in Antique Gold */
+.title-wine :is(h1, h2, h3, h4, h5, h6, .h0, .h1, .h2, .h3, .h4) {
+  @apply text-wine;
+}
+.title-wine em {
+  @apply text-gold;
+}
+/* Ivory headings on Wine; italic words keep the ivory (hero) */
+.title-ivory :is(h1, h2, h3, h4, h5, h6, .h0, .h1, .h2, .h3, .h4) {
+  @apply text-ivory;
+}
+/* Italic words in Saffron on Wine (sign-up band) */
+.title-ivory.em-saffron em {
+  @apply text-saffron;
+}
+/* Italic word on its own line (hero) */
+.title-em-block em {
+  @apply block;
+}
+
+/* ---------- Content wrappers (.content + variant) ---------- */
+.content p strong {
+  @apply font-semibold;
+}
+.content.content-ink :is(p, li, span) {
+  @apply text-ink;
+}
+.content.content-soft :is(p, li, span) {
+  @apply text-stone;
+}
+/* Body text on Wine: ivory at 82% (preview: rgba(244,238,226,.82)) */
+.content.content-ivory :is(p, li, span) {
+  @apply text-ivory/82;
+}
+/* Lede: hero intro, 1.0625rem */
+.content.content-lede p {
+  @apply text-17 leading-26;
+}
+.content.content-small p {
+  @apply text-14 leading-20;
+}
+.content a {
+  @apply underline underline-offset-3 text-neel hover:text-mulberry;
+}
+.content ol,
+.content ul {
+  @apply list-disc pl-20 space-y-10;
+}
+.content p + p {
+  @apply mt-16;
+}
+
+/* ---------- Containers ----------
+   .page-width keeps Dawn's max-width (Theme settings → Layout → Page width = 1240px)
+   and takes the preview's 18px gutter, which respects the phone safe area. */
+.page-width,
+.custom-container {
+  @apply mx-auto;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+}
+.custom-container {
+  @apply max-w-1240;
+}
+
+/* ---------- Focus and motion ---------- */
+:focus-visible {
+  @apply outline-2 outline-solid outline-wine outline-offset-2;
+}
+/* All motion off for people who ask for less (preview: prefers-reduced-motion rule) */
+*,
+*::before,
+*::after {
+  @apply motion-reduce:animate-none! motion-reduce:transition-none!;
+}

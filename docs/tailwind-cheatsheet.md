@@ -12,24 +12,47 @@ All tokens auto-generate Tailwind utilities. Use utility name, not raw `var()`.
 
 ### Colors
 
-| Token | Hex | Tailwind utilities |
-|---|---|---|
-| `--color-<name>` | `<hex>` | `bg-<name>` `text-<name>` `border-<name>` |
+| Token              | Hex       | Tailwind utilities                                                              |
+| ------------------ | --------- | ------------------------------------------------------------------------------- |
+| `--color-wine`     | `#4A1526` | `bg-wine` `text-wine` `border-wine` — headings, buttons, dark bands             |
+| `--color-wine-2`   | `#5E2236` | `bg-wine-2` `text-wine-2` `border-wine-2` — hero plates                         |
+| `--color-ivory`    | `#F4EEE2` | `bg-ivory` `text-ivory` `border-ivory` — header, panels, text on wine           |
+| `--color-saffron`  | `#FFBE1A` | `bg-saffron` `text-saffron` `border-saffron` — accent only, never text on light |
+| `--color-mulberry` | `#6B2A3F` | `bg-mulberry` `text-mulberry` `border-mulberry` — hover on wine                 |
+| `--color-gold`     | `#A87A2E` | `bg-gold` `text-gold` `border-gold` — italic heading words                      |
+| `--color-marigold` | `#E5A600` | `bg-marigold` `text-marigold` `border-marigold` — hover on saffron              |
+| `--color-neel`     | `#2E3F66` | `bg-neel` `text-neel` `border-neel` — links                                     |
+| `--color-blush`    | `#EFDDDA` | `bg-blush` `text-blush` `border-blush` — soft backgrounds                       |
+| `--color-paper`    | `#FBF8F2` | `bg-paper` `text-paper` `border-paper` — page background                        |
+| `--color-sand`     | `#E7DFD1` | `bg-sand` `text-sand` `border-sand` — soft fills                                |
+| `--color-khadi`    | `#CDBFAA` | `bg-khadi` `text-khadi` `border-khadi` — borders, lines                         |
+| `--color-stone`    | `#75685F` | `bg-stone` `text-stone` `border-stone` — secondary text                         |
+| `--color-ink`      | `#24161B` | `bg-ink` `text-ink` `border-ink` — body text                                    |
+| `--color-leaf`     | `#3D7A55` | `bg-leaf` `text-leaf` `border-leaf` — success                                   |
+| `--color-sindoor`  | `#B3261E` | `bg-sindoor` `text-sindoor` `border-sindoor` — errors                           |
+| `--color-shade`    | `#200810` | `bg-shade` `text-shade` `border-shade` — dark gradient base over photos         |
 
-_(fill in per-project during intake — one row per Figma color style, see `.claude/skills/figma-to-shopify/references/design-tokens.md`)_
+Opacity works on any token: `text-ivory/82`, `border-ivory/35`, `bg-saffron/16`.
 
 **Rule:** never write a raw hex inline (`text-[#000000]`). Use the token utility. If a Figma color isn't in this list, ask before adding a new token.
 
 ### Fonts
 
-| Token | Value | Tailwind |
-|---|---|---|
-| `--font-heading` | `<font>, <fallback>` | `font-heading` |
-| `--font-body` | `<font>, <fallback>` | `font-body` |
+| Token            | Value                                                   | Tailwind       |
+| ---------------- | ------------------------------------------------------- | -------------- |
+| `--font-heading` | `"Instrument Serif", Georgia, "Times New Roman", serif` | `font-heading` |
+| `--font-body`    | `"Geist", "Helvetica Neue", Arial, sans-serif`          | `font-body`    |
 
-_(project may use 2–3 font tokens depending on the Figma type system — fill in during intake)_
+Default: `body` = `font-body` (Geist 16/24, Ink). Every heading and `.h0`–`.h6` = `font-heading` (Instrument Serif 400). Both load from Google Fonts in `layout/theme.liquid`.
 
-Default: `body` = <default font token>. Headings default to <heading token(s)> — see typography rules.
+### Other tokens
+
+| Group          | Tokens                                                                   | Utilities                              |
+| -------------- | ------------------------------------------------------------------------ | -------------------------------------- |
+| Letter-spacing | `label` .16em, `eyebrow` .2em, `hero` .28em, `announce` .12em            | `tracking-label` …                     |
+| Radius         | `btn` 2px, `card` 14px, `plate` 18px, `tile` 22px, `pill` 999px          | `rounded-card` … (or `rounded-{n}` px) |
+| Shadow         | `plate`, `card`, `mega`, `drawer`, `toast`                               | `shadow-card` …                        |
+| Animation      | `up`, `rise`, `fadein`, `marquee`, `bump` (+ keyframes `float`, `shine`) | `animate-up` …                         |
 
 ### Custom utilities
 
@@ -43,23 +66,37 @@ Spacing scale is `1px per unit` (`--spacing: 1px`), so `gap-20` = 20px, `px-32` 
 ### Breakpoints (min-width, mobile-first)
 
 | Utility prefix | Min-width |
-|---|---|
-| `375:` | 376px |
-| `425:` | 426px |
-| `480:` | 480px |
-| `576:` | 577px |
-| `640:` | 641px |
-| `750:` | 750px |
-| `768:` | 769px |
-| `990:` | 990px |
-| `992:` | 993px |
-| `1024:` | 1025px |
-| `1199:` | 1200px |
-| `1366:` | 1367px |
-| `1440:` | 1441px |
-| `1512:` | 1513px |
-| `1600:` | 1601px |
-| `1920:` | 1921px |
+| -------------- | --------- |
+| `375:`         | 376px     |
+| `425:`         | 426px     |
+| `480:`         | 480px     |
+| `576:`         | 577px     |
+| `640:`         | 641px     |
+| `750:`         | 750px     |
+| `768:`         | 769px     |
+| `990:`         | 990px     |
+| `992:`         | 993px     |
+| `1024:`        | 1025px    |
+| `1199:`        | 1200px    |
+| `1366:`        | 1367px    |
+| `1440:`        | 1441px    |
+| `1512:`        | 1513px    |
+| `1600:`        | 1601px    |
+| `1920:`        | 1921px    |
+
+**Design breakpoints (from the preview, exact values):**
+
+| Utility prefix | Min-width | What changes                           |
+| -------------- | --------- | -------------------------------------- |
+| `360:`         | 360px     | small-phone logo                       |
+| `600:`         | 600px     | hero eyebrow tracking, toolbar         |
+| `720:`         | 720px     | product grid 3 columns                 |
+| `760:`         | 760px     | sign-up pattern, collection fan        |
+| `860:`         | 860px     | fabric tiles 4 columns                 |
+| `900:`         | 900px     | hero 2 columns                         |
+| `1000:`        | 1000px    | desktop nav, mega menu, filter sidebar |
+| `1060:`        | 1060px    | product grid 4 columns                 |
+| `1180:`        | 1180px    | "Our Story" nav link                   |
 
 **Max-width variants:** prefix with `max-` (e.g. `max-990:hidden` = hide below 990px). Common: `max-990:` for mobile-only, `max-1440:` for tablet-down.
 
@@ -73,26 +110,28 @@ Bare HTML elements already have styles applied. Just write `<h2>Heading</h2>` �
 
 ### Bare element defaults
 
-| Element | Font | Weight | Sizes (mobile → widest) | Line height | Color |
-|---|---|---|---|---|---|
-| `h1` | | | | | |
-| `h2` | | | | | |
-| `h3` | | | | | |
-| `h4` | | | | | |
-| `h5` | | | | | |
-| `h6` | | | | | |
-| `p` | | | | | |
-| `a` | | | | | |
+| Element | Font             | Weight  | Sizes (mobile → widest)                           | Line height | Color                                  |
+| ------- | ---------------- | ------- | ------------------------------------------------- | ----------- | -------------------------------------- |
+| `.h0`   | Instrument Serif | 400     | 42 → 48 (769) → 60 (1025) → 70 (1200) → 74 (1367) | 43 → 75     | from wrapper                           |
+| `h1`    | Instrument Serif | 400     | 42 → 48 → 60 → 67                                 | 1.0         | from wrapper                           |
+| `h2`    | Instrument Serif | 400     | 32 → 40 (1025) → 46 (1200)                        | 34 → 48     | from wrapper                           |
+| `h3`    | Instrument Serif | 400     | 24 → 28 → 32                                      | 26 → 34     | from wrapper                           |
+| `h4`    | Instrument Serif | 400     | 21 → 22                                           | 24 → 26     | from wrapper                           |
+| `h5`    | Instrument Serif | 400     | 18                                                | 22          | from wrapper                           |
+| `h6`    | Instrument Serif | 400     | 16                                                | 20          | from wrapper                           |
+| `p`     | Geist            | 400     | 16                                                | 24          | Ink (or `.content-*`)                  |
+| `a`     | Geist            | inherit | inherit                                           | inherit     | inherit; `.content a` = Neel underline |
 
-_(fill in from the project's Figma type scale during intake)_
+Heading colour comes from the wrapper: `<div class="ctm-title title-wine">` (wine, italic `em` in gold) or `title-ivory` (on wine; add `em-saffron` for saffron italics, `title-em-block` to put the italic on its own line).
+Body text variants: `<div class="content content-ink|content-soft|content-ivory|content-lede|content-small">`.
 
 **Consequence:** these bare-element rules have `layer(base)` `!important` in some cases → they beat unlayered classes. If overriding a heading `font-family` / `font-size` from a `{% style %}` block, use inline `style=""` on the element instead.
 
 ### Helper text classes (use on any element)
 
-| Class | Purpose | Spec |
-|---|---|---|
-| _(fill in per-project helper classes as they're added to `base.css`/`components.css`)_ | | |
+| Class                                                                                  | Purpose | Spec |
+| -------------------------------------------------------------------------------------- | ------- | ---- |
+| _(fill in per-project helper classes as they're added to `base.css`/`components.css`)_ |         |      |
 
 ### Richtext wrapper classes
 
@@ -113,11 +152,11 @@ Wrap merchant richtext output to style its `<p>`, `<a>`, `<ol>`, `<ul>`:
 
 ### Containers (max-width + responsive horizontal padding)
 
-| Class | Desktop padding | Tablet | Mobile |
-|---|---|---|---|
-| `.container-55` | 55px | 55px | 30px |
-| `.container-80` | 80px | 55px | 30px |
-| `.container-100` | 100px | 55px | 30px |
+| Class            | Desktop padding | Tablet | Mobile |
+| ---------------- | --------------- | ------ | ------ |
+| `.container-55`  | 55px            | 55px   | 30px   |
+| `.container-80`  | 80px            | 55px   | 30px   |
+| `.container-100` | 100px           | 55px   | 30px   |
 
 All are `max-w-full`. Use `.container-80` as default for full-bleed sections that need horizontal breathing room. `.container-100` for wide hero-style. `.container-55` for tighter cards.
 
@@ -133,8 +172,8 @@ Base: `.button` (or project-prefixed equivalent) — inline-flex, rounded, upper
 
 Variants (compose with `.button`):
 
-| Class | Style |
-|---|---|
+| Class            | Style                                                                       |
+| ---------------- | --------------------------------------------------------------------------- |
 | `.btn-<variant>` | _(fill in per-project button variants — primary, outline, text-only, etc.)_ |
 
 **Usage:** `<a class="button btn-<variant>">Add to Cart</a>` — never re-write button styles per section.
@@ -193,11 +232,12 @@ _(document any policy/terms page wrapper classes here once built.)_
 ### Example (before / after)
 
 **Bad — everything scoped:**
+
 ```liquid
-<div class="my-section-{{ section.id }}">
-  <h2 class="my-title-{{ section.id }}">{{ section.settings.heading }}</h2>
-  <p class="my-text-{{ section.id }}">{{ section.settings.body }}</p>
-  <a class="my-btn-{{ section.id }}" href="{{ section.settings.url }}">Click</a>
+<div class='my-section-{{ section.id }}'>
+  <h2 class='my-title-{{ section.id }}'>{{ section.settings.heading }}</h2>
+  <p class='my-text-{{ section.id }}'>{{ section.settings.body }}</p>
+  <a class='my-btn-{{ section.id }}' href='{{ section.settings.url }}'>Click</a>
 </div>
 {% style %}
   .my-section-{{ section.id }} { max-width: 1440px; margin: 0 auto; padding: 0 80px; }
@@ -208,30 +248,39 @@ _(document any policy/terms page wrapper classes here once built.)_
 ```
 
 **Good — utility-first + helpers:**
+
 ```liquid
-<div class="container-80 flex flex-col gap-20 py-40 max-990:py-24">
+<div class='container-80 flex flex-col gap-20 py-40 max-990:py-24'>
   <h2>{{ section.settings.heading }}</h2>
-  <div class="content">{{ section.settings.body }}</div>
-  <a class="button btn-primary" href="{{ section.settings.url }}">Click</a>
+  <div class='content'>{{ section.settings.body }}</div>
+  <a class='button btn-primary' href='{{ section.settings.url }}'>Click</a>
 </div>
 ```
 
 **Best — semantic class + `@apply` in project CSS (preferred):**
 
 Markup — clean semantic classes, zero utility soup:
+
 ```liquid
-<div class="my-section">
-  <h2 class="my-section__title">{{ section.settings.heading }}</h2>
-  <div class="my-section__content">{{ section.settings.body }}</div>
-  <a class="my-section__cta button btn-primary" href="{{ section.settings.url }}">Click</a>
+<div class='my-section'>
+  <h2 class='my-section__title'>{{ section.settings.heading }}</h2>
+  <div class='my-section__content'>{{ section.settings.body }}</div>
+  <a class='my-section__cta button btn-primary' href='{{ section.settings.url }}'>Click</a>
 </div>
 ```
 
 CSS — add to `css/components/*.css` (or the section's own component file), Tailwind v4 processes `@apply`:
+
 ```css
-.my-section        { @apply container-80 flex flex-col gap-20 py-40 max-990:py-24; }
-.my-section__title { @apply text-48 font-heading; }
-.my-section__content { @apply text-18 font-body; }
+.my-section {
+  @apply container-80 flex flex-col gap-20 py-40 max-990:py-24;
+}
+.my-section__title {
+  @apply text-48 font-heading;
+}
+.my-section__content {
+  @apply text-18 font-body;
+}
 ```
 
 Why preferred: markup stays readable, class names describe intent (not appearance), utilities still drive the values, one place to change the visual language. Merchant-controllable colors still added via schema + inline `style="color: {{ ... }}"` when needed.
@@ -243,23 +292,25 @@ Never put `@apply` inside a Liquid `{% style %}` block — those aren't processe
 ## 5. Quick reference — common section patterns
 
 ### Two-column split
+
 ```liquid
-<div class="container-80 flex flex-col gap-40 990:flex-row 990:gap-60">
-  <div class="990:flex-1">{{ image }}</div>
-  <div class="990:flex-1 flex flex-col gap-20 justify-center">
+<div class='container-80 flex flex-col gap-40 990:flex-row 990:gap-60'>
+  <div class='990:flex-1'>{{ image }}</div>
+  <div class='990:flex-1 flex flex-col gap-20 justify-center'>
     <h2>{{ heading }}</h2>
-    <div class="content">{{ body }}</div>
-    <a class="button btn-primary">CTA</a>
+    <div class='content'>{{ body }}</div>
+    <a class='button btn-primary'>CTA</a>
   </div>
 </div>
 ```
 
 ### Card grid (responsive columns)
+
 ```liquid
-<div class="container-80">
-  <div class="grid grid-cols-1 gap-20 640:grid-cols-2 990:grid-cols-3">
+<div class='container-80'>
+  <div class='grid grid-cols-1 gap-20 640:grid-cols-2 990:grid-cols-3'>
     {%- for block in section.blocks -%}
-      <article class="flex flex-col gap-15 p-20 rounded-10 bg-light-grey">
+      <article class='flex flex-col gap-15 p-20 rounded-10 bg-light-grey'>
         <h4>{{ block.settings.title }}</h4>
         <p>{{ block.settings.body }}</p>
       </article>
@@ -269,12 +320,15 @@ Never put `@apply` inside a Liquid `{% style %}` block — those aren't processe
 ```
 
 ### Centered eyebrow + heading + CTA
+
 ```liquid
-<div class="container-80 flex flex-col gap-20 items-center text-center">
-  <span class="label-heading">{{ section.settings.eyebrow }}</span>
+<div class='container-80 flex flex-col gap-20 items-center text-center'>
+  <span class='label-heading'>{{ section.settings.eyebrow }}</span>
   <h2>{{ section.settings.heading }}</h2>
-  <div class="content"><p>{{ section.settings.body }}</p></div>
-  <a class="button btn-outline">Learn more</a>
+  <div class='content'>
+    <p>{{ section.settings.body }}</p>
+  </div>
+  <a class='button btn-outline'>Learn more</a>
 </div>
 ```
 

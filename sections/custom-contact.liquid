@@ -1,0 +1,436 @@
+{%- comment -%}
+  Chundli Contact Us body (docs/figma-brief.md → Contact Us; preview lines 746–812 and 1653–1656, CSS 414–491).
+  Side menu (from 1000px) + content: three contact cards, the message form (Shopify contact form), and
+  Quick answers / Business details / Grievance officer boxes. Every contact value comes from
+  Theme settings → Store details (snippets/store-detail.liquid). No JS: the form posts and the page reloads
+  to the form with its success or error line. Styles: css/layout.css (.chundli-doclay*) + css/utilities.css (.chundli-contact*).
+{%- endcomment -%}
+
+{%- style -%}
+  /* .chundli-contact-padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  @media screen and (max-width: 989px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign form_id = 'ChundliContact-' | append: section.id
+  assign topics = section.settings.topics | split: ','
+  assign button_fallback = 'templates.contact.form.send' | t
+-%}
+
+<div
+  class="chundli-contact chundli-contact-padding section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient {{ section.settings.custom_class | escape }}"
+>
+  <div class="page-width chundli-doclay{% unless section.settings.show_side_menu %} chundli-doclay--wide{% endunless %}">
+    {%- if section.settings.show_side_menu -%}
+      {% render 'custom-help-nav', variant: 'side' %}
+    {%- endif -%}
+
+    <div class="chundli-doclay__main">
+      {%- comment -%} Contact cards {%- endcomment -%}
+      <ul class="chundli-contact__cards" role="list">
+        <li class="chundli-contact__card">
+          {% render 'icons', name: 'mail', class: 'chundli-contact__icon' %}
+          <h2 class="chundli-contact__card-title">{{ 'chundli.contact.email' | t }}</h2>
+          <p class="chundli-contact__val">
+            {% render 'store-detail', key: 'email', placeholder: 'support email', link: true %}
+          </p>
+          {%- if settings.store_reply_time != blank or request.design_mode -%}
+            <p class="chundli-contact__note">
+              {{ 'chundli.contact.reply_within' | t }}
+              {% render 'store-detail', key: 'reply_time', placeholder: 'one business day' -%}
+              .
+            </p>
+          {%- endif -%}
+        </li>
+        <li class="chundli-contact__card">
+          {% render 'icons', name: 'whatsapp', class: 'chundli-contact__icon' %}
+          <h2 class="chundli-contact__card-title">{{ 'chundli.contact.whatsapp' | t }}</h2>
+          <p class="chundli-contact__val">
+            {% render 'store-detail', key: 'whatsapp', placeholder: 'WhatsApp number', link: true %}
+          </p>
+          {%- if settings.store_hours != blank or request.design_mode -%}
+            <p class="chundli-contact__note">
+              {% render 'store-detail', key: 'hours', placeholder: 'Mon–Sat, 10 am – 7 pm' %}
+            </p>
+          {%- endif -%}
+        </li>
+        <li class="chundli-contact__card">
+          {% render 'icons', name: 'instagram', class: 'chundli-contact__icon' %}
+          <h2 class="chundli-contact__card-title">{{ 'chundli.contact.instagram' | t }}</h2>
+          <p class="chundli-contact__val">
+            {% render 'store-detail', key: 'instagram', placeholder: 'Instagram handle', link: true %}
+          </p>
+          {%- if section.settings.instagram_note != blank -%}
+            <p class="chundli-contact__note">{{ section.settings.instagram_note | escape }}</p>
+          {%- endif -%}
+        </li>
+      </ul>
+
+      <div class="chundli-contact__split">
+        {%- comment -%} Message form {%- endcomment -%}
+        {%- form 'contact', id: form_id, class: 'chundli-contact__form' -%}
+          {%- if section.settings.form_heading != blank -%}
+            <div class="ctm-title title-wine">
+              <h2 class="chundli-contact__box-title chundli-contact__form-title">
+                {{ section.settings.form_heading | escape }}
+              </h2>
+            </div>
+          {%- endif -%}
+
+          {%- if form.posted_successfully? -%}
+            <p class="chundli-contact__msg chundli-contact__msg--ok" role="status" tabindex="-1" autofocus>
+              {{ 'templates.contact.form.post_success' | t }}
+            </p>
+          {%- elsif form.errors -%}
+            <div class="chundli-contact__msg chundli-contact__msg--error" role="alert" tabindex="-1" autofocus>
+              <p>{{ 'templates.contact.form.error_heading' | t }}</p>
+              <ul>
+                {%- for field in form.errors -%}
+                  <li>
+                    {%- if field == 'form' -%}
+                      {{ form.errors.messages[field] }}
+                    {%- else -%}
+                      <a href="#{{ form_id }}-{{ field }}">
+                        {{- form.errors.translated_fields[field] | capitalize }}
+                        {{ form.errors.messages[field] -}}
+                      </a>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+
+          <div class="chundli-contact__row">
+            <div class="chundli-contact__field">
+              <label class="chundli-contact__lbl" for="{{ form_id }}-name">{{ 'chundli.contact.name' | t }}</label>
+              <input
+                class="ctm-field"
+                id="{{ form_id }}-name"
+                type="text"
+                name="contact[name]"
+                value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+                autocomplete="name"
+                required
+                aria-required="true"
+              >
+            </div>
+            <div class="chundli-contact__field">
+              <label class="chundli-contact__lbl" for="{{ form_id }}-email">{{ 'chundli.contact.email' | t }}</label>
+              <input
+                class="ctm-field"
+                id="{{ form_id }}-email"
+                type="email"
+                name="contact[email]"
+                value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+                autocomplete="email"
+                spellcheck="false"
+                autocapitalize="off"
+                required
+                aria-required="true"
+                {% if form.errors contains 'email' %}
+                  aria-invalid="true"
+                {% endif %}
+              >
+            </div>
+          </div>
+
+          <div class="chundli-contact__row">
+            <div class="chundli-contact__field">
+              <label class="chundli-contact__lbl" for="{{ form_id }}-phone">
+                {{- 'chundli.contact.phone' | t }}
+                <small>{{ 'chundli.contact.optional' | t }}</small>
+              </label>
+              <input
+                class="ctm-field"
+                id="{{ form_id }}-phone"
+                type="tel"
+                name="contact[phone]"
+                value="{{ form.phone }}"
+                autocomplete="tel"
+                pattern="[0-9\-\+\s\(\)]*"
+              >
+            </div>
+            <div class="chundli-contact__field">
+              <label class="chundli-contact__lbl" for="{{ form_id }}-order">
+                {{- 'chundli.contact.order_number' | t }}
+                <small>{{ 'chundli.contact.optional' | t }}</small>
+              </label>
+              <input
+                class="ctm-field"
+                id="{{ form_id }}-order"
+                type="text"
+                name="contact[{{ 'chundli.contact.order_number' | t }}]"
+                placeholder="#1001"
+              >
+            </div>
+          </div>
+
+          {%- if topics.size > 0 -%}
+            <div class="chundli-contact__field">
+              <label class="chundli-contact__lbl" for="{{ form_id }}-topic">{{ 'chundli.contact.topic' | t }}</label>
+              <select
+                class="ctm-field chundli-contact__select"
+                id="{{ form_id }}-topic"
+                name="contact[{{ 'chundli.contact.topic' | t }}]"
+              >
+                {%- for topic in topics -%}
+                  {%- assign topic = topic | strip -%}
+                  {%- if topic != blank -%}
+                    <option value="{{ topic | escape }}">{{ topic | escape }}</option>
+                  {%- endif -%}
+                {%- endfor -%}
+              </select>
+            </div>
+          {%- endif -%}
+
+          <div class="chundli-contact__field">
+            <label class="chundli-contact__lbl" for="{{ form_id }}-body">{{ 'chundli.contact.message' | t }}</label>
+            <textarea
+              class="ctm-field chundli-contact__textarea"
+              id="{{ form_id }}-body"
+              name="contact[body]"
+              rows="5"
+              required
+              aria-required="true"
+            >
+              {{- form.body -}}
+            </textarea>
+          </div>
+
+          <div>
+            <button type="submit" class="ctm-button btn-wine btn-shine">
+              {{- section.settings.button_label | default: button_fallback | escape -}}
+            </button>
+          </div>
+        {%- endform -%}
+
+        <div class="chundli-contact__stack">
+          {%- if section.blocks.size > 0 -%}
+            <div class="chundli-contact__box">
+              {%- if section.settings.quick_heading != blank -%}
+                <h2 class="chundli-contact__box-title">{{ section.settings.quick_heading | escape }}</h2>
+              {%- endif -%}
+              <ul class="chundli-contact__links" role="list">
+                {%- for block in section.blocks -%}
+                  <li {{ block.shopify_attributes }}>
+                    <a class="chundli-contact__link" href="{{ block.settings.link | default: '#' }}">
+                      {{- block.settings.label | escape }}
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+
+          <div class="chundli-contact__box">
+            {%- if section.settings.business_heading != blank -%}
+              <h2 class="chundli-contact__box-title">{{ section.settings.business_heading | escape }}</h2>
+            {%- endif -%}
+            <dl class="chundli-contact__kv">
+              <dt>{{ 'chundli.contact.legal_name' | t }}</dt>
+              <dd>{% render 'store-detail', key: 'legal_name', placeholder: 'registered business name' %}</dd>
+              <dt>{{ 'chundli.contact.address' | t }}</dt>
+              <dd>{% render 'store-detail', key: 'address', placeholder: 'business address' %}</dd>
+              <dt>{{ 'chundli.contact.gstin' | t }}</dt>
+              <dd>{% render 'store-detail', key: 'gstin', placeholder: 'GSTIN' %}</dd>
+            </dl>
+          </div>
+
+          <div class="chundli-contact__box">
+            {%- if section.settings.grievance_heading != blank -%}
+              <h2 class="chundli-contact__box-title">{{ section.settings.grievance_heading | escape }}</h2>
+            {%- endif -%}
+            {%- if section.settings.grievance_text != blank -%}
+              <p class="chundli-contact__note">{{ section.settings.grievance_text | escape }}</p>
+            {%- endif -%}
+            <dl class="chundli-contact__kv">
+              <dt>{{ 'chundli.contact.name' | t }}</dt>
+              <dd>{% render 'store-detail', key: 'grievance', placeholder: "grievance officer's name" %}</dd>
+              <dt>{{ 'chundli.contact.email' | t }}</dt>
+              <dd>{% render 'store-detail', key: 'email', placeholder: 'support email', link: true %}</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Chundli contact",
+  "tag": "section",
+  "class": "chundli-contact-section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_side_menu",
+      "label": "Show help side menu",
+      "info": "Shown from 1000px wide. Menus: Theme settings → Help pages.",
+      "default": true
+    },
+    {
+      "type": "paragraph",
+      "content": "Email, WhatsApp, Instagram, hours, reply time, business details and the grievance officer come from Theme settings → Store details."
+    },
+    {
+      "type": "text",
+      "id": "instagram_note",
+      "label": "Instagram card note",
+      "default": "New drops and styling ideas. DMs are welcome."
+    },
+    {
+      "type": "header",
+      "content": "Form"
+    },
+    {
+      "type": "text",
+      "id": "form_heading",
+      "label": "Heading",
+      "default": "Send us a message"
+    },
+    {
+      "type": "text",
+      "id": "topics",
+      "label": "Topics",
+      "info": "Separate with commas.",
+      "default": "Order & delivery, Returns & exchanges, Size help, Product question, Something else"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Send message"
+    },
+    {
+      "type": "header",
+      "content": "Boxes"
+    },
+    {
+      "type": "text",
+      "id": "quick_heading",
+      "label": "Quick answers heading",
+      "default": "Quick answers"
+    },
+    {
+      "type": "text",
+      "id": "business_heading",
+      "label": "Business details heading",
+      "default": "Business details"
+    },
+    {
+      "type": "text",
+      "id": "grievance_heading",
+      "label": "Grievance officer heading",
+      "default": "Grievance officer"
+    },
+    {
+      "type": "text",
+      "id": "grievance_text",
+      "label": "Grievance officer text",
+      "default": "For a complaint you'd like escalated, write to our grievance officer."
+    },
+    {
+      "type": "header",
+      "content": "Desktop Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "header",
+      "content": "Mobile Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top (mobile)",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "default": 26
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom (mobile)",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Extra CSS Class"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "quick_link",
+      "name": "Quick answer",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Read the FAQs"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Chundli contact",
+      "blocks": [
+        { "type": "quick_link", "settings": { "label": "Track your order" } },
+        { "type": "quick_link", "settings": { "label": "Start a return or exchange" } },
+        { "type": "quick_link", "settings": { "label": "Find your size" } },
+        { "type": "quick_link", "settings": { "label": "Read the FAQs" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

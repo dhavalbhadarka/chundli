@@ -1,0 +1,290 @@
+{%- comment -%}
+  Chundli hero (docs/figma-brief.md → Hero; preview lines 644–661, CSS 179–211).
+  Wine band with the brand pattern, headline + buttons, and up to 3 product "plates".
+  Each plate is a product picker, so its name and price stay live. Styles: css/utilities.css (.chundli-hero*).
+  No JS: load and float animations are CSS and switch off under reduced motion.
+{%- endcomment -%}
+
+{%- style -%}
+  /* .chundli-hero-padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  @media screen and (max-width: 989px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div
+  class="chundli-hero chundli-hero-padding section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient {{ section.settings.custom_class | escape }}"
+  style="--pattern: url('{{ 'chundli-pattern.svg' | asset_url }}');"
+>
+  {%- if section.settings.show_pattern -%}
+    <div class="chundli-hero__pattern" aria-hidden="true">&#8203;</div>
+  {%- endif -%}
+
+  <div class="page-width chundli-hero__in">
+    <div class="chundli-hero__copy">
+      {%- if section.settings.eyebrow != blank -%}
+        <div class="content">
+          <p class="eyebrow eyebrow-saffron chundli-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.heading_line1 != blank or section.settings.heading_line2 != blank -%}
+        <div class="ctm-title title-ivory title-em-block chundli-hero__title">
+          <h1 class="h0">
+            {{- section.settings.heading_line1 | escape -}}
+            {%- if section.settings.heading_line2 != blank %}
+              <em>{{ section.settings.heading_line2 | escape }}</em>
+            {%- endif -%}
+          </h1>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.text != blank -%}
+        <div class="content content-ivory content-lede chundli-hero__text">
+          <p>{{ section.settings.text | escape }}</p>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.button_label_1 != blank or section.settings.button_label_2 != blank -%}
+        <div class="chundli-hero__ctas">
+          {%- if section.settings.button_label_1 != blank -%}
+            <a
+              href="{{ section.settings.button_link_1 | default: routes.all_products_collection_url }}"
+              class="ctm-button btn-saffron btn-shine"
+            >
+              {{- section.settings.button_label_1 | escape -}}
+            </a>
+          {%- endif -%}
+          {%- if section.settings.button_label_2 != blank -%}
+            <a
+              href="{{ section.settings.button_link_2 | default: routes.all_products_collection_url }}"
+              class="ctm-button btn-ghost-light"
+            >
+              {{- section.settings.button_label_2 | escape -}}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="chundli-hero__collage">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign plate_product = block.settings.product
+            assign plate_image = block.settings.image | default: plate_product.featured_image
+            assign plate_label = block.settings.label
+            if plate_label == blank and plate_product != blank
+              assign plate_name = plate_product.title | remove: ' Kurti'
+              assign plate_price = plate_product.price | money_without_trailing_zeros
+              assign plate_label = plate_name | append: ' · ' | append: plate_price
+            endif
+            if plate_image.alt != blank
+              assign plate_alt = plate_image.alt
+            else
+              assign plate_alt = plate_product.title
+            endif
+            assign plate_loading = 'eager'
+            assign plate_priority = 'auto'
+            if forloop.first
+              assign plate_priority = 'high'
+            endif
+          -%}
+          <a
+            class="chundli-plate"
+            href="{{ plate_product.url | default: routes.all_products_collection_url }}"
+            {{ block.shopify_attributes }}
+          >
+            {%- if plate_image != blank -%}
+              {{
+                plate_image
+                | image_url: width: 600
+                | image_tag:
+                  loading: plate_loading,
+                  fetchpriority: plate_priority,
+                  widths: '200, 300, 400, 600',
+                  sizes: '(min-width: 1240px) 230px, (min-width: 900px) 19vw, 31vw',
+                  alt: plate_alt,
+                  class: 'chundli-plate__img'
+              }}
+            {%- else -%}
+              {{ 'product-apparel-1' | placeholder_svg_tag: 'chundli-plate__img chundli-plate__placeholder' }}
+            {%- endif -%}
+            {%- if plate_label != blank -%}
+              <span class="chundli-plate__label">{{ plate_label | escape }}</span>
+            {%- endif -%}
+          </a>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Chundli hero",
+  "tag": "section",
+  "class": "chundli-hero-section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-3"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pattern",
+      "label": "Show brand pattern",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "New · The Kurti Collection"
+    },
+    {
+      "type": "text",
+      "id": "heading_line1",
+      "label": "Heading, first line",
+      "default": "Tied by hand,"
+    },
+    {
+      "type": "text",
+      "id": "heading_line2",
+      "label": "Heading, second line (italic)",
+      "default": "worn with pride."
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Curated kurtis in cotton, silk, chiffon and chanderi. Sizes S to 3XL, from ₹999."
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "text",
+      "id": "button_label_1",
+      "label": "First button label",
+      "default": "Shop the collection →"
+    },
+    {
+      "type": "url",
+      "id": "button_link_1",
+      "label": "First button link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "text",
+      "id": "button_label_2",
+      "label": "Second button label",
+      "default": "Shop cotton"
+    },
+    {
+      "type": "url",
+      "id": "button_link_2",
+      "label": "Second button link"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "Mobile Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top (mobile)",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom (mobile)",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Extra CSS Class"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "plate",
+      "name": "Product plate",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image (optional)",
+          "info": "Use this to show a specific colour, e.g. Madhu in Pink. Defaults to the product's main image."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label (optional)",
+          "info": "Defaults to the live name and price, e.g. Madhu · ₹1,399."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "Chundli hero",
+      "blocks": [{ "type": "plate" }, { "type": "plate" }, { "type": "plate" }]
+    }
+  ]
+}
+{% endschema %}

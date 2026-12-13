@@ -1,0 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "custom-page-banner",
+      "settings": {
+        "group_label": "Customer Support",
+        "heading": "Contact",
+        "heading_em": "Us",
+        "text": "Questions about an order, a size or a fabric? We’re happy to help.",
+        "show_help_chips": true
+      }
+    },
+    "contact": {
+      "type": "custom-contact",
+      "settings": {},
+      "blocks": {
+        "quick-1": {
+          "type": "quick_link",
+          "settings": {
+            "label": "Track your order",
+            "link": "/pages/track-order"
+          }
+        },
+        "quick-2": {
+          "type": "quick_link",
+          "settings": {
+            "label": "Start a return or exchange",
+            "link": "/pages/returns-refunds"
+          }
+        },
+        "quick-3": {
+          "type": "quick_link",
+          "settings": {
+            "label": "Find your size",
+            "link": "/pages/size-guide"
+          }
+        },
+        "quick-4": {
+          "type": "quick_link",
+          "settings": {
+            "label": "Read the FAQs",
+            "link": "/pages/faqs"
+          }
+        }
+      },
+      "block_order": [
+        "quick-1",
+        "quick-2",
+        "quick-3",
+        "quick-4"
+      ]
+    }
+  },
+  "order": [
+    "banner",
+    "contact"
+  ]
+}

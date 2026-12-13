@@ -1,0 +1,49 @@
+{% doc %}
+  Renders one line icon from the Chundli preview's icon set (stroke = currentColor).
+  Decorative: always aria-hidden. Give the parent control an accessible name.
+
+  @param {string} name - mail | whatsapp | instagram | clock | search | menu | caret | truck | return
+  @param {string} [class] - CSS classes for the <svg>; sets the size (defaults to size-20)
+
+  @example
+  {% render 'icons', name: 'search', class: 'size-22' %}
+{% enddoc %}
+{%- assign class = class | default: 'size-20' -%}
+{%- case name -%}
+  {%- when 'mail' -%}
+    <svg class="icon-line {{ class }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/>
+    </svg>
+  {%- when 'whatsapp' -%}
+    <svg class="icon-line {{ class }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M20.5 11.6a8.6 8.6 0 0 1-12.7 7.5L3.5 20.5l1.4-4.2a8.6 8.6 0 1 1 15.6-4.7Z"/><path d="M9.2 8.2c-.4.4-.6 1-.4 1.7.6 2.2 2.4 4 4.6 4.6.7.2 1.3 0 1.7-.4l.5-.6-1.8-1-.8.7c-1-.4-2-1.4-2.4-2.4l.7-.8-1-1.8-.6.5Z"/>
+    </svg>
+  {%- when 'instagram' -%}
+    <svg class="icon-line {{ class }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/>
+    </svg>
+  {%- when 'clock' -%}
+    <svg class="icon-line {{ class }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>
+    </svg>
+  {%- when 'search' -%}
+    <svg class="icon-line {{ class }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>
+    </svg>
+  {%- when 'menu' -%}
+    <svg class="icon-line {{ class }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M4 7h16M4 12h16M4 17h11"/>
+    </svg>
+  {%- when 'caret' -%}
+    <svg class="icon-line {{ class }}" viewBox="0 0 10 10" aria-hidden="true" focusable="false">
+      <path d="m2 3.5 3 3 3-3"/>
+    </svg>
+  {%- when 'truck' -%}
+    <svg class="icon-line {{ class }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7"/><circle cx="6.5" cy="17" r="1.7"/><circle cx="16.5" cy="17" r="1.7"/>
+    </svg>
+  {%- when 'return' -%}
+    <svg class="icon-line {{ class }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M8 5 4 9l4 4"/><path d="M4 9h10a5.5 5.5 0 0 1 0 11h-3"/>
+    </svg>
+{%- endcase -%}
