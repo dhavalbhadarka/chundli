@@ -255,7 +255,7 @@ To be proposed in Phase 3 after the approach is chosen.
 
 ## Reuse check
 
-Near match: Dawn `header.liquid` (mega menu and drawer exist, but there are no counts, no image cards and no extra drawer groups, and the layout differs). Rewriting Dawn's markup wholesale needs a new `custom-header` file per the shopify-liquid skill.
+Built on Dawn `header.liquid` itself (owner decision, 2026-12-15): counts, image cards and the extra drawer groups were added to Dawn's header and its snippets; the logo is the admin image (Theme settings → Logo). Main menu must be nested in admin: Shop → (Shop → categories, By fabric → fabrics).
 
 ## Dependencies & risks
 

@@ -60,7 +60,11 @@
               assign footer_grid_class = 'grid--3-col-tablet'
             endif
           -%}
-          <div
+          {%- comment -%}
+            Chundli: <footer-accordions> (assets/custom.js) closes the menu columns on phones (≤640px)
+            and keeps them open from 641px up. Layout and look: css/layout.css (Footer).
+          {%- endcomment -%}
+          <footer-accordions
             class="footer__blocks-wrapper grid grid--1-col grid--2-col grid--4-col-tablet {{ footer_grid_class }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
             {% if settings.animations_reveal_on_scroll %}
               data-cascade
@@ -75,7 +79,7 @@
                   style="--animation-order: {{ forloop.index }};"
                 {% endif %}
               >
-                {%- if block.settings.heading != blank -%}
+                {%- if block.settings.heading != blank and block.type != 'link_list' -%}
                   <h2 class="footer-block__heading inline-richtext">{{- block.settings.heading -}}</h2>
                 {%- endif -%}
 
@@ -88,18 +92,28 @@
                     </div>
                   {%- when 'link_list' -%}
                     {%- if block.settings.menu != blank -%}
-                      <ul class="footer-block__details-content list-unstyled">
-                        {%- for link in block.settings.menu.links -%}
-                          <li>
-                            <a
-                              href="{{ link.url }}"
-                              class="link link--text list-menu__item list-menu__item--link{% if link.active %} list-menu__item--active{% endif %}"
-                            >
-                              {{ link.title | escape }}
-                            </a>
-                          </li>
-                        {%- endfor -%}
-                      </ul>
+                      <details class="footer-block__accordion" open>
+                        <summary>
+                          <h2 class="footer-block__heading inline-richtext">
+                            {{- block.settings.heading | default: block.settings.menu.title -}}
+                          </h2>
+                        </summary>
+                        <ul class="footer-block__details-content list-unstyled">
+                          {%- for link in block.settings.menu.links -%}
+                            <li>
+                              <a
+                                href="{{ link.url }}"
+                                class="link link--text list-menu__item list-menu__item--link{% if link.active %} list-menu__item--active{% endif %}"
+                                {% if link.current %}
+                                  aria-current="page"
+                                {% endif %}
+                              >
+                                {{ link.title | escape }}
+                              </a>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      </details>
                     {%- endif -%}
                   {%- when 'brand_information' -%}
                     <div class="footer-block__brand-info">
@@ -127,6 +141,61 @@
                       {%- endif -%}
                       {%- if settings.brand_description != blank -%}
                         <div class="rte">{{ settings.brand_description }}</div>
+                      {%- endif -%}
+                      {%- if block.settings.show_contact -%}
+                        {%- liquid
+                          assign show_email = false
+                          assign show_whatsapp = false
+                          assign show_instagram = false
+                          assign show_hours = false
+                          if settings.store_email != blank or request.design_mode
+                            assign show_email = true
+                          endif
+                          if settings.store_whatsapp != blank or request.design_mode
+                            assign show_whatsapp = true
+                          endif
+                          if settings.store_instagram != blank or request.design_mode
+                            assign show_instagram = true
+                          endif
+                          if settings.store_hours != blank or request.design_mode
+                            assign show_hours = true
+                          endif
+                        -%}
+                        {%- if show_email or show_whatsapp or show_instagram or show_hours -%}
+                          {%- if block.settings.contact_heading != blank -%}
+                            <p class="footer-block__heading">{{ block.settings.contact_heading | escape }}</p>
+                          {%- endif -%}
+                          <ul class="chundli-contact chundli-contact--footer" role="list">
+                            {%- if show_email -%}
+                              <li>
+                                {% render 'icons', name: 'mail', class: 'chundli-contact__icon' %}
+                                {% render 'store-detail', key: 'email', placeholder: 'support email', link: true %}
+                              </li>
+                            {%- endif -%}
+                            {%- if show_whatsapp -%}
+                              <li>
+                                {% render 'icons', name: 'whatsapp', class: 'chundli-contact__icon' %}
+                                {% render 'store-detail', key: 'whatsapp', placeholder: 'WhatsApp number', link: true %}
+                              </li>
+                            {%- endif -%}
+                            {%- if show_instagram -%}
+                              <li>
+                                {% render 'icons', name: 'instagram', class: 'chundli-contact__icon' %}
+                                {% render 'store-detail',
+                                  key: 'instagram',
+                                  placeholder: 'Instagram handle',
+                                  link: true
+                                %}
+                              </li>
+                            {%- endif -%}
+                            {%- if show_hours -%}
+                              <li>
+                                {% render 'icons', name: 'clock', class: 'chundli-contact__icon' %}
+                                {% render 'store-detail', key: 'hours', placeholder: 'support hours' %}
+                              </li>
+                            {%- endif -%}
+                          </ul>
+                        {%- endif -%}
                       {%- endif -%}
                       {%- if block.settings.show_social and has_social_icons -%}
                         {%- render 'social-icons', class: 'footer__list-social' -%}
@@ -156,7 +225,7 @@
                 {%- endcase -%}
               </div>
             {%- endfor -%}
-          </div>
+          </footer-accordions>
         {%- endif -%}
 
         <div
@@ -256,7 +325,33 @@
       data-cascade
     {% endif %}
   >
+    {%- comment -%}
+      Chundli: one bottom bar. Copyright (+ note) on the left; localization and payment icons on the right.
+    {%- endcomment -%}
     <div class="footer__content-bottom-wrapper page-width">
+      <div class="footer__copyright caption">
+        <small class="copyright__content">
+          &copy; {{ 'now' | date: '%Y' }}
+          {{ shop.name | escape }}. {{ 'chundli.footer.rights' | t -}}
+          {%- if section.settings.copyright_note != blank %} · {{ section.settings.copyright_note | escape }}{% endif %}
+        </small>
+        {%- if section.settings.show_powered_by -%}
+          <small class="copyright__content">{{ powered_by_link }}</small>
+        {%- endif -%}
+        {%- if section.settings.show_policy -%}
+          <ul class="policies list-unstyled">
+            {%- for policy in shop.policies -%}
+              {%- if policy != blank -%}
+                <li>
+                  <small class="copyright__content"
+                    ><a href="{{ policy.url }}">{{ policy.title | escape }}</a></small
+                  >
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
       <div class="footer__column footer__localization isolate">
         {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
           <localization-form>
@@ -283,8 +378,13 @@
         {%- endif -%}
       </div>
       <div class="footer__column footer__column--info">
-        {%- if section.settings.payment_enable -%}
+        {%- if section.settings.payment_enable and shop.enabled_payment_types.size > 0 -%}
           <div class="footer__payment">
+            {%- if section.settings.payment_label != blank -%}
+              <span class="footer__payment-label" aria-hidden="true">
+                {{- section.settings.payment_label | escape -}}
+              </span>
+            {%- endif -%}
             <span class="visually-hidden">{{ 'sections.footer.payment' | t }}</span>
             <ul class="list list-payment" role="list">
               {%- for type in shop.enabled_payment_types -%}
@@ -294,27 +394,6 @@
               {%- endfor -%}
             </ul>
           </div>
-        {%- endif -%}
-      </div>
-    </div>
-    <div class="footer__content-bottom-wrapper page-width{% if section.settings.enable_country_selector == false and section.settings.enable_language_selector == false %} footer__content-bottom-wrapper--center{% endif %}">
-      <div class="footer__copyright caption">
-        <small class="copyright__content"
-          >&copy; {{ 'now' | date: '%Y' }}, {{ shop.name | link_to: routes.root_url -}}
-        </small>
-        <small class="copyright__content">{{ powered_by_link }}</small>
-        {%- if section.settings.show_policy -%}
-          <ul class="policies list-unstyled">
-            {%- for policy in shop.policies -%}
-              {%- if policy != blank -%}
-                <li>
-                  <small class="copyright__content"
-                    ><a href="{{ policy.url }}">{{ policy.title | escape }}</a></small
-                  >
-                </li>
-              {%- endif -%}
-            {%- endfor -%}
-          </ul>
         {%- endif -%}
       </div>
     </div>
@@ -360,6 +439,19 @@
           "default": true,
           "label": "t:sections.footer.blocks.brand_information.settings.show_social.label",
           "info": "t:sections.footer.blocks.brand_information.settings.show_social.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_contact",
+          "label": "Show contact details",
+          "default": true,
+          "info": "Email, WhatsApp, Instagram and hours, from Theme settings → Store details."
+        },
+        {
+          "type": "text",
+          "id": "contact_heading",
+          "label": "Contact heading",
+          "default": "Get in touch"
         }
       ]
     },
@@ -484,6 +576,25 @@
       "id": "payment_enable",
       "default": true,
       "label": "t:sections.footer.settings.payment_enable.label"
+    },
+    {
+      "type": "text",
+      "id": "payment_label",
+      "label": "Payment icons label",
+      "default": "We accept"
+    },
+    {
+      "type": "text",
+      "id": "copyright_note",
+      "label": "Text after the copyright line",
+      "default": "Made in India",
+      "info": "Leave blank to hide."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_powered_by",
+      "label": "Show \"Powered by Shopify\"",
+      "default": false
     },
     {
       "type": "checkbox",

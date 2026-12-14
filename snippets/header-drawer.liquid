@@ -6,6 +6,10 @@
   @param {boolean} [show_social_links] - Whether to show links for configured social accounts. Defaults to `false`.
   @param {object} [section] - The current header section context, supplied implicitly when rendered from that section and used for menu settings.
 
+  Chundli: submenu links show product counts (section setting show_counts). Below the main menu the drawer lists the
+  header's "Phone menu: extra menu" blocks (drawer_menu, max 2) and "Get in touch" store details. Styles: css/layout.css
+  (Header → drawer). (Shopify allows only one link_list setting in the header section.)
+
   @example
   {% render 'header-drawer',
     show_country_selector: true,
@@ -70,7 +74,14 @@
                                       aria-current="page"
                                     {% endif %}
                                   >
-                                    {{ childlink.title | escape }}
+                                    {{- childlink.title | escape -}}
+                                    {%- if section.settings.show_counts -%}
+                                      {%- if childlink.type == 'collection_link' -%}
+                                        <span class="menu-drawer__count">{{ childlink.object.products_count }}</span>
+                                      {%- elsif childlink.type == 'catalog_link' -%}
+                                        <span class="menu-drawer__count">{{ collections.all.products_count }}</span>
+                                      {%- endif -%}
+                                    {%- endif -%}
                                   </a>
                                 {%- else -%}
                                   <details id="Details-menu-drawer-{{ link.handle }}-{{ childlink.handle }}">
@@ -114,7 +125,18 @@
                                                 aria-current="page"
                                               {% endif %}
                                             >
-                                              {{ grandchildlink.title | escape }}
+                                              {{- grandchildlink.title | escape -}}
+                                              {%- if section.settings.show_counts -%}
+                                                {%- if grandchildlink.type == 'collection_link' -%}
+                                                  <span class="menu-drawer__count">
+                                                    {{- grandchildlink.object.products_count -}}
+                                                  </span>
+                                                {%- elsif grandchildlink.type == 'catalog_link' -%}
+                                                  <span class="menu-drawer__count">
+                                                    {{- collections.all.products_count -}}
+                                                  </span>
+                                                {%- endif -%}
+                                              {%- endif -%}
                                             </a>
                                           </li>
                                         {%- endfor -%}
@@ -144,6 +166,72 @@
               {%- endfor -%}
             </ul>
           </nav>
+          {%- liquid
+            assign drawer_menu_blocks = section.blocks | where: 'type', 'drawer_menu'
+
+            assign show_email = false
+            assign show_whatsapp = false
+            assign show_instagram = false
+            if section.settings.drawer_show_contact
+              if settings.store_email != blank or request.design_mode
+                assign show_email = true
+              endif
+              if settings.store_whatsapp != blank or request.design_mode
+                assign show_whatsapp = true
+              endif
+              if settings.store_instagram != blank or request.design_mode
+                assign show_instagram = true
+              endif
+            endif
+          -%}
+          {%- for drawer_block in drawer_menu_blocks -%}
+            {%- assign extra_menu = drawer_block.settings.menu -%}
+            {%- if extra_menu.links.size > 0 -%}
+              <div class="menu-drawer__group" {{ drawer_block.shopify_attributes }}>
+                <p class="menu-drawer__group-heading">{{ extra_menu.title | escape }}</p>
+                <ul class="menu-drawer__group-list list-unstyled" role="list">
+                  {%- for item in extra_menu.links -%}
+                    <li>
+                      <a
+                        href="{{ item.url }}"
+                        class="link link--text focus-inset"
+                        {% if item.current %}
+                          aria-current="page"
+                        {% endif %}
+                      >
+                        {{- item.title | escape -}}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if show_email or show_whatsapp or show_instagram -%}
+            <div class="menu-drawer__group">
+              <p class="menu-drawer__group-heading">{{ section.settings.drawer_contact_heading | escape }}</p>
+              <ul class="chundli-contact chundli-contact--menu" role="list">
+                {%- if show_email -%}
+                  <li>
+                    {% render 'icons', name: 'mail', class: 'chundli-contact__icon' %}
+                    {% render 'store-detail', key: 'email', placeholder: 'support email', link: true %}
+                  </li>
+                {%- endif -%}
+                {%- if show_whatsapp -%}
+                  <li>
+                    {% render 'icons', name: 'whatsapp', class: 'chundli-contact__icon' %}
+                    {% render 'store-detail', key: 'whatsapp', placeholder: 'WhatsApp number', link: true %}
+                  </li>
+                {%- endif -%}
+                {%- if show_instagram -%}
+                  <li>
+                    {% render 'icons', name: 'instagram', class: 'chundli-contact__icon' %}
+                    {% render 'store-detail', key: 'instagram', placeholder: 'Instagram handle', link: true %}
+                  </li>
+                {%- endif -%}
+              </ul>
+            </div>
+          {%- endif -%}
           <div class="menu-drawer__utility-links">
             {%- if show_country_selector or show_language_selector -%}
               <div class="menu-drawer__localization header-localization">

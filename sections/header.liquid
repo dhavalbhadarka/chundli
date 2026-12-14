@@ -299,7 +299,16 @@
         {%- endcase -%}
       {%- endfor -%}
 
-      <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble">
+      {%- comment -%}
+        Chundli: the "Bag" word comes from data-label (css/layout.css), because Dawn's cart JS swaps
+        this link's contents after every cart change but never its attributes.
+      {%- endcomment -%}
+      <a
+        href="{{ routes.cart_url }}"
+        class="header__icon header__icon--cart link focus-inset"
+        id="cart-icon-bubble"
+        data-label="{{ 'chundli.header.bag' | t | escape }}"
+      >
         {% if cart == empty %}
           <span class="svg-wrapper">{{ 'icon-cart-empty.svg' | inline_asset_content }}</span>
         {% else %}
@@ -502,7 +511,7 @@
 {
   "name": "t:sections.header.name",
   "class": "section-header",
-  "max_blocks": 3,
+  "max_blocks": 7,
   "settings": [
     {
       "type": "select",
@@ -570,6 +579,13 @@
       ],
       "default": "dropdown",
       "label": "t:sections.header.settings.menu_type_desktop.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_counts",
+      "label": "Show product counts in menus",
+      "default": true,
+      "info": "Next to collection links in the mega menu and the phone menu."
     },
     {
       "type": "select",
@@ -641,6 +657,27 @@
     },
     {
       "type": "header",
+      "content": "Phone menu"
+    },
+    {
+      "type": "paragraph",
+      "content": "Extra menus under the main menu: add \"Phone menu: extra menu\" blocks."
+    },
+    {
+      "type": "checkbox",
+      "id": "drawer_show_contact",
+      "label": "Show contact details",
+      "default": true,
+      "info": "Email, WhatsApp and Instagram, from Theme settings → Store details."
+    },
+    {
+      "type": "text",
+      "id": "drawer_contact_heading",
+      "label": "Contact heading",
+      "default": "Get in touch"
+    },
+    {
+      "type": "header",
       "content": "t:sections.all.spacing"
     },
     {
@@ -681,6 +718,46 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "mega_card",
+      "name": "Menu image card",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Shown beside the links in the mega menu (desktop)."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Kurta Sets"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "drawer_menu",
+      "name": "Phone menu: extra menu",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "info": "Listed under the main menu in the phone menu. The menu's title is shown as its heading."
+        }
+      ]
     }
   ]
 }

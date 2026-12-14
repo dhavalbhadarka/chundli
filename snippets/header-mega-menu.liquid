@@ -3,6 +3,9 @@
 
   @param {object} [section] - The current header section context, supplied implicitly when rendered from that section and used for menu settings.
 
+  Chundli: level-3 links show product counts (section setting show_counts), and the header's "Menu image card" blocks
+  are shown beside the link columns. Styles: css/layout.css (Header → mega menu).
+
   @example
   {% render 'header-mega-menu' %}
 {% enddoc %}
@@ -32,43 +35,82 @@
                 class="mega-menu__content color-{{ section.settings.menu_color_scheme }} gradient motion-reduce global-settings-popup"
                 tabindex="-1"
               >
-                <ul
-                  class="mega-menu__list page-width{% if link.levels == 1 %} mega-menu__list--condensed{% endif %}"
-                  role="list"
-                >
-                  {%- for childlink in link.links -%}
-                    <li>
-                      <a
-                        id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
-                        href="{{ childlink.url }}"
-                        class="mega-menu__link mega-menu__link--level-2 link{% if childlink.current %} mega-menu__link--active{% endif %}"
-                        {% if childlink.current %}
-                          aria-current="page"
-                        {% endif %}
-                      >
-                        {{ childlink.title | escape }}
-                      </a>
-                      {%- if childlink.links != blank -%}
-                        <ul class="list-unstyled" role="list">
-                          {%- for grandchildlink in childlink.links -%}
-                            <li>
-                              <a
-                                id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
-                                href="{{ grandchildlink.url }}"
-                                class="mega-menu__link link{% if grandchildlink.current %} mega-menu__link--active{% endif %}"
-                                {% if grandchildlink.current %}
-                                  aria-current="page"
-                                {% endif %}
-                              >
-                                {{ grandchildlink.title | escape }}
-                              </a>
-                            </li>
-                          {%- endfor -%}
-                        </ul>
-                      {%- endif -%}
-                    </li>
-                  {%- endfor -%}
-                </ul>
+                <div class="mega-menu__inner page-width">
+                  <ul
+                    class="mega-menu__list{% if link.levels == 1 %} mega-menu__list--condensed{% endif %}"
+                    role="list"
+                  >
+                    {%- for childlink in link.links -%}
+                      <li>
+                        <a
+                          id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
+                          href="{{ childlink.url }}"
+                          class="mega-menu__link mega-menu__link--level-2 link{% if childlink.current %} mega-menu__link--active{% endif %}"
+                          {% if childlink.current %}
+                            aria-current="page"
+                          {% endif %}
+                        >
+                          {{ childlink.title | escape }}
+                        </a>
+                        {%- if childlink.links != blank -%}
+                          <ul class="list-unstyled" role="list">
+                            {%- for grandchildlink in childlink.links -%}
+                              <li>
+                                <a
+                                  id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
+                                  href="{{ grandchildlink.url }}"
+                                  class="mega-menu__link link{% if grandchildlink.current %} mega-menu__link--active{% endif %}"
+                                  {% if grandchildlink.current %}
+                                    aria-current="page"
+                                  {% endif %}
+                                >
+                                  {{- grandchildlink.title | escape -}}
+                                  {%- if section.settings.show_counts -%}
+                                    {%- if grandchildlink.type == 'collection_link' -%}
+                                      <span class="mega-menu__count">{{ grandchildlink.object.products_count }}</span>
+                                    {%- elsif grandchildlink.type == 'catalog_link' -%}
+                                      <span class="mega-menu__count">{{ collections.all.products_count }}</span>
+                                    {%- endif -%}
+                                  {%- endif -%}
+                                </a>
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+                        {%- endif -%}
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                  {%- assign mega_cards = section.blocks | where: 'type', 'mega_card' -%}
+                  {%- if mega_cards.size > 0 -%}
+                    <div class="mega-menu__cards">
+                      {%- for block in mega_cards -%}
+                        <a
+                          class="mega-menu__card"
+                          href="{{ block.settings.link | default: routes.all_products_collection_url }}"
+                          {{ block.shopify_attributes }}
+                        >
+                          {%- if block.settings.image != blank -%}
+                            {{
+                              block.settings.image
+                              | image_url: width: 600
+                              | image_tag:
+                                loading: 'lazy',
+                                widths: '300, 450, 600',
+                                sizes: '(min-width: 1240px) 290px, 24vw',
+                                alt: ''
+                            }}
+                          {%- else -%}
+                            {{ 'collection-apparel-1' | placeholder_svg_tag: 'mega-menu__card-placeholder' }}
+                          {%- endif -%}
+                          <span class="mega-menu__card-label">
+                            {{- block.settings.label | escape -}}
+                            <b aria-hidden="true">&rarr;</b>
+                          </span>
+                        </a>
+                      {%- endfor -%}
+                    </div>
+                  {%- endif -%}
+                </div>
               </div>
             </details>
           </header-menu>

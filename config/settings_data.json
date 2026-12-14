@@ -9,76 +9,9 @@
  */
 {
   "current": {
+    "logo": "shopify://shop_images/Chundli-Horizontal-Wine.png",
     "logo_width": 90,
-    "customer_account_menu": "customer-account-main-menu",
-    "color_schemes": {
-      "scheme-1": {
-        "settings": {
-          "background": "#FBF8F2",
-          "background_gradient": "",
-          "text": "#24161B",
-          "button": "#4A1526",
-          "button_label": "#F4EEE2",
-          "secondary_button_label": "#4A1526",
-          "shadow": "#24161B"
-        }
-      },
-      "scheme-2": {
-        "settings": {
-          "background": "#F4EEE2",
-          "background_gradient": "",
-          "text": "#24161B",
-          "button": "#4A1526",
-          "button_label": "#F4EEE2",
-          "secondary_button_label": "#4A1526",
-          "shadow": "#24161B"
-        }
-      },
-      "scheme-3": {
-        "settings": {
-          "background": "#4A1526",
-          "background_gradient": "",
-          "text": "#F4EEE2",
-          "button": "#FFBE1A",
-          "button_label": "#24161B",
-          "secondary_button_label": "#F4EEE2",
-          "shadow": "#24161B"
-        }
-      },
-      "scheme-4": {
-        "settings": {
-          "background": "#FFBE1A",
-          "background_gradient": "",
-          "text": "#24161B",
-          "button": "#4A1526",
-          "button_label": "#F4EEE2",
-          "secondary_button_label": "#24161B",
-          "shadow": "#24161B"
-        }
-      },
-      "scheme-5": {
-        "settings": {
-          "background": "#EFDDDA",
-          "background_gradient": "",
-          "text": "#24161B",
-          "button": "#4A1526",
-          "button_label": "#F4EEE2",
-          "secondary_button_label": "#4A1526",
-          "shadow": "#24161B"
-        }
-      },
-      "scheme-6": {
-        "settings": {
-          "background": "#F4EEE2",
-          "background_gradient": "",
-          "text": "#4A1526",
-          "button": "#4A1526",
-          "button_label": "#F4EEE2",
-          "secondary_button_label": "#4A1526",
-          "shadow": "#24161B"
-        }
-      }
-    },
+    "favicon": "shopify://shop_images/apple-touch-icon.png",
     "type_header_font": "assistant_n4",
     "heading_scale": 100,
     "type_body_font": "assistant_n4",
@@ -175,16 +108,16 @@
     "sale_badge_color_scheme": "scheme-4",
     "sold_out_badge_color_scheme": "scheme-3",
     "brand_headline": "",
-    "brand_description": "<p></p>",
+    "brand_description": "<p>Everyday ethnic, made elegant. Curated kurtis and kurta sets in cotton, silk, chiffon and chanderi, sizes S to 3XL.</p>",
     "brand_image_width": 100,
-    "social_twitter_link": "",
     "social_facebook_link": "",
-    "social_pinterest_link": "",
     "social_instagram_link": "",
-    "social_tiktok_link": "",
-    "social_tumblr_link": "",
-    "social_snapchat_link": "",
     "social_youtube_link": "",
+    "social_tiktok_link": "",
+    "social_twitter_link": "",
+    "social_snapchat_link": "",
+    "social_pinterest_link": "",
+    "social_tumblr_link": "",
     "social_vimeo_link": "",
     "predictive_search_enabled": true,
     "predictive_search_show_vendor": false,
@@ -195,6 +128,9 @@
     "show_cart_note": false,
     "cart_drawer_collection": "",
     "cart_color_scheme": "scheme-1",
+    "customer_account_menu": "customer-account-main-menu",
+    "help_support_menu": "support",
+    "help_about_menu": "about",
     "sections": {
       "main-password-header": {
         "type": "main-password-header",
@@ -209,8 +145,75 @@
         }
       }
     },
-    "help_support_menu": "support",
-    "help_about_menu": "about"
+    "content_for_index": [],
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#fbf8f2",
+          "background_gradient": "",
+          "text": "#24161b",
+          "button": "#4a1526",
+          "button_label": "#f4eee2",
+          "secondary_button_label": "#4a1526",
+          "shadow": "#24161b"
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#f4eee2",
+          "background_gradient": "",
+          "text": "#24161b",
+          "button": "#4a1526",
+          "button_label": "#f4eee2",
+          "secondary_button_label": "#4a1526",
+          "shadow": "#24161b"
+        }
+      },
+      "scheme-3": {
+        "settings": {
+          "background": "#4a1526",
+          "background_gradient": "",
+          "text": "#f4eee2",
+          "button": "#ffbe1a",
+          "button_label": "#24161b",
+          "secondary_button_label": "#f4eee2",
+          "shadow": "#24161b"
+        }
+      },
+      "scheme-4": {
+        "settings": {
+          "background": "#ffbe1a",
+          "background_gradient": "",
+          "text": "#24161b",
+          "button": "#4a1526",
+          "button_label": "#f4eee2",
+          "secondary_button_label": "#24161b",
+          "shadow": "#24161b"
+        }
+      },
+      "scheme-5": {
+        "settings": {
+          "background": "#efddda",
+          "background_gradient": "",
+          "text": "#24161b",
+          "button": "#4a1526",
+          "button_label": "#f4eee2",
+          "secondary_button_label": "#4a1526",
+          "shadow": "#24161b"
+        }
+      },
+      "scheme-6": {
+        "settings": {
+          "background": "#f4eee2",
+          "background_gradient": "",
+          "text": "#4a1526",
+          "button": "#4a1526",
+          "button_label": "#f4eee2",
+          "secondary_button_label": "#4a1526",
+          "shadow": "#24161b"
+        }
+      }
+    }
   },
   "presets": {
     "Dawn": {
