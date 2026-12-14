@@ -259,6 +259,14 @@
 .footer .footer-block__image-wrapper {
   @apply mb-14;
 }
+/* Fallback when no brand image is set: the inline SVG lock-up, Ivory on Wine, 40px tall */
+.footer .footer-block__logo {
+  @apply block w-fit mb-14 leading-none;
+  color: rgb(var(--color-foreground));
+}
+.footer .footer-block__logo .logo-svg {
+  @apply block h-40 w-auto;
+}
 .footer .footer-block__brand-info img {
   @apply block h-auto max-w-full;
 }

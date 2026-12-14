@@ -135,6 +135,14 @@
                               width: settings.brand_image_width
                           }}
                         </div>
+                      {%- else -%}
+                        <a
+                          href="{{ routes.root_url }}"
+                          class="footer-block__logo"
+                          aria-label="{{ shop.name | escape }}"
+                        >
+                          {%- render 'logo' -%}
+                        </a>
                       {%- endif -%}
                       {%- if settings.brand_headline != blank -%}
                         <h2 class="footer-block__heading rte">{{ settings.brand_headline }}</h2>
