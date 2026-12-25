@@ -10,7 +10,7 @@
 {
   "current": {
     "logo": "shopify://shop_images/Chundli-Horizontal-Wine.png",
-    "logo_width": 90,
+    "logo_width": 165,
     "favicon": "shopify://shop_images/apple-touch-icon.png",
     "type_header_font": "assistant_n4",
     "heading_scale": 100,
@@ -217,7 +217,7 @@
   },
   "presets": {
     "Dawn": {
-      "logo_width": 90,
+      "logo_width": 165,
       "customer_account_menu": "customer-account-main-menu",
       "color_schemes": {
         "scheme-1": {

@@ -6,6 +6,7 @@
   @param {boolean} [use_variant] - Whether to use the selected or first available variant's price instead of the product's price. Defaults to false.
   @param {boolean} [show_badges] - Whether to show sale and sold-out badges when applicable. Defaults to false.
   @param {string} [price_class] - An additional class for the price wrapper.
+  @param {boolean} [short_money] - Chundli: prices without ".00" and the currency code, as on the product cards. Defaults to false.
   @param {boolean} [show_compare_at_price] - Whether to show a compare-at price with volume pricing when applicable. Defaults to false.
 
   @example
@@ -28,10 +29,19 @@
   assign money_price = price | money
   assign money_price_min = price_min | money
   assign money_price_max = price_max | money
+  assign money_compare = compare_at_price | money
   if settings.currency_code_enabled
     assign money_price = price | money_with_currency
     assign money_price_min = price_min | money_with_currency
     assign money_price_max = price_max | money_with_currency
+    assign money_compare = compare_at_price | money_with_currency
+  endif
+
+  if short_money
+    assign money_price = price | money_without_trailing_zeros
+    assign money_price_min = price_min | money_without_trailing_zeros
+    assign money_price_max = price_max | money_without_trailing_zeros
+    assign money_compare = compare_at_price | money_without_trailing_zeros
   endif
 
   if target == product and product.price_varies
@@ -66,11 +76,7 @@
               </span>
               <span>
                 <s class="price-item price-item--regular variant-item__old-price">
-                  {% if settings.currency_code_enabled %}
-                    {{ compare_at_price | money_with_currency }}
-                  {% else %}
-                    {{ compare_at_price | money }}
-                  {% endif %}
+                  {{ money_compare }}
                 </s>
               </span>
             {%- endunless -%}
@@ -94,11 +100,7 @@
           <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
           <span>
             <s class="price-item price-item--regular">
-              {% if settings.currency_code_enabled %}
-                {{ compare_at_price | money_with_currency }}
-              {% else %}
-                {{ compare_at_price | money }}
-              {% endif %}
+              {{ money_compare }}
             </s>
           </span>
         {%- endunless -%}

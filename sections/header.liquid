@@ -116,6 +116,18 @@
     }
   }
 
+  /* Chundli: the logo is 7/8 size below desktop and at its brand minimum on the smallest phones (preview: 32, 28, 25px) */
+  @media screen and (max-width: 989px) {
+    .header__heading-logo-wrapper {
+      width: {{ settings.logo_width | times: 0.875 | round }}px;
+    }
+  }
+  @media screen and (max-width: 359px) {
+    .header__heading-logo-wrapper {
+      width: {{ settings.logo_width | times: 0.78 | round }}px;
+    }
+  }
+
   @media screen and (min-width: 990px) {
     .header {
       padding-top: {{ section.settings.padding_top }}px;
@@ -149,6 +161,11 @@
   class="header-wrapper color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}"
 >
   {%- liquid
+    assign show_account = false
+    if shop.customer_accounts_enabled and section.settings.show_account
+      assign show_account = true
+    endif
+
     assign social_links = false
     if settings.social_twitter_link != blank or settings.social_facebook_link != blank or settings.social_pinterest_link != blank or settings.social_instagram_link != blank or settings.social_youtube_link != blank or settings.social_vimeo_link != blank or settings.social_tiktok_link != blank or settings.social_tumblr_link != blank or settings.social_snapchat_link != blank
       assign social_links = true
@@ -164,10 +181,10 @@
       assign language_selector = true
     endif
   -%}
-  <header class="header header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if country_selector or language_selector %} header--has-localizations{% endif %}">
+  <header class="header header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if show_account %} header--has-account{% endif %}{% if country_selector or language_selector %} header--has-localizations{% endif %}">
     {%- liquid
       assign render_search_left = false
-      if section.settings.logo_position == 'top-center' or section.settings.menu == blank or shop.customer_accounts_enabled
+      if section.settings.logo_position == 'top-center' or section.settings.menu == blank or show_account
         assign render_search_left = true
       endif
 
@@ -282,7 +299,7 @@
       </div>
       {% render 'header-search', input_id: 'Search-In-Modal' %}
 
-      {%- if shop.customer_accounts_enabled -%}
+      {%- if show_account -%}
         <shopify-account
           menu="{{ settings.customer_account_menu | default: 'customer-account-main-menu' }}"
           class="header__icon header__icon--account link focus-inset"
@@ -586,6 +603,13 @@
       "label": "Show product counts in menus",
       "default": true,
       "info": "Next to collection links in the mega menu and the phone menu."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show account icon",
+      "info": "Needs customer accounts turned on in Shopify.",
+      "default": true
     },
     {
       "type": "select",

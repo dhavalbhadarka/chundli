@@ -15,6 +15,14 @@
 .section-header .header {
   @apply min-h-70 py-0 gap-x-6 990:gap-x-16;
 }
+/* Same 18px gutter as .page-width, so the menu and the bag line up with the page edges (Dawn insets them) */
+.section-header .header-wrapper .header.page-width {
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+}
+.section-header .header__inline-menu {
+  @apply ml-0;
+}
 @supports (animation-timeline: scroll()) {
   .shopify-section-header-sticky .header-wrapper {
     animation: header-shadow linear both;
@@ -28,9 +36,15 @@
   }
 }
 
-/* Logo (admin image): size comes from Theme settings → Logo → "Logo width" (Dawn's own sizing) */
+.section-header header-drawer {
+  @apply -ml-10;
+}
+
+/* Logo (admin image): size comes from Theme settings → Logo → "Logo width" (smaller sizes: sections/header.liquid).
+   The kit's file has an empty margin around the artwork (3.6% each side), so a width of 165 draws it 154px wide, as
+   in the preview. The negative margin lines the artwork up beside the menu button on phones. */
 .section-header .header__heading-link {
-  @apply p-0;
+  @apply p-0 max-990:-ml-5;
 }
 .section-header .header__heading-logo {
   @apply block;
@@ -41,7 +55,7 @@
   @apply gap-x-22;
 }
 .section-header .header__menu-item {
-  @apply px-0 py-6 font-body text-12 leading-16 font-medium tracking-label uppercase text-current hover:text-mulberry;
+  @apply px-0 py-6 font-body text-12 leading-16 font-medium tracking-label uppercase text-[rgb(var(--color-foreground))] hover:text-mulberry;
   transition: color 0.2s;
 }
 .section-header details[open] > .header__menu-item,
@@ -126,12 +140,18 @@
   @apply font-body text-18 font-normal;
 }
 
-/* Search and Bag: words on desktop, icons on phones/tablets */
+/* Search: a word on desktop, an icon on phones/tablets. Bag: always the word and its count */
 .section-header .header__icons {
   @apply items-center gap-x-10 990:gap-x-18 pr-0 font-body text-12 leading-16 font-medium tracking-label uppercase;
 }
 .section-header .header__icon {
-  @apply hover:text-mulberry;
+  @apply font-body text-12 leading-18 font-medium tracking-label uppercase text-[rgb(var(--color-foreground))] no-underline hover:text-mulberry;
+}
+.section-header .header__icon--menu .icon {
+  @apply size-24;
+}
+.section-header .header__icon--search .icon-search {
+  @apply size-22;
 }
 .header__icon-label {
   @apply hidden!;
@@ -146,24 +166,24 @@
   .section-header .header__icons .header__icon--search {
     @apply size-auto;
   }
-  /* Bag: the word from data-label (never swapped by Dawn's cart JS) + a saffron count pill */
-  .section-header #cart-icon-bubble {
-    @apply w-auto h-44;
-  }
-  .section-header #cart-icon-bubble::before {
-    content: attr(data-label);
-  }
-  .section-header #cart-icon-bubble .svg-wrapper {
-    @apply hidden;
-  }
-  .section-header #cart-icon-bubble .cart-count-bubble,
-  .section-header #cart-icon-bubble:not(:has(.cart-count-bubble))::after {
-    @apply static inline-grid place-items-center min-w-20 w-auto h-20 ml-4 px-6 rounded-pill bg-saffron text-ink font-body text-12 leading-none font-semibold tracking-normal;
-  }
-  /* An empty bag shows "0", as in the preview */
-  .section-header #cart-icon-bubble:not(:has(.cart-count-bubble))::after {
-    content: '0';
-  }
+}
+/* Bag: the word from data-label (never swapped by Dawn's cart JS) + a saffron count pill */
+.section-header #cart-icon-bubble {
+  @apply w-auto h-44 mr-0;
+}
+.section-header #cart-icon-bubble::before {
+  content: attr(data-label);
+}
+.section-header #cart-icon-bubble .svg-wrapper {
+  @apply hidden;
+}
+.section-header #cart-icon-bubble .cart-count-bubble,
+.section-header #cart-icon-bubble:not(:has(.cart-count-bubble))::after {
+  @apply static inline-grid place-items-center min-w-20 w-auto h-20 ml-4 px-6 rounded-pill bg-saffron text-ink font-body text-12 leading-none font-semibold tracking-normal;
+}
+/* An empty bag shows "0", as in the preview */
+.section-header #cart-icon-bubble:not(:has(.cart-count-bubble))::after {
+  content: '0';
 }
 .section-header .cart-count-bubble {
   @apply bg-saffron text-ink;

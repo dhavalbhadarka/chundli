@@ -448,3 +448,267 @@
 .chundli-faq .chundli-faq__band-title {
   @apply text-26 leading-30 768:text-30 768:leading-34 1024:text-35 1024:leading-38;
 }
+
+/* ===================================================================
+   Product page (sections/main-product.liquid, Dawn's own section) — preview CSS lines 361–406.
+   Dawn's product CSS loads after this file, so the selectors carry one more class than Dawn's.
+   =================================================================== */
+.chundli-pdp__crumb {
+  @apply mb-18;
+}
+/* Long product names wrap as running text instead of dropping to a new line */
+.chundli-pdp__crumb .chundli-crumb__list {
+  @apply block;
+}
+.chundli-pdp__crumb .chundli-crumb__list li {
+  @apply inline;
+}
+
+/* Two columns from 900px (1.05 : 0.95), stacked below */
+.chundli-pdp .product.grid {
+  @apply grid grid-cols-1 items-start m-0 gap-24 768:gap-31 1024:gap-41 1199:gap-48 1366:gap-52;
+}
+.chundli-pdp .product.grid:not(.product--no-media) {
+  @apply 900:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)];
+}
+.chundli-pdp .product.grid:not(.product--no-media) :is(.product__media-wrapper, .product__info-wrapper) {
+  @apply w-full max-w-none min-w-0 p-0;
+}
+.chundli-pdp .product.grid .product__column-sticky {
+  @apply static z-auto 900:sticky 900:top-96;
+}
+
+/* Photo: 3:4, cropped from the top, 22px corners */
+.chundli-pdp .product.grid .product__media-wrapper slider-component.slider-component-reset,
+.chundli-pdp .product.grid .product__media-wrapper slider-component.slider-mobile-gutter {
+  @apply m-0 w-full;
+}
+.chundli-pdp .product.grid .product__media-list.slider {
+  @apply m-0 p-0 gap-0 w-full;
+  scroll-padding-left: 0;
+  scrollbar-width: none;
+}
+.chundli-pdp .product.grid .product__media-list.slider::after {
+  @apply hidden;
+}
+.chundli-pdp .product.grid .product__media-list.slider .product__media-item.product__media-item {
+  @apply w-full max-w-full p-0;
+}
+.chundli-pdp .product.grid .product__media-list .product__media-item .product-media-container {
+  @apply w-full max-w-none border-0 rounded-tile overflow-hidden bg-ivory;
+}
+.chundli-pdp .product__media-list .product-media-container.media-type-image .product__media {
+  @apply pt-0 aspect-3/4 rounded-tile overflow-hidden;
+}
+.chundli-pdp .product__media-list .product-media-container.media-type-image .product__media img {
+  @apply size-full object-cover object-top;
+}
+
+/* Thumbnails: 76 × 98px, wrapping on wide screens, one swipeable row on phones */
+.chundli-pdp .product.grid .thumbnail-slider .thumbnail-list.slider {
+  @apply flex gap-10 m-0 mt-12 p-0 750:flex-wrap max-750:pb-2;
+  scrollbar-width: none;
+}
+.chundli-pdp .product.grid .thumbnail-slider .slider-button {
+  @apply hidden;
+}
+.chundli-pdp .product.grid .thumbnail-slider .thumbnail-list .thumbnail-list__item.slider__slide {
+  @apply w-76 h-98 flex-none p-0;
+}
+.chundli-pdp .thumbnail-list__item::before {
+  @apply hidden;
+}
+.chundli-pdp .thumbnail-list .thumbnail.global-media-settings {
+  @apply static size-full border border-khadi rounded-12 overflow-hidden bg-ivory shadow-none hover:opacity-100 hover:-translate-y-2;
+  transition: transform 0.2s;
+}
+.chundli-pdp .thumbnail-list .thumbnail.global-media-settings[aria-current] {
+  @apply border-wine outline-2 -outline-offset-2 outline-wine;
+}
+.chundli-pdp .thumbnail-list .thumbnail.global-media-settings:focus-visible {
+  @apply outline-2 outline-offset-2 outline-neel;
+}
+.chundli-pdp .thumbnail-list .thumbnail.global-media-settings img {
+  @apply size-full object-cover object-top;
+}
+
+/* Details column: 18px between blocks */
+.chundli-pdp .product__info-container.product__info-container {
+  @apply max-w-none;
+}
+.chundli-pdp .product__info-container.product__info-container > * {
+  @apply mt-18 mb-0 first:mt-0;
+}
+.chundli-pdp
+  .product__info-container.product__info-container
+  > :is(.product__view-details, div:has(> form.installment)) {
+  @apply mt-0;
+}
+.chundli-pdp .product__info-container .product__text.caption-with-letter-spacing {
+  @apply flex items-start gap-8 font-body text-13 leading-20 font-medium tracking-eyebrow uppercase text-stone;
+}
+.chundli-pdp .product__info-container .product__text.caption-with-letter-spacing::before {
+  @apply size-6 mt-7 shrink-0 rounded-full bg-saffron;
+  content: '';
+}
+.chundli-pdp .product__info-container.product__info-container > .product__text + .product__title {
+  @apply mt-14;
+}
+.chundli-pdp .product__title h1 {
+  @apply text-35 leading-36 768:text-36 768:leading-37 1024:text-46 1024:leading-47 1199:text-51 1199:leading-52 text-wine;
+}
+
+/* Price, struck-through price and tax note on one line */
+.chundli-pdp .product__info-container.product__info-container > [id^='price-'] {
+  @apply inline-block mr-6;
+}
+.chundli-pdp .product__info-container.product__info-container > .product__tax {
+  @apply inline-block mt-4 font-body text-14 leading-20 tracking-normal text-stone;
+}
+.chundli-pdp .price.price--large {
+  @apply font-body text-22 leading-28 tracking-normal text-ink;
+}
+.chundli-pdp .price .price__container {
+  @apply mb-0;
+}
+.chundli-pdp .price .price-item {
+  @apply mr-0 text-22 leading-28 font-semibold tracking-normal;
+}
+.chundli-pdp .price.price--on-sale .price__sale {
+  @apply inline-flex flex-row-reverse justify-end items-baseline gap-10;
+}
+.chundli-pdp .price.price--on-sale .price__sale .price-item--regular {
+  @apply text-16 leading-24 font-normal text-stone;
+}
+.chundli-pdp .price .badge {
+  @apply mb-0 ml-8 align-middle;
+}
+
+/* Colour and size pills */
+.chundli-choice {
+  @apply block;
+}
+.chundli-pdp .product-form__input.product-form__input--pill {
+  @apply relative flex flex-wrap gap-8 max-w-none min-w-0 m-0;
+}
+.chundli-pdp .product-form__input--pill + .product-form__input--pill {
+  @apply mt-18;
+}
+.chundli-pdp .product-form__input--pill .form__label {
+  @apply p-0 mb-10 font-body text-12 leading-20 font-medium tracking-eyebrow uppercase text-stone;
+}
+.chundli-choice__value {
+  @apply ml-6 tracking-normal normal-case text-ink;
+}
+.chundli-choice__guide {
+  @apply absolute top-0 right-0 font-body text-14 leading-20 text-neel underline underline-offset-3 hover:text-mulberry;
+}
+.chundli-pdp .product-form__input--pill input[type='radio'] + label {
+  @apply inline-flex items-center justify-center gap-8 min-w-54 min-h-44 m-0 px-16 py-0 border border-khadi rounded-pill bg-transparent font-body text-16 leading-20 tracking-normal text-ink hover:border-ink;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.chundli-pdp .product-form__input--pill input[type='radio'] + label::before {
+  @apply hidden;
+}
+.chundli-pdp .product-form__input--pill input[type='radio']:checked + label {
+  @apply bg-wine border-wine text-ivory;
+}
+.chundli-pdp .product-form__input--pill input[type='radio'].disabled:not(:checked) + label {
+  @apply opacity-45 line-through;
+}
+.chundli-pdp .product-form__input--pill input[type='radio']:focus-visible + label {
+  @apply shadow-none outline-2 outline-offset-2 outline-neel;
+}
+.chundli-choice__dot {
+  @apply size-18 -ml-6 shrink-0 rounded-full border border-ink/20;
+}
+.chundli-choice__error {
+  @apply basis-full text-14 leading-20 text-sindoor;
+}
+.chundli-choice__error[hidden] {
+  @apply hidden;
+}
+
+/* Add to bag (wine) above Buy it now (outlined) */
+.chundli-pdp .product-form .product-form__buttons {
+  @apply grid gap-10 max-w-none;
+}
+.chundli-pdp .product-form .product-form__submit.button,
+.chundli-pdp .product-form .shopify-payment-button__button.shopify-payment-button__button--unbranded {
+  @apply min-h-48 w-full m-0 px-21 py-10 border border-transparent rounded-btn font-body text-13 leading-18 font-medium tracking-label uppercase shadow-none;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.chundli-pdp .product-form .product-form__submit.button {
+  @apply gap-6 bg-wine text-ivory;
+}
+.chundli-pdp .product-form .product-form__submit.button:not([disabled]):hover {
+  @apply bg-mulberry;
+}
+.chundli-pdp .product-form :is(.product-form__submit.button, .shopify-payment-button__button--unbranded)::before,
+.chundli-pdp .product-form :is(.product-form__submit.button, .shopify-payment-button__button--unbranded)::after {
+  @apply hidden;
+}
+.chundli-pdp .product-form .shopify-payment-button__button.shopify-payment-button__button--unbranded {
+  @apply bg-transparent border-khadi text-wine;
+}
+.chundli-pdp
+  .product-form
+  .shopify-payment-button__button.shopify-payment-button__button--unbranded:hover:not([disabled]) {
+  @apply bg-transparent border-wine;
+}
+/* Sold out: Buy it now is dimmed and off, like the button above it */
+.chundli-pdp .product-form__submit[disabled] + .shopify-payment-button {
+  @apply opacity-45 pointer-events-none;
+}
+.chundli-pdp .shopify-payment-button__more-options {
+  @apply mt-10 mb-0;
+}
+.chundli-button-price {
+  @apply normal-case whitespace-nowrap;
+}
+/* A combination that does not exist: Dawn shows "Unavailable", so drop the old price */
+.product__info-container:has(variant-selects[data-unavailable]) .chundli-button-price,
+.chundli-button-price:empty {
+  @apply hidden;
+}
+
+/* Delivery and returns */
+.chundli-assure {
+  @apply grid gap-10 p-0 list-none font-body text-14 leading-22 text-stone;
+}
+.chundli-assure li {
+  @apply flex items-start gap-10;
+}
+.chundli-assure__icon {
+  @apply size-20 mt-1 shrink-0 text-gold;
+}
+.chundli-assure a {
+  @apply text-neel underline underline-offset-3 whitespace-nowrap hover:text-mulberry;
+}
+
+/* About this style, below a khadi line */
+.chundli-pdp .product__info-container.product__info-container > .product__description {
+  @apply mt-22 pt-22 border-t border-khadi font-body text-16 leading-24 text-stone;
+}
+.chundli-pdp__about {
+  @apply mb-6;
+}
+.chundli-pdp .chundli-pdp__about h2 {
+  @apply m-0 text-22 leading-26;
+}
+.chundli-specs {
+  @apply grid grid-cols-[auto_1fr] gap-x-18 gap-y-6 font-body text-15 leading-23 text-stone;
+}
+.chundli-specs dd {
+  @apply m-0 text-ink;
+}
+
+/* You may also like (sections/related-products.liquid) */
+.chundli-related__head {
+  @apply mb-22;
+}

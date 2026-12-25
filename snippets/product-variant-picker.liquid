@@ -13,6 +13,9 @@
   <variant-selects
     id="variant-selects-{{ section.id }}"
     data-section="{{ section.id }}"
+    {% if product.selected_or_first_available_variant == null %}
+      data-unavailable
+    {% endif %}
     data-product-handle="{{ product.handle }}"
     data-product-title="{{ product.title | escape }}"
     data-product-id="{{ product.id }}"
@@ -24,6 +27,24 @@
       {%- liquid
         assign swatch_count = option.values | map: 'swatch' | compact | size
         assign picker_type = block.settings.picker_type
+
+        # Chundli: colour stays preselected; any other option starts empty when "Ask for a size" is on
+        assign option_key = option.name | downcase
+        assign is_colour = false
+        if option_key == 'colour' or option_key == 'color'
+          assign is_colour = true
+        endif
+        assign ask_choice = false
+        if block.settings.require_choice and is_colour == false and option.values.size > 1 and product.selected_variant == null
+          assign ask_choice = true
+        endif
+        assign size_guide_url = null
+        if option_key == 'size'
+          assign size_guide_url = block.settings.size_guide_link
+          if size_guide_url == blank and pages['size-guide'].id != blank
+            assign size_guide_url = pages['size-guide'].url
+          endif
+        endif
 
         if swatch_count > 0 and block.settings.swatch_shape != 'none'
           if block.settings.picker_type == 'dropdown'
@@ -44,9 +65,48 @@
           {% render 'product-variant-options', option: option, block: block, picker_type: picker_type %}
         </fieldset>
       {%- elsif picker_type == 'button' -%}
-        <fieldset class="js product-form__input product-form__input--pill">
-          <legend class="form__label">{{ option.name | escape }}</legend>
-          {% render 'product-variant-options', option: option, block: block, picker_type: picker_type %}
+        <fieldset
+          class="js product-form__input product-form__input--pill"
+          {% if block.settings.require_choice and is_colour == false %}
+            data-choice-required
+            aria-describedby="ChoiceError-{{ section.id }}-{{ option.position }}"
+          {% endif %}
+        >
+          <legend class="form__label">
+            {{ option.name | escape }}
+            <span class="chundli-choice__value" data-selected-value>
+              {%- if ask_choice -%}
+                {{ 'chundli.product.select' | t }}
+              {%- else -%}
+                {{ option.selected_value | escape }}
+              {%- endif -%}
+            </span>
+          </legend>
+          {%- if size_guide_url != blank -%}
+            <a class="chundli-choice__guide quick-add-hidden" href="{{ size_guide_url }}">
+              {{- 'chundli.product.size_guide' | t -}}
+            </a>
+          {%- endif -%}
+          {% render 'product-variant-options',
+            option: option,
+            block: block,
+            picker_type: picker_type,
+            product: product,
+            ask_choice: ask_choice,
+            is_colour: is_colour
+          %}
+          {%- if block.settings.require_choice and is_colour == false -%}
+            {%- assign option_word = option.name | downcase | escape -%}
+            <p
+              class="chundli-choice__error"
+              id="ChoiceError-{{ section.id }}-{{ option.position }}"
+              data-choice-error
+              role="alert"
+              hidden
+            >
+              {{ 'chundli.product.choose_option' | t: option: option_word }}
+            </p>
+          {%- endif -%}
         </fieldset>
       {%- else -%}
         <div class="product-form__input product-form__input--dropdown">

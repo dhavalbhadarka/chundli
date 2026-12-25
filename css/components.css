@@ -138,7 +138,7 @@
 
 /* ---------- Chundli product card (snippets/custom-card-chundli.liquid) — preview .card ---------- */
 .chundli-card {
-  @apply relative grid gap-8 content-start;
+  @apply relative grid grid-cols-[minmax(0,1fr)] gap-8 content-start;
 }
 @supports (animation-timeline: view()) {
   .chundli-card {
@@ -185,12 +185,16 @@
 .chundli-card__badge--soldout {
   @apply left-auto right-10 bg-ivory;
 }
+/* A long name takes the full width and the price drops below it; short names share the row, as in the preview */
 .chundli-card__row {
-  @apply flex justify-between items-baseline gap-10;
+  @apply flex flex-wrap justify-between items-baseline gap-x-10 gap-y-2;
 }
 .chundli-card .chundli-card__name {
   @apply m-0 font-heading font-normal text-21 leading-24 1024:text-22 1024:leading-26 text-wine min-w-0;
   transition: color 0.2s;
+}
+.chundli-card__name .chundli-card__link {
+  @apply font-heading;
 }
 .chundli-card__link {
   @apply text-inherit no-underline;
@@ -207,7 +211,7 @@
   @apply outline-2 outline-offset-3 outline-wine;
 }
 .chundli-card__price {
-  @apply whitespace-nowrap font-body font-medium text-16 leading-24 text-ink;
+  @apply font-body font-medium text-16 leading-24 text-ink;
 }
 .chundli-card__compare {
   @apply ml-4 font-normal text-14 text-stone;

@@ -147,7 +147,7 @@ Removed from the preview, never built: "Store preview built from your ERA Enterp
 | Policy pages (5)                         | `L889–918`, `L919–959`, `L1033–1130` (+ shell)     | page.policy                                        | medium     | pending                      |
 | Size Guide                               | `L960–999` (+ shell)                               | page.size-guide                                    | medium     | pending                      |
 | Collection                               | spec §8.5                                          | collection (+ search)                              | high       | pending                      |
-| Product                                  | spec §8.6                                          | product                                            | high       | pending                      |
+| Product                                  | `L1561–1629` (CSS `L361–406`), spec §8.6           | product                                            | high       | built (2026-12-25)           |
 | Cart, 404, password, gift card, accounts | spec §7, §13 Phase 6                               | cart, 404, password, gift_card, customers/*        | medium     | pending                      |
 
 ---
@@ -278,6 +278,14 @@ Built on Dawn `header.liquid` itself (owner decision, 2026-12-15): counts, image
 - **Non-blocking suggestions:**
 
 ## Build notes
+
+Parity pass 2026-12-25 against the preview at 1440, 820, 375 and 340px:
+
+- Logo width 90 → 165 (`logo_width`; slider step now 5). The admin image has an empty margin around the artwork, so 165 draws it 153px wide (preview 154). Below 990px it is 7/8 size, under 360px 78% (`sections/header.liquid`).
+- Search and Bag: 12px, solid wine, no underline. Bag shows the word and count at every width. Menu and search icons are the preview's own.
+- Menu and bag line up with the 18px page gutter. Nav text is solid wine (was 75%).
+- Account icon hidden with the new `show_account` setting (header section); not in the preview.
+- **Known deviation:** the Shop caret and mega menu need `main-menu` nested in admin (Shop → Shop / By fabric). The live menu is flat, so Shop is a plain link. The layout switches at 990px (preview 1000px).
 
 ---
 
@@ -777,3 +785,80 @@ Shell: `custom-page-banner` + `custom-help-nav` (side menu). `custom-cta-band` c
 ## Build notes
 
 Built 2026-12-20 with option A. Deviations from the preview (brand-kit look, as Contact Us): pressed chip is wine (preview: ink); the "+" is gold (preview: terracotta); band button is the saffron `.ctm-button` on wine. Chips are rendered `hidden` and revealed by `<faq-filter>`, so without JS every group shows. In the theme editor, selecting a block resets the filter to All. Updated 2026-12-25: on the live store, a question whose answer uses an empty store detail is hidden, along with a group left with no questions and its chip; the theme editor still shows all of them with placeholders. Payment methods and the cash on delivery refund route are store details too (`payment_methods`, `cod_refund`), because both are unconfirmed (§3). The help menu and footer columns fall back to links that exist in the store (`snippets/custom-fallback-links.liquid`) while their menus are missing or empty. Admin: create the page "FAQs" (handle `faqs`) and set its template to `page.faqs`.
+
+---
+
+## Product Page
+
+**Status:** built (2026-12-25; Option A, upgrade the existing section)
+**Node ID:** `L1561–1629` (`renderPDP`), CSS `L361–406`; spec `dev-project.md` §8.6
+**Figma link:** `chundli-website/chundli-website/screenshots/desktop/16-product-page.png` (no phone screenshot exists)
+**Templates:** product
+**Complexity:** high
+**Section file:** `sections/main-product.liquid` + `sections/related-products.liquid`, `templates/product.json`
+
+## Visual brief
+
+Paper page, 1240px wide. Breadcrumb "Home / Chiffon / Madhu Kurti". From 900px two columns (1.05fr : .95fr, gap 24→52px), stacked below. Left: one 3:4 photo (22px radius, top crop) and, for multi-colour styles, 76×98px thumbnails (12px radius, 10px gap, wine outline when active). Right, sticky at 96px from 900px, 18px gaps: eyebrow, H1 (35→51px, wine), price 22px bold + "incl. of all taxes" 14px stone; Colour pills (44px, 18px dot + name, wine when active; a single static pill for one colour); Size pills (min 54×44px) with "Size guide" on the right; "Add to bag · ₹price" (wine) above "Buy it now" (ghost), both full width; two assurance lines with gold icons; khadi divider; "About this kurti" (serif 21.6px), description, spec list. Below: "You may also _like_", 4 Chundli cards.
+
+## Content elements
+
+- Breadcrumb: Home / fabric collection / product title
+- Eyebrow (vendor wording undecided, §6), title, price, tax note
+- Colour and Size options, size guide link, "Please choose a size" error
+- Add to bag with live price, Buy it now
+- Delivery and Returns lines from Store details (`delivery`, `return_window`); hidden while empty
+- Description; Fabric, Colour(s), Sizes, Style, In the set (`custom.fabric`, `custom.style`, `custom.set_contents`, options)
+- 4 related products
+
+## Schema plan
+
+Approved 2026-12-25.
+
+- **main-product:** `show_breadcrumb`, `padding_top_mobile` (12), `padding_bottom_mobile` (40), `custom_class`
+- **variant_picker:** `require_choice`, `size_guide_link` (empty = the page with handle `size-guide`, if it exists)
+- **buy_buttons:** `show_price`; **description:** `heading` ("About this style")
+- **assurance** (new): `show_delivery`, `show_returns`; **specs** (new, not on the page: descriptions already list the details)
+- **related-products:** `chundli_card`, mobile paddings (28/40), `custom_class`
+
+## Design tokens used
+
+- Colors: paper, wine, mulberry, gold, khadi, stone, ink, neel, sindoor
+- Typography: `h1`, `.eyebrow`, `.ctm-button`
+- Spacing: column gap 24→52px, info gap 18px, pill gap 8px
+
+## Interactions & JS
+
+- Colour changes the photo, the selected name and the URL variant.
+- No size is preselected; Add without a size shows "Please choose a size". Sold-out sizes are disabled.
+- Add is AJAX, opens the cart drawer and updates the count; toast "Added: Madhu (Pink, M)" (§8.6).
+
+## Reuse check
+
+Dawn `main-product` + `product-info.js`, `product-form.js`, `variant-selects` already handle variants, media, cart and app blocks. `card-product` with `chundli_card: true` covers the related cards.
+
+Gaps in the current page (code review 2026-12-25): stock Dawn look; no breadcrumb, tax note, size guide link, assurance lines or spec list; colour as plain text buttons unless Shopify swatches are set (`custom.swatches` is not read); a size is preselected, so a wrong size can be added; Add is the secondary button without a price; quantity and share are not in the design; photos stacked with `contain`; related products use Dawn's square card instead of the Chundli card; the add-to-cart spinner is still there (shopify-liquid rule).
+
+## Dependencies & risks
+
+- Products with Colour/Size options, a photo per colour, and the §9 metafields; not checked in the store yet (preview server was off).
+- Vendor shown to customers is undecided (§6). "incl. of all taxes" must match the tax settings (§14).
+- Size guide, Shipping Policy and Returns & Refunds pages do not exist yet; link only when they do.
+- Dawn's quick-add popup reuses the product section, so it must be re-tested.
+
+## QA
+
+- **Last QA run:**
+- **Result:**
+- **Open issues:**
+- **Non-blocking suggestions:**
+
+## Build notes
+
+Built 2026-12-25 on Dawn's own section, styled under `.chundli-pdp` in `css/utilities.css`. Checked at 375, 820, 960 and 1280px on products with sizes, without sizes and sold out.
+
+- `<product-choice>` (`assets/custom.js`) stops Add to bag and Buy it now until a size is picked, and keeps the button price in step.
+- `price` has a new `short_money` option ("Rs. 2,899", as on the cards). "Add to cart" now reads "Add to bag" everywhere (`locales/en.default.json`).
+- Shared product card: long names take the full row and the price drops below; names use the serif font.
+- **Known deviations:** no phone design exists, so phones swipe the photo with one row of thumbnails. Sale badge and struck-through price kept (not in the preview). "Rs." comes from the store's currency format. No "Added" toast: the cart drawer opens instead.
+- **Not tested (no store data yet):** delivery/returns lines, size guide link, colour pills, the details list, Dawn's quick-add popup, the theme editor.

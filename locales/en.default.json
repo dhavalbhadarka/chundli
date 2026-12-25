@@ -115,7 +115,7 @@
   },
   "products": {
     "product": {
-      "add_to_cart": "Add to cart",
+      "add_to_cart": "Add to bag",
       "choose_options": "Choose options",
       "choose_product_options": "Choose options for {{ product_name }}",
       "description": "Description",
@@ -607,6 +607,17 @@
     "faq": {
       "all": "All",
       "chips_label": "Show questions about"
+    },
+    "product": {
+      "select": "Select",
+      "choose_option": "Please choose a {{ option }}",
+      "size_guide": "Size guide",
+      "taxes_included": "incl. of all taxes",
+      "delivery_html": "Delivery in {{ time }}.",
+      "returns_html": "Returns within {{ time }} of delivery.",
+      "fabric": "Fabric",
+      "style": "Style",
+      "in_the_set": "In the set"
     },
     "page_content": {
       "placeholder_html": "<strong>Your story goes here.</strong> Who started Chundli, when and why, where you're based, and what the name means to you. Two or three short paragraphs work well. Add it in Online Store → Pages."

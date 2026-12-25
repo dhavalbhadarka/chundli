@@ -25,7 +25,7 @@
       aria-label="{{ 'sections.header.menu' | t }}"
     >
       <span>
-        {{- 'icon-hamburger.svg' | inline_asset_content -}}
+        {%- render 'icons', name: 'menu', class: 'icon icon-hamburger' -%}
         {{- 'icon-close.svg' | inline_asset_content -}}
       </span>
     </summary>

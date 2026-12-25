@@ -49,16 +49,22 @@ if (!customElements.get('faq-filter')) {
     class FaqFilter extends HTMLElement {
       connectedCallback() {
         this.chipRow = this.querySelector('[data-faq-chips]');
-        if (!this.chipRow) {return;}
+        if (!this.chipRow) {
+          return;
+        }
         this.chips = Array.from(this.chipRow.querySelectorAll('[data-faq-chip]'));
         this.groups = Array.from(this.querySelectorAll('[data-faq-group]'));
         this.onClick = (event) => {
           const chip = event.target.closest('[data-faq-chip]');
-          if (chip) {this.select(chip.dataset.faqChip);}
+          if (chip) {
+            this.select(chip.dataset.faqChip);
+          }
         };
         // Theme editor: selecting a block inside a hidden group shows every group again
         this.onBlockSelect = (event) => {
-          if (this.contains(event.target)) {this.select('all');}
+          if (this.contains(event.target)) {
+            this.select('all');
+          }
         };
         this.chipRow.addEventListener('click', this.onClick);
         document.addEventListener('shopify:block:select', this.onBlockSelect);
@@ -66,7 +72,9 @@ if (!customElements.get('faq-filter')) {
       }
 
       disconnectedCallback() {
-        if (!this.chipRow) {return;}
+        if (!this.chipRow) {
+          return;
+        }
         this.chipRow.removeEventListener('click', this.onClick);
         document.removeEventListener('shopify:block:select', this.onBlockSelect);
       }
@@ -78,6 +86,87 @@ if (!customElements.get('faq-filter')) {
         this.groups.forEach((group) => {
           group.hidden = value !== 'all' && group.dataset.faqGroup !== value;
         });
+      }
+    },
+  );
+}
+
+/* ===== product-choice ===== */
+/* Product page (sections/main-product.liquid): wraps Dawn's size picker.
+   1. Stops "Add to bag" and "Buy it now" until every fieldset marked data-choice-required has a choice.
+   2. Keeps the price on the button in step with the chosen variant. */
+if (!customElements.get('product-choice')) {
+  customElements.define(
+    'product-choice',
+    class ProductChoice extends HTMLElement {
+      connectedCallback() {
+        this.info = this.closest('product-info');
+        if (!this.info) {
+          return;
+        }
+        // Capture phase: runs before Dawn's own submit handler and Shopify's checkout button
+        this.onSubmit = (event) => {
+          // getAttribute, not .id: the form holds an input named "id", which shadows the property
+          if (event.target.getAttribute('id') === this.dataset.form) {
+            this.guard(event);
+          }
+        };
+        this.onClick = (event) => {
+          if (event.target.closest('.shopify-payment-button')) {
+            this.guard(event);
+          }
+        };
+        this.onChange = (event) => {
+          const error = event.target.closest('fieldset')?.querySelector('[data-choice-error]');
+          if (error) {
+            error.hidden = true;
+          }
+        };
+        this.info.addEventListener('submit', this.onSubmit, true);
+        this.info.addEventListener('click', this.onClick, true);
+        this.addEventListener('change', this.onChange);
+        this.unsubscribe = subscribe(PUB_SUB_EVENTS.variantChange, ({ data }) => this.updatePrice(data));
+      }
+
+      disconnectedCallback() {
+        if (!this.info) {
+          return;
+        }
+        this.info.removeEventListener('submit', this.onSubmit, true);
+        this.info.removeEventListener('click', this.onClick, true);
+        this.removeEventListener('change', this.onChange);
+        this.unsubscribe?.();
+      }
+
+      guard(event) {
+        // Dawn keeps the old picker in the page for a moment after a change; the first one is current
+        const picker = this.querySelector('variant-selects');
+        const missing = Array.from(picker?.querySelectorAll('[data-choice-required]') || []).filter(
+          (group) => !group.querySelector('input:checked'),
+        );
+        if (!missing.length) {
+          return;
+        }
+        event.preventDefault();
+        event.stopPropagation();
+        missing.forEach((group) => {
+          const error = group.querySelector('[data-choice-error]');
+          if (error) {
+            error.hidden = false;
+          }
+        });
+        missing[0].querySelector('input')?.focus({ preventScroll: true });
+        missing[0].scrollIntoView({ block: 'center' });
+      }
+
+      updatePrice({ sectionId, html }) {
+        const { originalSection, section } = this.info.dataset;
+        const price = this.info.querySelector('[data-button-price]');
+        if (!price || sectionId !== (originalSection || section)) {
+          return;
+        }
+        const button = html.getElementById(`ProductSubmitButton-${sectionId}`);
+        price.textContent = button?.querySelector('[data-button-price]')?.textContent.trim() || '';
       }
     },
   );

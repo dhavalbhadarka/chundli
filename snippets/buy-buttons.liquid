@@ -94,6 +94,17 @@
                 {{ 'products.product.add_to_cart' | t }}
               {%- endif -%}
             </span>
+            {%- comment -%}
+              Chundli: its own span, because Dawn's product-form.js rewrites the first one. Kept in step by
+              <product-choice> (assets/custom.js); empty when sold out.
+            {%- endcomment -%}
+            {%- if block.settings.show_price -%}
+              <span class="chundli-button-price" data-button-price>
+                {%- if product.selected_or_first_available_variant.available and quantity_rule_soldout == false -%}
+                  · {{ product.selected_or_first_available_variant.price | money_without_trailing_zeros }}
+                {%- endif -%}
+              </span>
+            {%- endif -%}
             {%- render 'loading-spinner' -%}
           </button>
           {%- if show_dynamic_checkout -%}

@@ -1,6 +1,6 @@
 <product-info
   id="MainProduct-{{ section.id }}"
-  class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}"
+  class="chundli-pdp section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }} {{ section.settings.custom_class | escape }}"
   data-section="{{ section.id }}"
   data-product-id="{{ product.id }}"
   data-update-url="true"
@@ -27,14 +27,14 @@
 
   {%- style -%}
     .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
     }
 
-    @media screen and (min-width: 750px) {
+    @media screen and (max-width: 989px) {
       .section-{{ section.id }}-padding {
-        padding-top: {{ section.settings.padding_top }}px;
-        padding-bottom: {{ section.settings.padding_bottom }}px;
+        padding-top: {{ section.settings.padding_top_mobile }}px;
+        padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
       }
     }
   {%- endstyle -%}
@@ -75,6 +75,63 @@
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
   <product-component view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
     <div class="page-width">
+      {%- if section.settings.show_breadcrumb -%}
+        {%- liquid
+          # The collection the shopper came from, else the product's first real collection
+          assign crumb = null
+          if collection.handle != blank and collection.handle != 'all'
+            assign crumb = collection
+          else
+            for item in product.collections
+              unless item.handle == 'all' or item.handle == 'frontpage'
+                assign crumb = item
+                break
+              endunless
+            endfor
+          endif
+        -%}
+        <nav class="chundli-crumb chundli-pdp__crumb quick-add-hidden" aria-label="{{ 'chundli.help.breadcrumb' | t }}">
+          <ol class="chundli-crumb__list" role="list">
+            <li>
+              <a href="{{ routes.root_url }}">{{ 'chundli.help.home' | t }}</a>
+            </li>
+            {%- if crumb -%}
+              <li>
+                <a href="{{ crumb.url }}">{{ crumb.title | escape }}</a>
+              </li>
+            {%- endif -%}
+            <li aria-current="page">{{ product.title | escape }}</li>
+          </ol>
+        </nav>
+        <script type="application/ld+json">
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": {{ 'chundli.help.home' | t | json }},
+                "item": {{ request.origin | append: routes.root_url | json }}
+              },
+              {%- if crumb -%}
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": {{ crumb.title | json }},
+                  "item": {{ request.origin | append: crumb.url | json }}
+                },
+              {%- endif -%}
+              {
+                "@type": "ListItem",
+                "position": {% if crumb %}3{% else %}2{% endif %},
+                "name": {{ product.title | json }},
+                "item": {{ request.origin | append: product.url | json }}
+              }
+            ]
+          }
+        </script>
+      {%- endif -%}
       <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
         <div class="grid__item product__media-wrapper">
           {% render 'product-media-gallery', variant_images: variant_images %}
@@ -112,6 +169,7 @@
                       product: product,
                       use_variant: true,
                       show_badges: true,
+                      short_money: true,
                       price_class: 'price--large'
                     -%}
                   </div>
@@ -125,7 +183,7 @@
                       {%- if cart.duties_included and cart.taxes_included -%}
                         {{ 'products.product.duties_and_taxes_included' | t }}
                       {%- elsif cart.taxes_included -%}
-                        {{ 'products.product.taxes_included' | t }}
+                        {{ 'chundli.product.taxes_included' | t }}
                       {%- elsif cart.duties_included -%}
                         {{ 'products.product.duties_included' | t }}
                       {%- endif -%}
@@ -195,6 +253,11 @@
                 {%- when 'description' -%}
                   {%- if product.description != blank -%}
                     <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
+                      {%- if block.settings.heading != blank -%}
+                        <div class="ctm-title title-wine chundli-pdp__about">
+                          <h2>{{ block.settings.heading | escape }}</h2>
+                        </div>
+                      {%- endif -%}
                       {{ product.description }}
                     </div>
                   {%- endif -%}
@@ -482,12 +545,86 @@
                     block: block,
                     surface: 'product_page'
                   -%}
+                {%- when 'assurance' -%}
+                  {%- liquid
+                    assign show_delivery = false
+                    if block.settings.show_delivery
+                      if settings.store_delivery != blank or request.design_mode
+                        assign show_delivery = true
+                      endif
+                    endif
+                    assign show_returns = false
+                    if block.settings.show_returns
+                      if settings.store_return_window != blank or request.design_mode
+                        assign show_returns = true
+                      endif
+                    endif
+                  -%}
+                  {%- if show_delivery or show_returns -%}
+                    <ul class="chundli-assure" role="list" {{ block.shopify_attributes }}>
+                      {%- if show_delivery -%}
+                        <li>
+                          {%- render 'icons', name: 'truck', class: 'chundli-assure__icon' -%}
+                          {%- capture delivery_time -%}
+                            {%- render 'store-detail', key: 'delivery', placeholder: 'delivery time' -%}
+                          {%- endcapture -%}
+                          <span>
+                            {{ 'chundli.product.delivery_html' | t: time: delivery_time }}
+                            {% if pages['shipping-policy'].id != blank %}
+                              <a href="{{ pages['shipping-policy'].url }}">
+                                {{- pages['shipping-policy'].title | escape -}}
+                              </a>
+                            {% endif %}
+                          </span>
+                        </li>
+                      {%- endif -%}
+                      {%- if show_returns -%}
+                        <li>
+                          {%- render 'icons', name: 'return', class: 'chundli-assure__icon' -%}
+                          {%- capture return_time -%}
+                            {%- render 'store-detail', key: 'return_window', placeholder: 'return window' -%}
+                          {%- endcapture -%}
+                          <span>
+                            {{ 'chundli.product.returns_html' | t: time: return_time }}
+                            {% if pages['returns-refunds'].id != blank %}
+                              <a href="{{ pages['returns-refunds'].url }}">
+                                {{- pages['returns-refunds'].title | escape -}}
+                              </a>
+                            {% endif %}
+                          </span>
+                        </li>
+                      {%- endif -%}
+                    </ul>
+                  {%- endif -%}
+                {%- when 'specs' -%}
+                  <dl class="chundli-specs quick-add-hidden" {{ block.shopify_attributes }}>
+                    {%- if product.metafields.custom.fabric.value != blank -%}
+                      <dt>{{ 'chundli.product.fabric' | t }}</dt>
+                      <dd>{{ product.metafields.custom.fabric.value | escape }}</dd>
+                    {%- endif -%}
+                    {%- unless product.has_only_default_variant -%}
+                      {%- for option in product.options_with_values -%}
+                        <dt>{{ option.name | escape }}</dt>
+                        <dd>{{ option.values | map: 'name' | join: ', ' | escape }}</dd>
+                      {%- endfor -%}
+                    {%- endunless -%}
+                    {%- if product.metafields.custom.style.value != blank -%}
+                      <dt>{{ 'chundli.product.style' | t }}</dt>
+                      <dd>{{ product.metafields.custom.style.value | escape }}</dd>
+                    {%- endif -%}
+                    {%- if product.metafields.custom.set_contents.value != blank -%}
+                      <dt>{{ 'chundli.product.in_the_set' | t }}</dt>
+                      <dd>{{ product.metafields.custom.set_contents.value | escape }}</dd>
+                    {%- endif -%}
+                  </dl>
                 {%- when 'variant_picker' -%}
-                  {% render 'product-variant-picker',
-                    product: product,
-                    block: block,
-                    product_form_id: product_form_id
-                  %}
+                  <product-choice class="chundli-choice" data-form="{{ product_form_id }}">
+                    {% render 'product-variant-picker',
+                      product: product,
+                      block: block,
+                      product_form_id: product_form_id
+                    %}
+                  </product-choice>
                 {%- when 'buy_buttons' -%}
                   {%- render 'buy-buttons',
                     block: block,
@@ -881,6 +1018,19 @@
       "limit": 1,
       "settings": [
         {
+          "type": "checkbox",
+          "id": "require_choice",
+          "default": true,
+          "label": "Ask the shopper to pick a size",
+          "info": "Nothing is preselected, except colour. Works with the pills style."
+        },
+        {
+          "type": "url",
+          "id": "size_guide_link",
+          "label": "Size guide link",
+          "info": "Leave empty to use the page with the handle size-guide, if it exists."
+        },
+        {
           "type": "select",
           "id": "picker_type",
           "options": [
@@ -926,6 +1076,12 @@
       "settings": [
         {
           "type": "checkbox",
+          "id": "show_price",
+          "default": true,
+          "label": "Show price on the button"
+        },
+        {
+          "type": "checkbox",
           "id": "show_dynamic_checkout",
           "default": true,
           "label": "t:sections.main-product.blocks.buy_buttons.settings.show_dynamic_checkout.label",
@@ -950,7 +1106,49 @@
     {
       "type": "description",
       "name": "t:sections.main-product.blocks.description.name",
-      "limit": 1
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "About this style"
+        }
+      ]
+    },
+    {
+      "type": "assurance",
+      "name": "Delivery and returns",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "The times come from Theme settings → Store details. A line stays hidden on the store until its time is filled in."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_delivery",
+          "default": true,
+          "label": "Show delivery time"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_returns",
+          "default": true,
+          "label": "Show return window"
+        }
+      ]
+    },
+    {
+      "type": "specs",
+      "name": "Product details list",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Lists the options, and the fabric, style and set contents metafields when they are filled in."
+        }
+      ]
     },
     {
       "type": "share",
@@ -2302,6 +2500,12 @@
       "label": "t:sections.main-product.settings.enable_video_looping.label"
     },
     {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "default": true,
+      "label": "Show breadcrumb"
+    },
+    {
       "type": "header",
       "content": "t:sections.all.padding.section_padding_heading"
     },
@@ -2324,6 +2528,31 @@
       "unit": "px",
       "label": "t:sections.all.padding.padding_bottom",
       "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding on mobile",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding on mobile",
+      "default": 40
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom CSS class"
     }
   ]
 }

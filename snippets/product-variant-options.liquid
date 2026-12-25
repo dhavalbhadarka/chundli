@@ -4,6 +4,9 @@
   @param {product_option} option - The product option whose values are rendered.
   @param {string} picker_type - The picker markup to render: `swatch`, `button`, `dropdown`, or `swatch_dropdown`.
   @param {block} [block] - The variant-picker block, required for swatch settings.
+  @param {product} [product] - Chundli: the product, for the colour dots in custom.swatches.
+  @param {boolean} [ask_choice] - Chundli: leave every value unselected until the shopper picks one. Defaults to false.
+  @param {boolean} [is_colour] - Chundli: this is the colour option, so each pill gets a colour dot. Defaults to false.
   @param {object} [section] - The current product section context, supplied implicitly when rendered from that section and used to namespace option inputs.
 
   @example
@@ -79,7 +82,7 @@
       name="{{ input_name | escape }}"
       value="{{ escaped_value }}"
       form="{{ product_form_id }}"
-      {% if value.selected %}
+      {% if value.selected and ask_choice != true %}
         checked
       {% endif %}
       {% if option_disabled %}
@@ -88,6 +91,21 @@
       {{ input_dataset }}
     >
     <label for="{{ input_id }}">
+      {%- if is_colour -%}
+        {%- liquid
+          assign swatches = product.metafields.custom.swatches.value
+          assign dot = ''
+          if swatches
+            assign dot = swatches[value.name]
+          endif
+          if dot == blank and value.swatch.color
+            assign dot = value.swatch.color
+          endif
+        -%}
+        {%- if dot != blank -%}
+          <i class="chundli-choice__dot" style="background: {{ dot | escape }};" aria-hidden="true"></i>
+        {%- endif -%}
+      {%- endif -%}
       {{ value -}}
       {{ label_unavailable }}
     </label>
