@@ -21,7 +21,6 @@ Single source of truth for Liquid. Build follows it; `qa` agent audits against i
 
 **Pre-flight check (do this first, every section using `color_scheme`):** grep the file for every `color-{{ section.settings.color_scheme }}` (or `color-{{ block.settings.color_scheme }}`) occurrence and confirm `gradient` sits directly beside it on the same element. Dawn's `.color-scheme-N` class only sets the scoped CSS custom properties — the actual `background: rgb(var(--color-background))` paint comes from the separate `.gradient` class. Dropping `gradient` renders a scheme with no visible background at all, with no error anywhere. This has already recurred 3 times across different sections in this project — check it proactively instead of waiting to notice a flat/missing background on render.
 
-
 A shipped `{{ }}`/`{% %}` syntax error is never acceptable. Check every file touched, every time:
 
 1. **Literal brace collisions.** Any `{{`/`}}`/`{%`/`%}` NOT meant as live Liquid (copy quoting code/handlebars, a pasted CSS/JS snippet in a comment, JSON-LD sample text) MUST be wrapped in `{% raw %}...{% endraw %}`. Liquid parses every `{{`/`{%` regardless of surrounding context.
@@ -194,15 +193,15 @@ Check Figma for anchor: heading at top → `position: absolute; top: 0`; text at
 - Add a `{% case request.page_type %}` (or `{% if template == "..." %}`) fallback in `theme.liquid` right where `page_description` is currently checked, providing a static, translated description for each such template:
   ```liquid
   {% if page_description %}
-    <meta name="description" content="{{ page_description | escape }}">
+    <meta name='description' content='{{ page_description | escape }}'>
   {% else %}
     {% case request.page_type %}
       {% when 'search' %}
-        <meta name="description" content="{{ 'meta.search.description' | t | escape }}">
+        <meta name='description' content='{{ 'meta.search.description' | t | escape }}'>
       {% when 'cart' %}
-        <meta name="description" content="{{ 'meta.cart.description' | t | escape }}">
+        <meta name='description' content='{{ 'meta.cart.description' | t | escape }}'>
       {% when '404' %}
-        <meta name="description" content="{{ 'meta.404.description' | t | escape }}">
+        <meta name='description' content='{{ 'meta.404.description' | t | escape }}'>
     {% endcase %}
   {% endif %}
   ```
@@ -247,39 +246,47 @@ Check Figma for anchor: heading at top → `position: absolute; top: 0`; text at
 ```
 
 #### `sections`
+
 - `.liquid` files creating reusable modules customizable by merchants.
 - Can include blocks that merchants add/remove/reorder within the section.
 - Made customizable via the required `{% schema %}` tag; validate against the `schemas/section.json` JSON schema.
 - Examples: hero banners, product grids, testimonials, featured collections.
 
 #### `blocks` (theme blocks directory)
+
 - `.liquid` files for reusable small components customizable by merchants (needn't be full-width).
 - Can nest other blocks; merchants add/remove/reorder content within a block.
 - Customizable via `{% schema %}`; validate against `schemas/theme_block.json`.
 - Must have a `{% doc %}` header if statically rendered via `{% content_for 'block', id: '42', type: 'block_name' %}`.
-- **Team note:** our Dawn-fork projects primarily use *section-scoped blocks* defined inside the section's own `{% schema %}` (Part 1). Only use the `blocks/` directory pattern on projects whose base theme already ships it (Horizon-style) — check the project `CLAUDE.md`.
+- **Team note:** our Dawn-fork projects primarily use _section-scoped blocks_ defined inside the section's own `{% schema %}` (Part 1). Only use the `blocks/` directory pattern on projects whose base theme already ships it (Horizon-style) — check the project `CLAUDE.md`.
 
 #### `snippets`
+
 - Reusable fragments rendered in blocks, sections, and layouts via `{% render %}`.
 - For logic that's reused but NOT directly merchant-edited in the theme editor.
 - Accept parameters when rendered; must have a `{% doc %}` header.
 - Examples: buttons, meta-tags, css-variables, form elements, product cards.
 
 #### `layout`
+
 - Overall HTML structure (`<head>`/`<body>`), wraps templates; global nav, cart drawer, footer, CSS/JS assets, meta tags.
 - Must include `{{ content_for_header }}` in `<head>` and `{{ content_for_layout }}` for page content.
 
 #### `config`
+
 - `config/settings_schema.json` defines global theme settings (validate with `schemas/theme_settings.json`).
 - `config/settings_data.json` holds the data for those settings (including color schemes — see Part 1 background rule).
 
 #### `assets`
+
 - Static files referenced via `asset_url`. Shopify recommends keeping only `critical.css` and files needed on every page here, preferring `{% stylesheet %}`/`{% javascript %}` tags per component. **Team override:** section JS lives in shared `assets/custom.js` (Part 1); `assets/` is flat; never touch `assets/application.css.liquid`.
 
 #### `locales`
+
 - Translation JSON files by language code (`en.default.json`, `fr.json`); strings accessed via `{{ 'key' | t }}`. Validate with `schemas/translations.json`.
 
 #### `templates`
+
 - JSON files defining which sections/blocks appear on each page type and their order — merchants customize layouts without code changes.
 
 ### CSS & JavaScript tags
@@ -322,14 +329,20 @@ A dash after `{%`/`{{` or before `%}`/`}}` trims adjacent spaces/newlines.
 Comparison: `==`, `!=`, `>`, `<`, `>=`, `<=`. Logical: `and`, `or`. `contains` — string contains substring, or array contains string (strings only, not objects in arrays).
 
 **Condition principles:**
+
 - ALWAYS use nested `if` conditions when logic needs more than one logical operator.
 - Parentheses are NOT supported. Ternaries are NOT supported — always `{% if cond %}`.
 
 ```liquid
-{% if product.type == "Shirt" or product.type == "Shoes" %} ... {% endif %}
-{% if product.tags contains "Hello" %} ... {% endif %}
+{% if product.type == 'Shirt' or product.type == 'Shoes' %} ... {% endif %}
+{% if product.tags contains 'Hello' %} ... {% endif %}
 {% unless condition %} ... {% endunless %}
-{% case variable %}{% when 'a' %} a {% else %} other {% endcase %}
+{% case variable -%}
+  {%- when 'a' %}
+    a
+  {% else %}
+    other
+{% endcase %}
 ```
 
 `{% else %}` works inside `if`, `unless`, `case`, and `for` (for-else runs when the array is empty — use it for empty collection states).
@@ -339,7 +352,8 @@ Comparison: `==`, `!=`, `>`, `<`, `>=`, `<=`. Logical: `and`, `or`. `contains` �
 ```liquid
 {% assign my_variable = 'value' %}
 {% capture my_variable %} Contents {% endcapture %}
-{% increment counter %}   {% decrement counter %}
+{% increment counter %}
+{% decrement counter %}
 ```
 
 - `increment`/`decrement` variables are scoped to the layout/template/section file (shared into snippets rendered from it) and are independent from `assign`/`capture` variables.
@@ -350,71 +364,91 @@ Comparison: `==`, `!=`, `>`, `<`, `>=`, `<=`. Logical: `and`, `or`. `contains` �
 Filters chain left-to-right; each passes its return value to the next when types match:
 
 ```liquid
-{{ "hello world" | upcase | split: " " | last }}  {# → "WORLD" #}
+{{ 'hello world' | upcase | split: ' ' | last }} {# → "WORLD" #}
 ```
 
 ### Filters reference
 
 #### Array
+
 `compact`, `concat: array`, `find: string, string`, `find_index`, `first`, `has`, `join`, `last`, `map: string`, `reject`, `reverse`, `size`, `sort`, `sort_natural`, `sum`, `uniq`, `where: string, string`
 
 #### Cart
+
 `item_count_for_variant: {variant_id}`, `line_items_for: object`
 
 #### Collection
+
 `link_to_type`, `link_to_vendor`, `sort_by: string`, `url_for_type`, `url_for_vendor`, `within: collection`, `highlight_active_tag`
 
 #### Color
+
 `brightness_difference`, `color_brightness`, `color_contrast`, `color_darken: n`, `color_desaturate: n`, `color_difference`, `color_extract`, `color_lighten: n`, `color_mix: string, n`, `color_modify: string, n`, `color_saturate: n`, `color_to_hex`, `color_to_hsl`, `color_to_oklch`, `color_to_rgb`, `hex_to_rgba`
 
 #### Customer
+
 `customer_login_link`, `customer_logout_link`, `customer_register_link`, `avatar`, `login_button`
 
 #### Date / Default
+
 `date: format`; `default: value`, `default_errors`, `default_pagination`
 
 #### Font
+
 `font_face`, `font_modify: string, string`, `font_url`
 
 #### Format
+
 `json`, `structured_data`, `unit_price_with_measurement`, `weight_with_unit`
 
 #### Hosted files
+
 `asset_img_url`, `asset_url`, `file_img_url`, `file_url`, `global_asset_url`, `shopify_asset_url`
 
 #### HTML
+
 `time_tag`, `inline_asset_content`, `highlight`, `link_to`, `placeholder_svg_tag`, `preload_tag: as:`, `script_tag`, `stylesheet_tag`
 
 #### Localization
+
 `currency_selector`, `t` (translate), `format_address`
 
 #### Math
+
 `abs`, `at_least`, `at_most`, `ceil`, `divided_by`, `floor`, `minus`, `modulo`, `plus`, `round`, `times`
 
 #### Media
+
 `external_video_tag`, `external_video_url`, `image_tag`, `media_tag`, `model_viewer_tag`, `video_tag`, `image_url: width:, height:` (modern — prefer over deprecated `img_url`/`*_img_url` variants)
 
 #### Metafield
+
 `metafield_tag`, `metafield_text`
 
 #### Money
+
 `money`, `money_with_currency`, `money_without_currency`, `money_without_trailing_zeros`
 
 #### Payment
+
 `payment_button`, `payment_terms`, `payment_type_img_url`, `payment_type_svg_tag`
 
 #### String
+
 `append`, `prepend`, `capitalize`, `upcase`, `downcase`, `escape`, `escape_once`, `lstrip`, `rstrip`, `strip`, `strip_html`, `strip_newlines`, `newline_to_br`, `remove`, `remove_first`, `remove_last`, `replace`, `replace_first`, `replace_last`, `slice`, `split`, `truncate: n`, `truncatewords: n`, `url_decode`, `url_encode`, `url_escape`, `url_param_escape`, `camelize`, `handleize`, `pluralize: singular, plural`, hashes (`md5`, `sha1`, `sha256`, `hmac_sha1`, `hmac_sha256`, `blake3`), base64 (`base64_encode/decode`, `base64_url_safe_encode/decode`)
 
 #### Tag
+
 `link_to_add_tag`, `link_to_remove_tag`, `link_to_tag`
 
 ### Objects reference
 
 #### Global objects (available everywhere)
+
 `collections`, `pages`, `all_products`, `articles`, `blogs`, `cart`, `closest`, `content_for_header`, `customer`, `images`, `linklists`, `localization`, `metaobjects`, `request`, `routes`, `shop`, `theme`, `settings`, `template`, `additional_checkout_buttons`, `all_country_option_tags`, `canonical_url`, `content_for_additional_checkout_buttons`, `content_for_index`, `content_for_layout`, `country_option_tags`, `current_page`, `handle`, `page_description`, `page_image`, `page_title`, `powered_by_link`, `scripts`
 
 #### Per-page objects
+
 - `/article`: `article`, `blog` · `/blog`: `blog`, `current_tags`
 - `/cart`: `cart` · `/checkout`: `checkout`
 - `/collection`: `collection`, `current_tags`
@@ -427,50 +461,65 @@ Filters chain left-to-right; each passes its return value to the next when types
 ### Tags reference
 
 #### content_for
+
 Requires a type: render theme blocks (`'blocks'`) or a single static block (`'block'`).
+
 ```liquid
 {% content_for 'blocks' %}
-{% content_for 'block', type: "slide", id: "slide-1" %}
+{% content_for 'block', type: 'slide', id: 'slide-1' %}
 ```
 
 #### form
+
 Requires a type; some types need an extra parameter. Types: `activate_customer_password`, `cart`, `contact`, `create_customer`, `currency`, `customer`, `customer_address`, `customer_login`, `guest_login`, `localization`, `new_comment`, `product`, `recover_customer_password`, `reset_customer_password`, `storefront_password`.
+
 ```liquid
-{% form 'form_type' %} content {% endform %}
+{% form 'form_type' %}content{% endform %}
 ```
 
 #### layout
+
 ```liquid
 {% layout name %}
 ```
 
 #### assign / capture
+
 Any basic type, object, or property. Caution: variables with an object's name override the object.
 
 #### comment / doc / raw
+
 - `{% comment %}` — content not output; Liquid inside parsed but not executed.
 - `{% doc %}` — LiquidDoc (see above).
 - `{% raw %}` — output `{{`/`{%` literally (the team syntax-gate escape hatch).
 
 #### for / break / continue / cycle / tablerow
+
 - `for` caps at **50 iterations** — beyond that, use `paginate`.
 - Every `for` has a `forloop` object; `for`-`else` handles empty arrays.
 - `cycle` (inside `for` only) outputs values in a repeating pattern (odd/even rows).
 - `tablerow` must be wrapped in `<table>` tags; has a `tablerowloop` object.
 
 #### paginate
+
 Required to iterate arrays >50 items. Paginatable: `article.comments`, `blog.articles`, `collections`, `collection.products`, `customer.addresses`, `customer.orders`, `metaobject_definition.values`, `pages`, `product.variants`, `search.results`, and `article_list`/`collection_list`/`product_list` settings. Inside it you get the `paginate` object and `default_pagination` filter. Hard limit: item 25,000 — filter the array further to reach beyond.
+
 ```liquid
 {% paginate array by page_size %}
-  {% for item in array %} ... {% endfor %}
+  {% for item in array %}
+    ...
+  {% endfor %}
 {% endpaginate %}
 ```
 
 #### render
+
 Snippets can't access variables created outside them — pass them as parameters (`{% render 'snippet', key: value %}`). They CAN access global objects and objects directly accessible in context (e.g. `product` in product templates, `section` inside sections). `{% include %}` can't be used inside a rendered snippet (and is deprecated everywhere — team rule).
 
 #### liquid / echo
+
 `{% liquid %}` — multi-line logic, one tag per line, no delimiters. Output values inside it with `echo` (supports filters):
+
 ```liquid
 {% liquid
   assign width = width | default: image.width
@@ -479,10 +528,12 @@ Snippets can't access variables created outside them — pass them as parameters
 ```
 
 #### section / sections
+
 - `{% section 'name' %}` — render a single section statically.
 - `{% sections 'name' %}` — render a section group in layout files.
 
 #### style vs stylesheet / javascript
+
 - `{% style %}` — Liquid IS rendered inside; color settings referenced here live-update in the theme editor without refresh. Use for setting-driven CSS (team padding/bg pattern).
 - `{% stylesheet %}` / `{% javascript %}` — one each per file max; Liquid NOT rendered inside. (Team: JS goes to `custom.js` instead.)
 
@@ -553,13 +604,13 @@ Every new section starts from this shape — mandatory trio, `{% style %}` paddi
   }
 {% endstyle %}
 
-<div class="hero-banner section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient {{ section.settings.custom_class }}">
+<div class='hero-banner section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient {{ section.settings.custom_class }}'>
   {%- if section.settings.heading != blank -%}
-    <h2 class="hero-banner__heading">{{ section.settings.heading }}</h2>
+    <h2 class='hero-banner__heading'>{{ section.settings.heading }}</h2>
   {%- endif -%}
 
   {%- for block in section.blocks -%}
-    <div class="hero-banner__item" {{ block.shopify_attributes }}>
+    <div class='hero-banner__item' {{ block.shopify_attributes }}>
       {%- if block.settings.text != blank -%}
         {{ block.settings.text }}
       {%- endif -%}
@@ -646,9 +697,7 @@ Every new section starts from this shape — mandatory trio, `{% style %}` paddi
       ]
     }
   ],
-  "presets": [
-    { "name": "Hero Banner" }
-  ]
+  "presets": [{ "name": "Hero Banner" }]
 }
 {% endschema %}
 ```
@@ -687,9 +736,9 @@ Every new section starts from this shape — mandatory trio, `{% style %}` paddi
 %}
 
 <{{ wrapper }}
-  class="image {{ css_class }}"
+  class='image {{ css_class }}'
   {% if url %}
-    href="{{ url }}"
+    href='{{ url }}'
   {% endif %}
 >
   {{ image | image_url: width: width, height: height, crop: crop | image_tag }}
@@ -721,8 +770,8 @@ Every new section starts from this shape — mandatory trio, `{% style %}` paddi
 {% enddoc %}
 
 <div
-  class="text {{ block.settings.text_style }}"
-  style="--text-align: {{ block.settings.alignment }}"
+  class='text {{ block.settings.text_style }}'
+  style='--text-align: {{ block.settings.alignment }}'
   {{ block.shopify_attributes }}
 >
   {{ block.settings.text }}

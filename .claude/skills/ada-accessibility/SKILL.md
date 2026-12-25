@@ -55,15 +55,15 @@ Static grep pass for quick wins, then a live axe pass scoped to the section:
 
 ```js
 // npm i -D @axe-core/playwright
-import { chromium } from "playwright";
-import { AxeBuilder } from "@axe-core/playwright";
+import { chromium } from 'playwright';
+import { AxeBuilder } from '@axe-core/playwright';
 const browser = await chromium.launch();
 const page = await browser.newPage();
-await page.goto("http://127.0.0.1:9292/<page-with-section>");
+await page.goto('http://127.0.0.1:9292/<page-with-section>');
 const results = await new AxeBuilder({ page })
-  .include("#shopify-section-<section-id>")
-  .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-  .disableRules(["color-contrast"])
+  .include('#shopify-section-<section-id>')
+  .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+  .disableRules(['color-contrast'])
   .analyze();
 console.log(JSON.stringify(results.violations, null, 2));
 await browser.close();

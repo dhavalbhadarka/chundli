@@ -1,6 +1,8 @@
 {% doc %}
   The help and about pages' menu (docs/figma-brief.md → Contact Us, "Shell"; preview CSS 414–427).
   Reads the two menus from Theme settings → Help pages (help_support_menu, help_about_menu).
+  A menu that is not set or has no links falls back to the spec's pages (dev-project.md §8.7) that exist in
+  the store (snippets/custom-fallback-links.liquid). A group with no links is left out.
   - `side`: two titled groups for the sticky side menu (shown from 1000px); the current page has aria-current.
   - `chips`: every link in one row of scrolling chips (shown under 1000px, inside the page banner).
   Styles: css/layout.css (.chundli-help-side*, .chundli-help-chips*).
@@ -21,54 +23,90 @@
   if about_menu.links == null and about_menu != blank
     assign about_menu = linklists[settings.help_about_menu]
   endif
-  assign link_count = support_menu.links.size | plus: about_menu.links.size
+
+  # Fallback links (title|url), used when a menu is missing or empty
+  capture support_fallback
+    render 'custom-fallback-links', group: 'support'
+  endcapture
+  capture about_fallback
+    render 'custom-fallback-links', group: 'about'
+  endcapture
+  assign support_fallback = support_fallback | strip | split: ',' | compact
+  assign about_fallback = about_fallback | strip | split: ',' | compact
+  assign support_title = support_menu.title
+  if support_menu.links.size > 0
+    assign support_items = support_menu.links
+  else
+    assign support_items = support_fallback
+    assign support_title = 'chundli.help.support_title' | t
+  endif
+  assign about_title = about_menu.title
+  if about_menu.links.size > 0
+    assign about_items = about_menu.links
+  else
+    assign about_items = about_fallback
+    assign about_title = 'chundli.help.about_title' | t
+  endif
+  assign current_path = request.path
 -%}
 
-{%- if link_count > 0 -%}
-  {%- if variant == 'chips' -%}
-    <nav class="chundli-help-chips" aria-label="{{ 'chundli.help.nav_label' | t }}">
-      <ul class="chundli-help-chips__list" role="list">
-        {%- for menu in (1..2) -%}
-          {%- if forloop.first -%}{%- assign m = support_menu -%}{%- else -%}{%- assign m = about_menu -%}{%- endif -%}
-          {%- for link in m.links -%}
-            <li>
-              <a
-                class="chundli-help-chips__link"
-                href="{{ link.url }}"
-                {% if link.current %}
-                  aria-current="page"
-                {% endif %}
-              >
-                {{- link.title | escape -}}
-              </a>
-            </li>
-          {%- endfor -%}
-        {%- endfor -%}
+{%- capture help_links -%}
+  {%- for group in (1..2) -%}
+    {%- if forloop.first -%}
+      {%- assign items = support_items -%}{%- assign group_title = support_title -%}
+    {%- else -%}
+      {%- assign items = about_items -%}{%- assign group_title = about_title -%}
+    {%- endif -%}
+    {%- if items.size == 0 -%}{%- continue -%}{%- endif -%}
+    {%- if variant != 'chips' -%}
+      <p class="chundli-help-side__h">{{ group_title | escape }}</p>
+      <ul class="chundli-help-side__list" role="list">
+    {%- endif -%}
+    {%- for item in items -%}
+      {%- if item == '' -%}{%- continue -%}{%- endif -%}
+      {%- liquid
+        if item.url
+          assign item_url = item.url
+          assign item_title = item.title
+          assign item_current = item.current
+        else
+          assign parts = item | split: '|'
+          assign item_title = parts[0]
+          assign item_url = parts[1]
+          assign item_current = false
+          if current_path == item_url
+            assign item_current = true
+          endif
+        endif
+      -%}
+      <li>
+        <a
+          class="{% if variant == 'chips' %}chundli-help-chips__link{% else %}chundli-help-side__link{% endif %}"
+          href="{{ item_url }}"
+          {% if item_current %}
+            aria-current="page"
+          {% endif %}
+        >
+          {{- item_title | escape -}}
+        </a>
+      </li>
+    {%- endfor -%}
+    {%- if variant != 'chips' -%}
       </ul>
-    </nav>
-  {%- else -%}
-    <nav class="chundli-help-side" aria-label="{{ 'chundli.help.nav_label' | t }}">
-      {%- for menu in (1..2) -%}
-        {%- if forloop.first -%}{%- assign m = support_menu -%}{%- else -%}{%- assign m = about_menu -%}{%- endif -%}
-        {%- if m.links.size > 0 -%}
-          <p class="chundli-help-side__h">{{ m.title | escape }}</p>
-          <ul class="chundli-help-side__list" role="list">
-            {%- for link in m.links -%}
-              <li>
-                <a
-                  class="chundli-help-side__link"
-                  href="{{ link.url }}"
-                  {% if link.current %}
-                    aria-current="page"
-                  {% endif %}
-                >
-                  {{- link.title | escape -}}
-                </a>
-              </li>
-            {%- endfor -%}
-          </ul>
-        {%- endif -%}
-      {%- endfor -%}
-    </nav>
-  {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if help_links == blank -%}
+  {%- comment -%} No menu links and no help pages yet: no empty nav {%- endcomment -%}
+{%- elsif variant == 'chips' -%}
+  <nav class="chundli-help-chips" aria-label="{{ 'chundli.help.nav_label' | t }}">
+    <ul class="chundli-help-chips__list" role="list">
+      {{- help_links -}}
+    </ul>
+  </nav>
+{%- else -%}
+  <nav class="chundli-help-side" aria-label="{{ 'chundli.help.nav_label' | t }}">
+    {{- help_links -}}
+  </nav>
 {%- endif -%}

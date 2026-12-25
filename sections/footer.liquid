@@ -91,7 +91,17 @@
                       {{ block.settings.subtext }}
                     </div>
                   {%- when 'link_list' -%}
-                    {%- if block.settings.menu != blank -%}
+                    {%- comment -%} Chundli: a missing or empty menu shows the block's fallback links {%- endcomment -%}
+                    {%- liquid
+                      assign fallback_items = ''
+                      if block.settings.menu.links.size == 0 or block.settings.menu == blank
+                        capture fallback_items
+                          render 'custom-fallback-links', group: block.settings.fallback_links
+                        endcapture
+                      endif
+                      assign fallback_items = fallback_items | strip | split: ','
+                    -%}
+                    {%- if block.settings.menu.links.size > 0 or fallback_items.size > 0 -%}
                       <details class="footer-block__accordion" open>
                         <summary>
                           <h2 class="footer-block__heading inline-richtext">
@@ -109,6 +119,21 @@
                                 {% endif %}
                               >
                                 {{ link.title | escape }}
+                              </a>
+                            </li>
+                          {%- endfor -%}
+                          {%- for item in fallback_items -%}
+                            {%- if item == '' -%}{%- continue -%}{%- endif -%}
+                            {%- assign parts = item | split: '|' -%}
+                            <li>
+                              <a
+                                href="{{ parts[1] }}"
+                                class="link link--text list-menu__item list-menu__item--link{% if request.path == parts[1] %} list-menu__item--active{% endif %}"
+                                {% if request.path == parts[1] %}
+                                  aria-current="page"
+                                {% endif %}
+                              >
+                                {{ parts[0] | escape }}
                               </a>
                             </li>
                           {%- endfor -%}
@@ -430,6 +455,19 @@
           "id": "menu",
           "default": "footer",
           "label": "t:sections.footer.blocks.link_list.settings.menu.label"
+        },
+        {
+          "type": "select",
+          "id": "fallback_links",
+          "label": "Links while the menu is missing or empty",
+          "info": "Only pages and collections that exist are shown.",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "shop", "label": "Shop" },
+            { "value": "support", "label": "Customer Support" },
+            { "value": "about", "label": "About Chundli" }
+          ],
+          "default": "none"
         }
       ]
     },

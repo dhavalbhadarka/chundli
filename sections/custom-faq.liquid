@@ -1,0 +1,353 @@
+{%- comment -%}
+  Chundli FAQs body (docs/figma-brief.md → FAQs; preview lines 813–861, CSS 492–506, chip JS 1683–1687).
+  Side menu (from 1000px) + content: filter chips, question groups as <details> rows, and a contact band.
+  Blocks are flat: a "Question group" block starts a group; each "Question" block joins the group above it.
+  Answers may contain tokens such as [delivery], replaced with Theme settings → Store details values
+  (snippets/store-detail.liquid: editor-only placeholder when empty). On the live store a question that needs
+  an empty detail is left out, and so are a group with no questions left and its chip.
+  Chips are a <faq-filter> custom element (assets/custom.js); without JS the chips stay hidden and every group shows.
+  Styles: css/layout.css (.chundli-doclay*) + css/utilities.css (.chundli-faq*, .chundli-cta*).
+{%- endcomment -%}
+
+{%- style -%}
+  /* .chundli-faq-padding */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  @media screen and (max-width: 989px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign token_keys = 'dispatch,delivery,shipping,cod,intl,return_window,refund_time,report_window,pickup,cancel_window,email,whatsapp,hours,payment_methods,cod_refund' | split: ','
+  assign token_placeholders = '1–2 business days|3–7 business days|free on all orders|available on most PIN codes|not available yet|7 days|5–7 business days|48 hours|Free pickup from your address|cancellation window|support email|WhatsApp number|Mon–Sat, 10 am – 7 pm|payment methods|bank account or UPI ID' | split: '|'
+  assign group_blocks = section.blocks | where: 'type', 'group'
+  assign all_label = section.settings.all_label
+  if all_label == blank
+    assign all_label = 'chundli.faq.all' | t
+  endif
+-%}
+
+<div
+  class="chundli-faq chundli-faq-padding section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient {{ section.settings.custom_class | escape }}"
+>
+  <div class="page-width chundli-doclay{% unless section.settings.show_side_menu %} chundli-doclay--wide{% endunless %}">
+    {%- if section.settings.show_side_menu -%}
+      {% render 'custom-help-nav', variant: 'side' %}
+    {%- endif -%}
+
+    <faq-filter class="chundli-doclay__main chundli-faq__main">
+      {%- comment -%}
+        Build the groups first: one with no visible questions gets no heading and no chip (live store only,
+        so an empty group can still be selected in the theme editor).
+      {%- endcomment -%}
+      {%- assign shown_groups = 0 -%}
+      {%- assign chips_html = '' -%}
+      {%- assign groups_html = '' -%}
+      {%- for group in group_blocks -%}
+        {%- capture group_questions -%}
+          {%- comment -%} Questions after this group block (the Nth group) and before the next one {%- endcomment -%}
+          {%- assign group_index = forloop.index -%}
+          {%- assign groups_seen = 0 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'group' -%}
+              {%- assign groups_seen = groups_seen | plus: 1 -%}
+              {%- if groups_seen > group_index -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- elsif groups_seen == group_index -%}
+              {% render 'custom-faq-question', block: block, token_keys: token_keys, token_placeholders: token_placeholders %}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- assign group_questions = group_questions | strip -%}
+        {%- unless request.design_mode -%}
+          {%- if group_questions == blank -%}{%- continue -%}{%- endif -%}
+        {%- endunless -%}
+        {%- assign shown_groups = shown_groups | plus: 1 -%}
+        {%- capture chip_html -%}
+            <button
+              class="chundli-faq__chip"
+              type="button"
+              data-faq-chip="{{ group.id }}"
+              aria-pressed="false"
+              aria-controls="FaqGroup-{{ group.id }}"
+            >
+              {{- group.settings.chip_label | default: group.settings.heading | escape -}}
+            </button>
+        {%- endcapture -%}
+        {%- assign chips_html = chips_html | append: chip_html -%}
+        {%- capture group_html -%}
+        <section
+          class="chundli-faq__group"
+          id="FaqGroup-{{ group.id }}"
+          data-faq-group="{{ group.id }}"
+          {% if group.settings.heading != blank %}
+            aria-labelledby="FaqHeading-{{ group.id }}"
+          {% endif %}
+          {{ group.shopify_attributes }}
+        >
+          {%- if group.settings.heading != blank -%}
+            <div class="ctm-title title-wine">
+              <h2 class="chundli-faq__heading" id="FaqHeading-{{ group.id }}">
+                {{- group.settings.heading | escape -}}
+              </h2>
+            </div>
+          {%- endif -%}
+          {{ group_questions }}
+        </section>
+        {%- endcapture -%}
+        {%- assign groups_html = groups_html | append: group_html -%}
+      {%- endfor -%}
+
+      {%- if section.settings.show_chips and shown_groups > 1 -%}
+        <div
+          class="chundli-faq__chips"
+          role="group"
+          aria-label="{{ 'chundli.faq.chips_label' | t }}"
+          data-faq-chips
+          hidden
+        >
+          <button class="chundli-faq__chip" type="button" data-faq-chip="all" aria-pressed="true">
+            {{- all_label | escape -}}
+          </button>
+          {{ chips_html }}
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} Questions placed before the first group: shown above the groups, with no heading {%- endcomment -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'group' -%}{%- break -%}{%- endif -%}
+        {% render 'custom-faq-question', block: block, token_keys: token_keys, token_placeholders: token_placeholders %}
+      {%- endfor -%}
+
+      {{ groups_html }}
+
+      {%- if section.settings.band_heading != blank
+        or section.settings.band_heading_em != blank
+        or section.settings.band_text != blank
+        or section.settings.band_button_label != blank
+      -%}
+        <div class="chundli-cta chundli-faq__band color-{{ section.settings.band_color_scheme }} gradient">
+          <div class="chundli-cta__copy">
+            {%- if section.settings.band_heading != blank or section.settings.band_heading_em != blank -%}
+              <div class="ctm-title title-ivory em-saffron">
+                <h2 class="chundli-cta__title chundli-faq__band-title">
+                  {{- section.settings.band_heading | escape -}}
+                  {%- if section.settings.band_heading_em != blank %}
+                    <em>{{ section.settings.band_heading_em | escape }}</em>
+                  {%- endif -%}
+                </h2>
+              </div>
+            {%- endif -%}
+            {%- if section.settings.band_text != blank -%}
+              <div class="content content-ivory chundli-cta__text">
+                <p>{{ section.settings.band_text | escape }}</p>
+              </div>
+            {%- endif -%}
+          </div>
+          {%- if section.settings.band_button_label != blank -%}
+            <div class="chundli-cta__btns">
+              <a
+                class="ctm-button btn-saffron btn-shine"
+                href="{{ section.settings.band_button_link | default: '/pages/contact' }}"
+              >
+                {{- section.settings.band_button_label | escape -}}
+              </a>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </faq-filter>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Chundli FAQs",
+  "tag": "section",
+  "class": "chundli-faq-section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_side_menu",
+      "label": "Show help side menu",
+      "info": "Shown from 1000px wide. Menus: Theme settings → Help pages.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Filter chips"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_chips",
+      "label": "Show filter chips",
+      "info": "One chip per question group, shown when there are two or more groups.",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "all_label",
+      "label": "\"All\" chip label",
+      "default": "All"
+    },
+    {
+      "type": "header",
+      "content": "Store details in answers"
+    },
+    {
+      "type": "paragraph",
+      "content": "Type a token in an answer to show a Theme settings → Store details value: [dispatch] [delivery] [shipping] [cod] [intl] [return_window] [refund_time] [report_window] [pickup] [cancel_window] [email] [whatsapp] [hours] [payment_methods] [cod_refund]. While a value is empty, questions that use it show a dashed placeholder in the editor and are hidden on the live store."
+    },
+    {
+      "type": "header",
+      "content": "Contact band"
+    },
+    {
+      "type": "color_scheme",
+      "id": "band_color_scheme",
+      "label": "Band color scheme",
+      "default": "scheme-3"
+    },
+    {
+      "type": "text",
+      "id": "band_heading",
+      "label": "Heading",
+      "default": "Still have a"
+    },
+    {
+      "type": "text",
+      "id": "band_heading_em",
+      "label": "Heading, italic part",
+      "default": "question?"
+    },
+    {
+      "type": "text",
+      "id": "band_text",
+      "label": "Text",
+      "default": "Write to us and we'll get back to you."
+    },
+    {
+      "type": "text",
+      "id": "band_button_label",
+      "label": "Button label",
+      "default": "Contact Us"
+    },
+    {
+      "type": "url",
+      "id": "band_button_link",
+      "label": "Button link",
+      "info": "Empty: the Contact Us page (/pages/contact)."
+    },
+    {
+      "type": "header",
+      "content": "Desktop Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "header",
+      "content": "Mobile Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top (mobile)",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "default": 26
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom (mobile)",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Extra CSS Class"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "group",
+      "name": "Question group",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Orders & payment"
+        },
+        {
+          "type": "text",
+          "id": "chip_label",
+          "label": "Chip label",
+          "info": "Leave empty to use the heading.",
+          "default": "Orders & Payment"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How do I place an order?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Pick a colour and size on the product page, tap <strong>Add to bag</strong>, then check out.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Chundli FAQs"
+    }
+  ]
+}
+{% endschema %}

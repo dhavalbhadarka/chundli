@@ -1614,6 +1614,18 @@
         "id": "store_cancel_window",
         "label": "Cancellation window",
         "info": "Format example: until your order ships"
+      },
+      {
+        "type": "text",
+        "id": "store_payment_methods",
+        "label": "Payment methods",
+        "info": "Format example: UPI, cards and net banking"
+      },
+      {
+        "type": "text",
+        "id": "store_cod_refund",
+        "label": "Where cash on delivery refunds go",
+        "info": "Format example: bank account or UPI ID"
       }
     ]
   }

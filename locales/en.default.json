@@ -584,6 +584,8 @@
     },
     "help": {
       "nav_label": "Help and information",
+      "support_title": "Customer Support",
+      "about_title": "About Chundli",
       "breadcrumb": "Breadcrumb",
       "home": "Home"
     },
@@ -601,6 +603,10 @@
       "legal_name": "Registered name",
       "address": "Address",
       "gstin": "GSTIN"
+    },
+    "faq": {
+      "all": "All",
+      "chips_label": "Show questions about"
     },
     "page_content": {
       "placeholder_html": "<strong>Your story goes here.</strong> Who started Chundli, when and why, where you're based, and what the name means to you. Two or three short paragraphs work well. Add it in Online Store → Pages."

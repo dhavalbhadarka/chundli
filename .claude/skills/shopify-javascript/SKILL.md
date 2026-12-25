@@ -20,18 +20,18 @@ Because `custom.js` loads on every page, every component must be a custom elemen
 
 ```js
 /* ===== custom-hero-slider ===== */
-if (!customElements.get("custom-hero-slider")) {
+if (!customElements.get('custom-hero-slider')) {
   customElements.define(
-    "custom-hero-slider",
+    'custom-hero-slider',
     class extends HTMLElement {
       connectedCallback() {
-        this.slider = this.querySelector(".swiper");
+        this.slider = this.querySelector('.swiper');
         this.onResize = debounce(() => this.recalc(), 150);
-        window.addEventListener("resize", this.onResize);
+        window.addEventListener('resize', this.onResize);
         this.init();
       }
       disconnectedCallback() {
-        window.removeEventListener("resize", this.onResize);
+        window.removeEventListener('resize', this.onResize);
         this.swiper?.destroy(true, true); // free listeners + DOM refs
       }
       init() {
@@ -88,23 +88,21 @@ if (!customElements.get("custom-hero-slider")) {
 
 `const`/`let` only, `prefer-const`, `===` always, curly braces always, template literals, no `console.log`/`debugger`/`alert`, max nesting depth 4, no shadowing, no use-before-define, no loop functions, no duplicate imports, no unsafe optional chaining, `array-callback-return`, no useless returns. Dawn globals declared readonly and safe to use: `Shopify`, `routes`, `trapFocus`, `debounce`, `PUB_SUB_EVENTS`.
 
-
-
 # Swiper Slider (project standard)
 
 **Rule:** any slider = Swiper.js Core. Never a custom JS slider, CSS scroll-snap,
 or another library. Base it on https://swiperjs.com/demos and match the Figma
 exactly (visible slides, spacing, arrow/pagination position, direction, effect).
 
-**This section follows the one-file rule above — there is no separate `swiper-init.js` file and no per-section inline `<script>` tag.** Every slider is its own guarded custom element appended to `assets/custom.js` (same pattern as the `custom-hero-slider` example earlier in this file), reading its Swiper config from a `<script type="application/json">` tag the section renders. Only Swiper the *library* (not team code) loads separately — see step 1.
+**This section follows the one-file rule above — there is no separate `swiper-init.js` file and no per-section inline `<script>` tag.** Every slider is its own guarded custom element appended to `assets/custom.js` (same pattern as the `custom-hero-slider` example earlier in this file), reading its Swiper config from a `<script type="application/json">` tag the section renders. Only Swiper the _library_ (not team code) loads separately — see step 1.
 
 ## 1. Load the Swiper library once, from the official CDN (in `layout/theme.liquid`, before `</head>`)
 
 **Do not vendor Swiper into `assets/` (no `swiper.min.js`/`swiper-bundle.min.js` committed to the repo).** Load it from Swiper's official CDN, and always the `.min.` build — never the unminified/bundle-with-everything variant — to keep the payload small:
 
 ```liquid
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css'>
+<script src='https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js' defer></script>
 ```
 
 Add these once if not already present; never add a second `<link>`/`<script>` pair per section. (If the project's `assets/` currently has locally-bundled Swiper files and `theme.liquid` points at those instead of the CDN, that's drift from this rule — flag it and switch to the CDN links above rather than adding to the local copies.)
@@ -138,10 +136,12 @@ if (!customElements.get('custom-swiper-slider')) {
         if (typeof Swiper === 'undefined' || !this.swiperEl) return;
         var tag = this.querySelector('script[data-swiper-config]');
         var cfg = {};
-        try { cfg = JSON.parse(tag ? tag.textContent : '{}'); } catch (e) {}
+        try {
+          cfg = JSON.parse(tag ? tag.textContent : '{}');
+        } catch (e) {}
         var next = this.querySelector('.swiper-button-next'),
-            prev = this.querySelector('.swiper-button-prev'),
-            pg = this.querySelector('.swiper-pagination');
+          prev = this.querySelector('.swiper-button-prev'),
+          pg = this.querySelector('.swiper-pagination');
         if (next && prev) cfg.navigation = Object.assign({}, cfg.navigation, { nextEl: next, prevEl: prev });
         if (pg && cfg.pagination) cfg.pagination = Object.assign({ el: pg }, cfg.pagination);
         cfg.a11y = Object.assign({ enabled: true }, cfg.a11y);
@@ -162,9 +162,9 @@ Options come from settings as JSON. Slides-per-view is mobile-first (base = mobi
 `breakpoints` raise it). Arrows use the reusable SVGs via `inline_asset_content`.
 
 ```liquid
-<custom-swiper-slider class="slider slider--{{ section.id }}">
-  <div class="swiper">
-    <script type="application/json" data-swiper-config>
+<custom-swiper-slider class='slider slider--{{ section.id }}'>
+  <div class='swiper'>
+    <script type='application/json' data-swiper-config>
       {
         "loop": {{ section.settings.loop }},
         "speed": {{ section.settings.speed }},
@@ -183,18 +183,24 @@ Options come from settings as JSON. Slides-per-view is mobile-first (base = mobi
         }
       }
     </script>
-    <div class="swiper-wrapper">
+    <div class='swiper-wrapper'>
       {%- for block in section.blocks -%}
-        <div class="swiper-slide" {{ block.shopify_attributes }}>
-          {%- if block.settings.image -%}{{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy' }}{%- endif -%}
+        <div class='swiper-slide' {{ block.shopify_attributes }}>
+          {%- if block.settings.image -%}
+            {{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy' }}
+          {%- endif -%}
         </div>
       {%- endfor -%}
     </div>
-    {%- if section.settings.pagination != 'none' -%}<div class="swiper-pagination"></div>{%- endif -%}
+    {%- if section.settings.pagination != 'none' -%}<div class='swiper-pagination'></div>{%- endif -%}
   </div>
   {%- if section.settings.navigation -%}
-    <button type="button" class="swiper-button-prev" aria-label="Previous">{{ 'icon-slider-left.svg' | inline_asset_content }}</button>
-    <button type="button" class="swiper-button-next" aria-label="Next">{{ 'icon-slider-right.svg' | inline_asset_content }}</button>
+    <button type='button' class='swiper-button-prev' aria-label='Previous'>
+      {{ 'icon-slider-left.svg' | inline_asset_content }}
+    </button>
+    <button type='button' class='swiper-button-next' aria-label='Next'>
+      {{ 'icon-slider-right.svg' | inline_asset_content }}
+    </button>
   {%- endif -%}
 </custom-swiper-slider>
 ```

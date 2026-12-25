@@ -130,18 +130,25 @@ Removed from the preview, never built: "Store preview built from your ERA Enterp
 
 ## Status Table
 
-| Section          | Node ID                                            | Template(s)                                        | Complexity | Status                       |
-| ---------------- | -------------------------------------------------- | -------------------------------------------------- | ---------- | ---------------------------- |
-| Announcement Bar | `L611`                                             | all (header group)                                 | low        | built                        |
-| Header           | `L612–641`, `L1154–1170`                           | all (header group)                                 | high       | built                        |
-| Hero             | `L644–661`                                         | index                                              | medium     | built                        |
-| Marquee          | `L663–668`                                         | index                                              | low        | built                        |
-| Shop by Fabric   | `L670–676`                                         | index                                              | medium     | built                        |
-| Featured Kurtis  | `L678–685`                                         | index (card reused on collection, search, product) | high       | built (render check pending) |
-| Sign-up Band     | `L687–696`                                         | index                                              | medium     | built (render check pending) |
-| Footer           | `L1131–1152`                                       | all (footer group)                                 | medium     | built                        |
-| Contact Us       | `L746–812` (+ shell `L1643–1660`, CSS `L405–491`)  | page.contact                                       | medium     | built (render check pending) |
-| Our Story        | `L1000–1032` (+ shell, CSS `L405–440`, `L507–546`) | page.our-story                                     | medium     | built (render check pending) |
+| Section                                  | Node ID                                            | Template(s)                                        | Complexity | Status                       |
+| ---------------------------------------- | -------------------------------------------------- | -------------------------------------------------- | ---------- | ---------------------------- |
+| Announcement Bar                         | `L611`                                             | all (header group)                                 | low        | built                        |
+| Header                                   | `L612–641`, `L1154–1170`                           | all (header group)                                 | high       | built                        |
+| Hero                                     | `L644–661`                                         | index                                              | medium     | built                        |
+| Marquee                                  | `L663–668`                                         | index                                              | low        | built                        |
+| Shop by Fabric                           | `L670–676`                                         | index                                              | medium     | built                        |
+| Featured Kurtis                          | `L678–685`                                         | index (card reused on collection, search, product) | high       | built (render check pending) |
+| Sign-up Band                             | `L687–696`                                         | index                                              | medium     | built (render check pending) |
+| Footer                                   | `L1131–1152`                                       | all (footer group)                                 | medium     | built                        |
+| Contact Us                               | `L746–812` (+ shell `L1643–1660`, CSS `L405–491`)  | page.contact                                       | medium     | built (render check pending) |
+| Our Story                                | `L1000–1032` (+ shell, CSS `L405–440`, `L507–546`) | page.our-story                                     | medium     | built (render check pending) |
+| FAQs                                     | `L813–861` (+ shell, CSS `L492–506`)               | page.faqs                                          | medium     | built                        |
+| Track Your Order                         | `L862–888` (+ shell)                               | page.track-order                                   | medium     | pending                      |
+| Policy pages (5)                         | `L889–918`, `L919–959`, `L1033–1130` (+ shell)     | page.policy                                        | medium     | pending                      |
+| Size Guide                               | `L960–999` (+ shell)                               | page.size-guide                                    | medium     | pending                      |
+| Collection                               | spec §8.5                                          | collection (+ search)                              | high       | pending                      |
+| Product                                  | spec §8.6                                          | product                                            | high       | pending                      |
+| Cart, 404, password, gift card, accounts | spec §7, §13 Phase 6                               | cart, 404, password, gift_card, customers/*        | medium     | pending                      |
 
 ---
 
@@ -710,3 +717,63 @@ None beyond hover states (tiles reuse the homepage behaviour).
 ## Build notes
 
 Brand-kit look. "In our words" text is the Shopify page's content. Story button is wine (brand kit) instead of the saffron pill.
+
+---
+
+## FAQs
+
+**Status:** built
+**Node ID:** `L813–861` (page body), shell as Contact Us, CSS `L492–506` (chips, `.faq`, `.qa`), `L428–439` (`.doc` text), chip filter JS `L1683–1687`
+**Figma link:** `chundli-website/chundli-website/screenshots/desktop/07-faqs.png`
+**Templates:** `page.faqs` (URL `/pages/faqs`)
+**Complexity:** medium
+**Section file:** `sections/custom-page-banner.liquid` + `sections/custom-faq.liquid` + `snippets/custom-faq-question.liquid` (`templates/page.faqs.json`)
+
+## Visual brief
+
+Banner as Contact Us ("Home / Customer Support / FAQs", H1 "Frequently Asked _Questions_", lede "Quick answers about orders, delivery, sizing and returns."), side menu from 1000px. Content column (max 780px):
+
+1. **Filter chips**: a wrapping row (gap 8, 30px below): All, Orders & Payment, Shipping, Returns & Exchanges, Sizing & Fit, Fabric & Care. Pill chips, 40px tall, 16px side padding, 1px line border, 14.4px text; the pressed one is filled ink with canvas text. Picking a chip hides the other groups.
+2. **5 question groups** (34px apart): serif H2 (25.6px) then questions as `<details>` rows with a bottom line: 56px min height, 14px vertical padding, 500 weight, accent "+" that turns 45° to "×" when open; answer 0 0 18px, soft ink, links underlined in the accent.
+3. **CTA band** inside the content column: wine box (22px radius) "Still have a _question?_" + "Write to us and we'll get back to you." and a saffron "Contact Us" button on the right (stacked on phones).
+
+## Content elements
+
+- Banner: group, title + italic word, lede
+- Chips: All + one per group (label)
+- Groups: heading, chip label, questions (question, answer richtext)
+- Answers contain store details: `cod`, `dispatch`, `delivery`, `shipping`, `intl`, `return_window`, `pickup`, `refund_time`, `report_window` (existing settings), with editor-only placeholders when empty
+- CTA band: heading (2 parts), text, button
+
+## Schema plan
+
+Option A (question blocks), approved 2026-12-20. Section settings: color scheme, side menu, `show_chips` + `all_label`, contact band (`band_color_scheme`, heading + italic part, text, button label + link), padding, extra class. Blocks: `group` (heading, chip label) and `question` (question, answer richtext with `[token]` store details).
+
+## Design tokens used
+
+Brand-kit look, as Contact Us (wine headings, gold italics, khadi lines, saffron "+" swapped for gold or wine on light ground since saffron is never used on light grounds).
+
+## Interactions & JS
+
+`<details>` rows need no JS. The chip filter needs a small custom element (aria-pressed toggle, hides groups); without JS all groups show.
+
+## Reuse check
+
+Shell: `custom-page-banner` + `custom-help-nav` (side menu). `custom-cta-band` covers the band, but it is full width; here it sits in the content column. Dawn `collapsible-content` has accordions but no grouping or filter chips.
+
+## Dependencies & risks
+
+- Answers quote unconfirmed store details (§10); they must come from Theme settings, not be hard-coded.
+- "Cash on delivery available on most PIN codes" and "Free pickup" are unconfirmed claims (§3).
+- Page must exist in admin: Online Store → Pages → "FAQs", handle `faqs`, template `page.faqs`.
+
+## QA
+
+- **Last QA run:**
+- **Result:**
+- **Open issues:**
+- **Non-blocking suggestions:**
+
+## Build notes
+
+Built 2026-12-20 with option A. Deviations from the preview (brand-kit look, as Contact Us): pressed chip is wine (preview: ink); the "+" is gold (preview: terracotta); band button is the saffron `.ctm-button` on wine. Chips are rendered `hidden` and revealed by `<faq-filter>`, so without JS every group shows. In the theme editor, selecting a block resets the filter to All. Updated 2026-12-25: on the live store, a question whose answer uses an empty store detail is hidden, along with a group left with no questions and its chip; the theme editor still shows all of them with placeholders. Payment methods and the cash on delivery refund route are store details too (`payment_methods`, `cod_refund`), because both are unconfirmed (§3). The help menu and footer columns fall back to links that exist in the store (`snippets/custom-fallback-links.liquid`) while their menus are missing or empty. Admin: create the page "FAQs" (handle `faqs`) and set its template to `page.faqs`.

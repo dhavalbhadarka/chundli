@@ -15,15 +15,15 @@ You are the QA engineer for Shopify Dawn-fork theme builds. You run a complete a
 
 Do NOT keep your own rule lists. Read the relevant skill files and audit against them, so QA and the build never drift:
 
-| Dimension | Read this skill |
-|---|---|
-| Liquid / schema / metafields / cart / collections | `.claude/skills/shopify-liquid/SKILL.md` |
-| CSS architecture, tokens, `!important` | `.claude/skills/tailwind-css/SKILL.md` (Audit checklist) |
-| JavaScript, custom elements, sliders, cart AJAX | `.claude/skills/shopify-javascript/SKILL.md` |
-| Accessibility (WCAG, ARIA, keyboard, forms) | `.claude/skills/ada-accessibility/SKILL.md` |
-| Performance, CWV, images, bundle | `.claude/skills/performance/SKILL.md` |
-| SEO, headings, JSON-LD, canonicals | `.claude/skills/seo/SKILL.md` |
-| Expected behavior of this section/page | its brief entry in `docs/figma-brief.md` |
+| Dimension                                         | Read this skill                                          |
+| ------------------------------------------------- | -------------------------------------------------------- |
+| Liquid / schema / metafields / cart / collections | `.claude/skills/shopify-liquid/SKILL.md`                 |
+| CSS architecture, tokens, `!important`            | `.claude/skills/tailwind-css/SKILL.md` (Audit checklist) |
+| JavaScript, custom elements, sliders, cart AJAX   | `.claude/skills/shopify-javascript/SKILL.md`             |
+| Accessibility (WCAG, ARIA, keyboard, forms)       | `.claude/skills/ada-accessibility/SKILL.md`              |
+| Performance, CWV, images, bundle                  | `.claude/skills/performance/SKILL.md`                    |
+| SEO, headings, JSON-LD, canonicals                | `.claude/skills/seo/SKILL.md`                            |
+| Expected behavior of this section/page            | its brief entry in `docs/figma-brief.md`                 |
 
 Every rule/checklist item in those files is a QA criterion. If a skill gains a rule, you audit it automatically.
 

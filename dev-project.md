@@ -496,29 +496,31 @@ Work with the preview open (`open chundli-website/index.html`) and the screensho
 
 ## 10. Store details still needed (ask the owner; never invent)
 
-| Key            | What it is                          | Format example only           |
-| -------------- | ----------------------------------- | ----------------------------- |
-| `email`        | Support email                       | care@yourstore.in             |
-| `whatsapp`     | WhatsApp number with country code   | +91 98765 43210               |
-| `instagram`    | Instagram handle, without the @     |                               |
-| `hours`        | Support hours                       | Mon–Sat, 10 am – 7 pm         |
-| `replyTime`    | Email reply time                    | one business day              |
-| `legalName`    | Registered business name            |                               |
-| `address`      | Registered business address         |                               |
-| `gstin`        | GSTIN                               |                               |
-| `city`         | City whose courts handle disputes   |                               |
-| `grievance`    | Grievance officer's name            |                               |
-| `updated`      | Date the policies were last updated |                               |
-| `dispatch`     | Dispatch time                       | 1–2 business days             |
-| `delivery`     | Delivery time                       | 3–7 business days             |
-| `shipping`     | Shipping charges                    | free on all orders            |
-| `cod`          | Cash on delivery                    | available on most PIN codes   |
-| `intl`         | International shipping              | not available yet             |
-| `returnWindow` | Return window                       | 7 days                        |
-| `refundTime`   | Refund time                         | 5–7 business days             |
-| `reportWindow` | Window to report damage             | 48 hours                      |
-| `pickup`       | Return pickup                       | Free pickup from your address |
-| `cancelWindow` | Cancellation window                 | until your order ships        |
+| Key               | What it is                          | Format example only           |
+| ----------------- | ----------------------------------- | ----------------------------- |
+| `email`           | Support email                       | care@yourstore.in             |
+| `whatsapp`        | WhatsApp number with country code   | +91 98765 43210               |
+| `instagram`       | Instagram handle, without the @     |                               |
+| `hours`           | Support hours                       | Mon–Sat, 10 am – 7 pm         |
+| `replyTime`       | Email reply time                    | one business day              |
+| `legalName`       | Registered business name            |                               |
+| `address`         | Registered business address         |                               |
+| `gstin`           | GSTIN                               |                               |
+| `city`            | City whose courts handle disputes   |                               |
+| `grievance`       | Grievance officer's name            |                               |
+| `updated`         | Date the policies were last updated |                               |
+| `dispatch`        | Dispatch time                       | 1–2 business days             |
+| `delivery`        | Delivery time                       | 3–7 business days             |
+| `shipping`        | Shipping charges                    | free on all orders            |
+| `cod`             | Cash on delivery                    | available on most PIN codes   |
+| `intl`            | International shipping              | not available yet             |
+| `returnWindow`    | Return window                       | 7 days                        |
+| `refundTime`      | Refund time                         | 5–7 business days             |
+| `reportWindow`    | Window to report damage             | 48 hours                      |
+| `pickup`          | Return pickup                       | Free pickup from your address |
+| `cancelWindow`    | Cancellation window                 | until your order ships        |
+| `payment_methods` | Payment methods named in the FAQs   | UPI, cards and net banking    |
+| `cod_refund`      | Where cash on delivery refunds go   | bank account or UPI ID        |
 
 Also waiting on the owner:
 
@@ -575,7 +577,7 @@ Also waiting on the owner:
 **Base (decided by the owner on 2026-12-13):** the current **Dawn** theme in this repo, styled with **Tailwind CSS v4** (`css/*.css` → `assets/application.css.liquid` via `npm run build`).
 
 - This replaces the earlier plan to start from `kapdu-theme`.
-- Dawn supplies the plumbing (cart drawer, product form, customer accounts, password page); the Chundli look and the new sections are built on top, following the skills in `claude/skills/`.
+- Dawn supplies the plumbing (cart drawer, product form, customer accounts, password page); the Chundli look and the new sections are built on top, following the skills in `.claude/skills/`.
 - Design tokens, sections and build status live in `docs/figma-brief.md`.
 
 **Phase 0: setup, with the owner**

@@ -39,3 +39,46 @@ if (!customElements.get('footer-accordions')) {
     },
   );
 }
+
+/* ===== faq-filter ===== */
+/* Chundli FAQs (sections/custom-faq.liquid): chips show one question group or all of them.
+   The chip row is rendered hidden and only revealed here, so without JS every group simply shows. */
+if (!customElements.get('faq-filter')) {
+  customElements.define(
+    'faq-filter',
+    class FaqFilter extends HTMLElement {
+      connectedCallback() {
+        this.chipRow = this.querySelector('[data-faq-chips]');
+        if (!this.chipRow) {return;}
+        this.chips = Array.from(this.chipRow.querySelectorAll('[data-faq-chip]'));
+        this.groups = Array.from(this.querySelectorAll('[data-faq-group]'));
+        this.onClick = (event) => {
+          const chip = event.target.closest('[data-faq-chip]');
+          if (chip) {this.select(chip.dataset.faqChip);}
+        };
+        // Theme editor: selecting a block inside a hidden group shows every group again
+        this.onBlockSelect = (event) => {
+          if (this.contains(event.target)) {this.select('all');}
+        };
+        this.chipRow.addEventListener('click', this.onClick);
+        document.addEventListener('shopify:block:select', this.onBlockSelect);
+        this.chipRow.hidden = false;
+      }
+
+      disconnectedCallback() {
+        if (!this.chipRow) {return;}
+        this.chipRow.removeEventListener('click', this.onClick);
+        document.removeEventListener('shopify:block:select', this.onBlockSelect);
+      }
+
+      select(value) {
+        this.chips.forEach((chip) => {
+          chip.setAttribute('aria-pressed', String(chip.dataset.faqChip === value));
+        });
+        this.groups.forEach((group) => {
+          group.hidden = value !== 'all' && group.dataset.faqGroup !== value;
+        });
+      }
+    },
+  );
+}

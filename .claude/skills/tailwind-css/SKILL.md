@@ -30,12 +30,12 @@ css/
 `application.css` is compiled by Tailwind CLI to `assets/application.css.liquid` (auto-generated — never edit the output). Import order, always:
 
 ```css
-@import "tailwindcss";
-@import "./base.css";
-@import "./components.css";
-@import "./layout.css";
-@import "./utilities.css";
-@import "./app.css"; /* only if needed */
+@import 'tailwindcss';
+@import './base.css';
+@import './components.css';
+@import './layout.css';
+@import './utilities.css';
+@import './app.css'; /* only if needed */
 ```
 
 `application.css` stays clean: Tailwind import, theme variables, imports above — no component/custom CSS directly in this file.
@@ -58,12 +58,12 @@ Other scripts/tooling come with the reference as-is: `format` (Prettier + `@shop
 
 Copy the rest of `references/` to the theme root at the same time — these are the configs the scripts depend on:
 
-| File | Purpose |
-|---|---|
+| File                | Purpose                                                                                                                                                                                |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `eslint.config.mjs` | Lints ONLY `assets/custom*.js` (Dawn's JS ignored). Declares Dawn's globals (`debounce`, `fetchConfig`, `publish`/`subscribe`, `Swiper`, etc.) so `custom.js` doesn't fail `no-undef`. |
-| `.prettierrc.json` | Loads `@shopify/prettier-plugin-liquid`. |
-| `.prettierignore` | Never formats `assets/application.css.liquid` (minified build output) or Dawn's original `assets/*.js`/`*.css`. |
-| `.husky/pre-commit` | Runs `lint-staged`, then `shopify theme check`. Needs Shopify CLI installed globally (`npm install -g @shopify/cli`); the hook stops the commit if it's missing. |
+| `.prettierrc.json`  | Loads `@shopify/prettier-plugin-liquid`.                                                                                                                                               |
+| `.prettierignore`   | Never formats `assets/application.css.liquid` (minified build output) or Dawn's original `assets/*.js`/`*.css`.                                                                        |
+| `.husky/pre-commit` | Runs `lint-staged`, then `shopify theme check`. Needs Shopify CLI installed globally (`npm install -g @shopify/cli`); the hook stops the commit if it's missing.                       |
 
 ### 1.3 Theme configuration (in `application.css`)
 
@@ -132,14 +132,14 @@ Remove styles from Dawn's `base.css` that you've redefined (headings, paragraphs
 4. Not on Google Fonts/Adobe → download the files into `assets/`, attach via `@font-face` with `font-display: swap`:
    ```css
    @font-face {
-     font-family: "Custom Font";
-     src: url("./assets/fonts/custom-font.woff2") format("woff2");
+     font-family: 'Custom Font';
+     src: url('./assets/fonts/custom-font.woff2') format('woff2');
      font-weight: 400;
      font-style: normal;
      font-display: swap;
    }
    @theme {
-     --font-global: "Custom Font", sans-serif;
+     --font-global: 'Custom Font', sans-serif;
    }
    ```
    Registering in `@theme` (not `:root`) is what makes Tailwind compile the matching utility class (`font-global`) — see §1.7.
@@ -302,17 +302,18 @@ Required Liquid structure:
 
 ```liquid
 {{- Content / body text -}}
-<div class="content content-black">
+<div class='content content-black'>
   <p>{{ section.settings.description }}</p>
 </div>
 
 {{- Heading -}}
-<div class="ctm-title title-black">
+<div class='ctm-title title-black'>
   <h2>{{ section.settings.heading }}</h2>
 </div>
 ```
 
 Rules:
+
 - Color/size variant on the wrapper matches the Figma color for that element in that context — check Figma before choosing the modifier, never assume `black`.
 - A section that omits these wrappers and writes inline color/font CSS instead is a hard violation — fix it; don't document it as an exception.
 - When a richtext setting is used (`{{ section.settings.body | metafield_tag }}` or similar), the `.content` wrapper is still required — it's what scopes the `p`/`a`/`ul` rules from `base.css` to the emitted HTML.
@@ -378,9 +379,13 @@ Wrong (static CSS hardcoded in liquid):
 
 ```liquid
 <style>
-  .template-404 .title + * { margin-top: 1rem; }
+  .template-404 .title + * {
+    margin-top: 1rem;
+  }
   @media screen and (min-width: 750px) {
-    .template-404 .title + * { margin-top: 2rem; }
+    .template-404 .title + * {
+      margin-top: 2rem;
+    }
   }
 </style>
 ```
@@ -426,16 +431,24 @@ Wrong: `.pages-ctm { line-height: 1; word-break: break-all; }` — Right: `.page
 ```css
 /* Wrong — raw media query */
 @media (min-width: 750px) {
-  .rail { @apply flex flex-col gap-12; }
+  .rail {
+    @apply flex flex-col gap-12;
+  }
 }
 /* Wrong — bracket syntax */
-.footer-row { @apply flex flex-col max-[989px]:gap-40 min-[990px]:flex-row min-[990px]:gap-60; }
+.footer-row {
+  @apply flex flex-col max-[989px]:gap-40 min-[990px]:flex-row min-[990px]:gap-60;
+}
 
 /* Right — token registered in application.css (§1.3), then bare
    (syntax example only — shows the no-brackets pattern; a real section also applies
    768:, 1024:, 1199:, 1366:, 1440:, 1512: for full-range coverage per §1.3b) */
-.rail { @apply 750:flex 750:flex-col 750:gap-12; }
-.footer-row { @apply flex flex-col max-990:gap-40 990:flex-row 990:gap-60; }
+.rail {
+  @apply 750:flex 750:flex-col 750:gap-12;
+}
+.footer-row {
+  @apply flex flex-col max-990:gap-40 990:flex-row 990:gap-60;
+}
 ```
 
 Find a bracket breakpoint anywhere in the codebase during any edit — not just code you're actively touching — register the missing token and convert it as part of that change.
@@ -469,7 +482,7 @@ Always scope the background `image_tag` (e.g. `.fsb-bg-img`) — without it, a b
 ```css
 .card::before {
   @apply absolute inset-0 pointer-events-none z-1;
-  content: "";
+  content: '';
   background:
     linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, transparent 45%),
     linear-gradient(0deg, rgba(0, 0, 0, 0.4) 0%, transparent 50%);
@@ -481,7 +494,7 @@ Max opacity: top band ≤ 0.35, bottom band ≤ 0.45 — heavier kills the produ
 ## 6. Build pipeline
 
 - Watcher must be running (`npm run build`) or new utility classes won't compile — check the watcher FIRST if a class has no effect. The `build` script is the fixed watch+minify command from §1.2a; if a project's `package.json` differs, restore it to that exact command.
-- Never build class names by string concatenation (`` text-${x}-500 ``) — the compiler can't see them.
+- Never build class names by string concatenation (`text-${x}-500`) — the compiler can't see them.
 - Converting raw CSS to `@apply`: verify, don't assume equivalence — rebuild (`npx @tailwindcss/cli -i css/application.css -o <scratch-file> -m`) and diff the compiled selector's values against the pre-change output. A successful build only proves the syntax parsed. Breakpoint token off-by-ones are the easiest miss — confirm the registered `--breakpoint-*` value matches the literal pixel boundary you mean (`--breakpoint-990: 990px` gives `max-990:` a sub-pixel-below-990 cutoff, matching an inclusive `≤989px` mobile range).
 
 ## 7. General rules
@@ -497,9 +510,11 @@ Max opacity: top band ≤ 0.35, bottom band ≤ 0.45 — heavier kills the produ
 This skill is the single source of truth for CSS; the `qa` agent verifies against this list. Flag every ✗.
 
 **Design system intake**
+
 - [ ] Full system established before any section built: colors, fonts (family/size/weight), line height, letter spacing, border radius, breakpoints, spacing scale, shadows, z-index, CSS variables — not just colors/fonts/breakpoints
 
 **`@apply` vs raw CSS / media queries**
+
 - [ ] `css/*.css` defaults to `@apply`; raw declarations only for genuinely-unmappable cases (§3) — not habit
 - [ ] No raw `@media (...)` and no bracket breakpoints anywhere — only bare registered `--breakpoint-*` tokens, each defined in `application.css` before use
 - [ ] Section built from a Figma desktop+mobile pair covers the full range, not just the two frame widths — tablet/laptop bands (768–1439px) checked and adjusted where the two-frame layout would overflow/clip/gap (§1.3b)
@@ -507,12 +522,14 @@ This skill is the single source of truth for CSS; the `qa` agent verifies agains
 - [ ] `assets/custom.js` exists and is attached in `theme.liquid`
 
 **Structure & entry point**
+
 - [ ] `css/` has `application.css`, `base.css`, `components.css`, `layout.css`, `utilities.css` (+ `app.css` only if needed)
 - [ ] `application.css` imports base → components → layout → utilities → (app), in order; contains only imports + theme vars
 - [ ] `--spacing: 1px;` defined; `text-*`/`rounded-*` custom utilities defined
 - [ ] Theme vars (fonts, colors, breakpoints, spacing) defined in `application.css`
 
 **File scope**
+
 - [ ] `base.css`: only global typography, container, root vars, HTML elements, Dawn typography overrides
 - [ ] `components.css`: only reusable UI — no Dawn overrides, no one-off section CSS
 - [ ] `utilities.css`: only utility/helper classes + Dawn default-section overrides — no components
@@ -520,12 +537,14 @@ This skill is the single source of truth for CSS; the `qa` agent verifies agains
 - [ ] Repeated UI patterns extracted into global components, not duplicated inline across sections
 
 **Fonts & color**
+
 - [ ] Font checked in Shopify Typography before any external link; Font Scale = 100%; custom fonts in `assets/` with `@font-face` + `font-display: swap`
 - [ ] Figma fonts/colors defined as variables in `application.css`; no arbitrary `font-[...]`/`text-[#...]`
 - [ ] Section background/text colors come from a color scheme or a documented fixed `bg_color` — no ad hoc hardcoded colors
 - [ ] Every `font-*`/color class used actually exists in compiled `assets/application.css.liquid` (vars registered in `@theme`, not stray `:root`); every `var(--color-x)` referenced is defined somewhere
 
 **Headings & Dawn typography**
+
 - [ ] h1–h6, `.h0`–`.h2`, `.text-body`, `.caption`, `blockquote` defined globally in `base.css` matching Figma; no inline heading styles in sections
 - [ ] Base boilerplate present (`::before/::after` box-border, `html/body` scroll-smooth, `body`/`a`/`p`/`img` base rules, `.custom-container`/`.container-48`/`.page-width`)
 - [ ] No section overrides h1–h6 CSS locally
@@ -533,18 +552,22 @@ This skill is the single source of truth for CSS; the `qa` agent verifies agains
 - [ ] `.content`/`.ctm-title` modifiers defined globally in `base.css` per Figma variants — no section restyles `p`/`h*`/`span` locally
 
 **Buttons**
+
 - [ ] Global `.button`/`.ctm-button` base + color variants built once in `components.css`, sourced from Figma
 - [ ] No section writes its own button CSS
 
 **Padding (per section)**
+
 - [ ] No static padding on section root — dynamic `.section-{{ section.id }}-padding`; mobile override at `max-width: 989px`; root carries both the padding class and `{{ section.settings.custom_class }}`
 - [ ] Any in-component layout switch breaks at the SAME width as this section's padding query (990px) — flag bare `md:`/`lg:` or any bracket breakpoint instead of `990:`/`max-990:`; check 768–989px specifically for overflow/clipping
 
 **Container width & layering**
+
 - [ ] `page_width` matches Figma's derived content width, not left at Dawn's `1200px` default unchecked
 - [ ] No decorative element relies on negative `-z-*` inside `overflow-hidden` to sit behind content — use DOM order instead
 
 **Overrides & cleanup**
+
 - [ ] Priority followed: remove conflicting CSS → parent-class specificity → `!important` last; every `!important` flagged
 - [ ] Redefined Dawn `base.css` styles removed (only what was explicitly replaced); interfering `theme.liquid` blocks removed
 - [ ] No duplicated utility classes across sections that should have been a shared component

@@ -1,0 +1,41 @@
+{% doc %}
+  Renders one FAQ question block as a <details> row (sections/custom-faq.liquid).
+  Replaces [token] store-detail tokens in the answer with Theme settings → Store details values
+  (snippets/store-detail.liquid: editor-only placeholder when a value is empty).
+  On the live store a question whose answer needs an empty store detail is left out, so no sentence has a gap.
+
+  @param {object} block - A "question" block from custom-faq
+  @param {string[]} token_keys - Store-detail keys allowed as tokens, e.g. delivery, return_window
+  @param {string[]} token_placeholders - Editor placeholders, in the same order as token_keys
+
+  @example
+  {% render 'custom-faq-question', block: block, token_keys: token_keys, token_placeholders: token_placeholders %}
+{% enddoc %}
+{%- if block.type == 'question' and block.settings.question != blank -%}
+  {%- liquid
+    assign answer = block.settings.answer
+    assign detail_missing = false
+    for key in token_keys
+      assign token = '[' | append: key | append: ']'
+      if answer contains token
+        assign placeholder = token_placeholders[forloop.index0]
+        capture detail
+          render 'store-detail', key: key, placeholder: placeholder, link: true
+        endcapture
+        assign detail = detail | strip
+        if detail == blank
+          assign detail_missing = true
+        endif
+        assign answer = answer | replace: token, detail
+      endif
+    endfor
+  -%}
+  {%- unless detail_missing -%}
+    <details class="chundli-faq__qa" {{ block.shopify_attributes }}>
+      <summary class="chundli-faq__q">{{ block.settings.question | escape }}</summary>
+      {%- if answer != blank -%}
+        <div class="chundli-faq__a rte">{{ answer }}</div>
+      {%- endif -%}
+    </details>
+  {%- endunless -%}
+{%- endif -%}

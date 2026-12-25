@@ -373,3 +373,78 @@
 .chundli-cta__btns {
   @apply flex flex-wrap gap-10;
 }
+
+/* ===================================================================
+   FAQs: sections/custom-faq.liquid (preview CSS 492–506, band 507–511).
+   Brand-kit look: wine pressed chip, khadi lines, gold "+" (saffron never on light grounds).
+   =================================================================== */
+.chundli-doclay:not(.chundli-doclay--wide) > .chundli-faq__main {
+  @apply max-w-[780px];
+}
+.chundli-faq__main {
+  @apply block;
+}
+.chundli-faq__chips {
+  @apply flex flex-wrap gap-8 mb-30;
+}
+.chundli-faq__chips[hidden] {
+  @apply hidden;
+}
+.chundli-faq__chip {
+  @apply min-h-40 px-16 rounded-pill border border-khadi bg-transparent font-body text-14 leading-20 text-ink cursor-pointer hover:border-wine;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+.chundli-faq__chip[aria-pressed='true'] {
+  @apply bg-wine border-wine text-ivory;
+}
+.chundli-faq__group {
+  @apply mb-34;
+}
+.chundli-faq__group[hidden] {
+  @apply hidden;
+}
+.chundli-faq .chundli-faq__heading {
+  @apply m-0 mb-6 text-26 leading-30;
+}
+.chundli-faq__qa {
+  @apply border-b border-khadi;
+}
+.chundli-faq__q {
+  @apply flex justify-between items-center gap-16 min-h-56 py-14 font-body font-medium text-16 leading-24 text-ink cursor-pointer list-none hover:text-mulberry;
+  transition: color 0.2s;
+}
+.chundli-faq__q::-webkit-details-marker {
+  @apply hidden;
+}
+.chundli-faq__q::after {
+  @apply flex-none font-body text-24 leading-none font-light text-gold;
+  content: '+';
+  transition: transform 0.25s;
+}
+.chundli-faq__qa[open] > .chundli-faq__q::after {
+  @apply rotate-45;
+}
+.chundli-faq__q:focus-visible {
+  @apply outline-2 outline-offset-2 outline-wine;
+}
+.chundli-faq__a {
+  @apply pb-18 font-body text-16 leading-26 text-stone;
+}
+.chundli-faq__a p {
+  @apply m-0 mb-10 last:mb-0;
+}
+.chundli-faq__a a {
+  @apply text-ink underline decoration-gold underline-offset-3 hover:text-mulberry;
+}
+.chundli-faq__a strong {
+  @apply font-medium text-ink;
+}
+.chundli-faq .chundli-faq__band {
+  @apply mt-40;
+}
+.chundli-faq .chundli-faq__band-title {
+  @apply text-26 leading-30 768:text-30 768:leading-34 1024:text-35 1024:leading-38;
+}

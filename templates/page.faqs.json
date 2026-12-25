@@ -1,0 +1,215 @@
+{
+  "sections": {
+    "banner": {
+      "type": "custom-page-banner",
+      "settings": {
+        "group_label": "Customer Support",
+        "heading": "Frequently Asked",
+        "heading_em": "Questions",
+        "text": "Quick answers about orders, delivery, sizing and returns.",
+        "show_help_chips": true
+      }
+    },
+    "faq": {
+      "type": "custom-faq",
+      "settings": {},
+      "blocks": {
+        "group-orders": {
+          "type": "group",
+          "settings": {
+            "heading": "Orders & payment",
+            "chip_label": "Orders & Payment"
+          }
+        },
+        "orders-1": {
+          "type": "question",
+          "settings": {
+            "question": "How do I place an order?",
+            "answer": "<p>Pick a colour and size on the product page, tap <strong>Add to bag</strong>, then check out. We email your order confirmation straight away.</p>"
+          }
+        },
+        "orders-2": {
+          "type": "question",
+          "settings": {
+            "question": "Which payment methods do you accept?",
+            "answer": "<p>We accept [payment_methods]. Cash on delivery is [cod]. You'll see every option for your order at checkout.</p>"
+          }
+        },
+        "orders-3": {
+          "type": "question",
+          "settings": {
+            "question": "Is it safe to pay on your website?",
+            "answer": "<p>Yes. Payments are handled by a secure payment provider, and we never see or store your full card details.</p>"
+          }
+        },
+        "orders-4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I change my order after placing it?",
+            "answer": "<p>Yes, as long as it hasn't shipped. Message us with your order number and we'll change the size, colour or address. Once it ships, you can return or exchange it instead. See our <a href=\"/pages/cancellation-policy\" title=\"Cancellation Policy\">Cancellation Policy</a>.</p>"
+          }
+        },
+        "group-shipping": {
+          "type": "group",
+          "settings": {
+            "heading": "Shipping & delivery",
+            "chip_label": "Shipping"
+          }
+        },
+        "shipping-1": {
+          "type": "question",
+          "settings": {
+            "question": "When will my order ship?",
+            "answer": "<p>We pack and dispatch orders within [dispatch].</p>"
+          }
+        },
+        "shipping-2": {
+          "type": "question",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>Orders usually arrive within [delivery] of dispatch, depending on your PIN code.</p>"
+          }
+        },
+        "shipping-3": {
+          "type": "question",
+          "settings": {
+            "question": "Do you charge for shipping?",
+            "answer": "<p>Shipping is [shipping]. Any charges are shown at checkout before you pay.</p>"
+          }
+        },
+        "shipping-4": {
+          "type": "question",
+          "settings": {
+            "question": "How do I track my order?",
+            "answer": "<p>We email your tracking link as soon as your order ships. You can also check it on <a href=\"/pages/track-order\" title=\"Track Your Order\">Track Your Order</a>.</p>"
+          }
+        },
+        "shipping-5": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship outside India?",
+            "answer": "<p>International shipping is [intl].</p>"
+          }
+        },
+        "group-returns": {
+          "type": "group",
+          "settings": {
+            "heading": "Returns & exchanges",
+            "chip_label": "Returns & Exchanges"
+          }
+        },
+        "returns-1": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return or exchange my order?",
+            "answer": "<p>Yes, within [return_window] of delivery, as long as the item is unworn and unwashed, with its tags on. Kurta sets need to come back with every piece. See <a href=\"/pages/returns-refunds\" title=\"Returns & Refunds\">Returns &amp; Refunds</a>.</p>"
+          }
+        },
+        "returns-2": {
+          "type": "question",
+          "settings": {
+            "question": "How do I start a return?",
+            "answer": "<p>Message us with your order number and the reason, and we'll tell you the next steps. [pickup].</p>"
+          }
+        },
+        "returns-3": {
+          "type": "question",
+          "settings": {
+            "question": "When will I get my refund?",
+            "answer": "<p>Within [refund_time] of your return reaching us and passing a quality check. Prepaid orders go back to the original payment method; cash on delivery orders are refunded to your [cod_refund].</p>"
+          }
+        },
+        "returns-4": {
+          "type": "question",
+          "settings": {
+            "question": "My order arrived damaged or wrong. What now?",
+            "answer": "<p>We're sorry! Tell us within [report_window] of delivery and send photos. An unboxing video helps. We'll replace it or refund you in full.</p>"
+          }
+        },
+        "group-sizing": {
+          "type": "group",
+          "settings": {
+            "heading": "Sizing & fit",
+            "chip_label": "Sizing & Fit"
+          }
+        },
+        "sizing-1": {
+          "type": "question",
+          "settings": {
+            "question": "How do I find my size?",
+            "answer": "<p>Measure your bust, waist and hip, then compare them with our <a href=\"/pages/size-guide\" title=\"Size Guide\">Size Guide</a>.</p>"
+          }
+        },
+        "sizing-2": {
+          "type": "question",
+          "settings": {
+            "question": "What if I'm between two sizes?",
+            "answer": "<p>Choose the larger size for an easier fit, or message us your measurements and we'll suggest one.</p>"
+          }
+        },
+        "sizing-3": {
+          "type": "question",
+          "settings": {
+            "question": "Which sizes do you offer?",
+            "answer": "<p>S to 3XL across the collection. Each product page shows the sizes available for that style.</p>"
+          }
+        },
+        "group-care": {
+          "type": "group",
+          "settings": {
+            "heading": "Fabric & care",
+            "chip_label": "Fabric & Care"
+          }
+        },
+        "care-1": {
+          "type": "question",
+          "settings": {
+            "question": "Which fabrics do you use?",
+            "answer": "<p>Cotton, silk and silk blends, chiffon and chanderi. Every product page lists its fabric.</p>"
+          }
+        },
+        "care-2": {
+          "type": "question",
+          "settings": {
+            "question": "How should I wash my kurti?",
+            "answer": "<p>Always follow the care label first. As a general rule, wash cotton gently in cold water, dry clean or gently hand wash silk, chiffon and chanderi, and dry everything in the shade.</p>"
+          }
+        },
+        "care-3": {
+          "type": "question",
+          "settings": {
+            "question": "Will the colour look exactly like the photos?",
+            "answer": "<p>The photos show the real product, but screens and lighting vary, so colours can look slightly different in person.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "group-orders",
+        "orders-1",
+        "orders-2",
+        "orders-3",
+        "orders-4",
+        "group-shipping",
+        "shipping-1",
+        "shipping-2",
+        "shipping-3",
+        "shipping-4",
+        "shipping-5",
+        "group-returns",
+        "returns-1",
+        "returns-2",
+        "returns-3",
+        "returns-4",
+        "group-sizing",
+        "sizing-1",
+        "sizing-2",
+        "sizing-3",
+        "group-care",
+        "care-1",
+        "care-2",
+        "care-3"
+      ]
+    }
+  },
+  "order": ["banner", "faq"]
+}

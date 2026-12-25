@@ -1,0 +1,33 @@
+{% doc %}
+  Links for a menu that is missing or empty in Shopify (dev-project.md §8.7, §8.8, §9 step 5).
+  Outputs "Title|URL" items separated by commas; capture it, then split by "," and "|".
+  Only pages and collections that exist in the store are listed, so it never links to a 404.
+
+  @param {string} group - `shop`, `support` or `about`.
+
+  @example
+  {% capture items %}{% render 'custom-fallback-links', group: 'support' %}{% endcapture %}
+{% enddoc %}
+{%- liquid
+  case group
+    when 'shop'
+      assign entries = 'New Arrivals|new-arrivals,Kurtis|kurtis,Kurta Sets|kurta-sets,Best Sellers|best-sellers' | split: ','
+      echo 'Shop All|' | append: routes.all_products_collection_url
+    when 'support'
+      assign entries = 'Contact Us|contact,FAQs|faqs,Track Your Order|track-order,Shipping Policy|shipping-policy,Returns & Refunds|returns-refunds,Size Guide|size-guide' | split: ','
+    when 'about'
+      assign entries = 'Our Story|our-story,Privacy Policy|privacy-policy,Terms & Conditions|terms-conditions,Cancellation Policy|cancellation-policy' | split: ','
+  endcase
+  for entry in entries
+    assign parts = entry | split: '|'
+    assign handle = parts[1]
+    if group == 'shop'
+      assign target = collections[handle]
+    else
+      assign target = pages[handle]
+    endif
+    if target.id != blank
+      echo ',' | append: parts[0] | append: '|' | append: target.url
+    endif
+  endfor
+-%}

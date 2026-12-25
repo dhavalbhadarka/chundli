@@ -14,14 +14,6 @@
     "footer": {
       "type": "footer",
       "blocks": {
-        "image_Wb3Tj9": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/Chundli-Horizontal-White.svg",
-            "image_width": 100,
-            "alignment": "center"
-          }
-        },
         "brand": {
           "type": "brand_information",
           "settings": {
@@ -34,26 +26,28 @@
           "type": "link_list",
           "settings": {
             "heading": "Shop",
-            "menu": ""
+            "menu": "shop",
+            "fallback_links": "shop"
           }
         },
         "menu-support": {
           "type": "link_list",
           "settings": {
             "heading": "Customer Support",
-            "menu": ""
+            "menu": "support",
+            "fallback_links": "support"
           }
         },
         "menu-about": {
           "type": "link_list",
           "settings": {
             "heading": "About Chundli",
-            "menu": ""
+            "menu": "about",
+            "fallback_links": "about"
           }
         }
       },
       "block_order": [
-        "image_Wb3Tj9",
         "brand",
         "menu-shop",
         "menu-support",
